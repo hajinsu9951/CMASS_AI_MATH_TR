@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3차시 퍼셉트론과 논리 연산 | 인공지능 수학 차시별 학습 활동지</title>
+<meta name="description" content="씨마스 『인공지능 수학』 Ⅰ-1-2 인공지능의 역사 속 수학의 역할(교과서 20~25쪽) 3차시 학습 활동지 — 논리 연산과 진리표, 퍼셉트론으로 논리 연산 구현, 단층 퍼셉트론의 한계">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{
+    --ink:#16181d; --ink2:#3c4150; --muted:#7a8194; --line:#e6e8ee; --line2:#d3d7e0;
+    --bg:#f3f4f8; --card:#fff; --navy:#1c2b5a; --p:#3453d8; --p-soft:#eef1fd; --p-line:#c7d0f7;
+    --acc:#ff6b2c; --acc-soft:#fff2ea; --ok:#178a4c; --ok-soft:#e7f6ee; --bad:#d13c3c; --bad-soft:#fdeeee;
+    --sup:#3453d8; --unsup:#7c3aed; --rl:#e0621b; --r:16px; --shadow:0 1px 2px rgba(20,25,50,.04),0 8px 24px -12px rgba(20,25,50,.18);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Pretendard,"Noto Sans KR","Malgun Gothic",sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;font-size:15.5px;-webkit-font-smoothing:antialiased}
+  a{color:var(--p)} button{font-family:inherit}
+  .topbar{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+  .topbar .in{max-width:1180px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:14px}
+  .brand{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+  .brand a{font-size:11.5px;color:var(--muted);text-decoration:none}
+  .brand strong{font-size:16px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .prog{flex:1;display:flex;align-items:center;gap:10px;min-width:120px}
+  .bar{flex:1;height:6px;background:var(--line);border-radius:999px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--p),#6d8cff);border-radius:999px;transition:width .35s}
+  .prog small{font-size:12px;color:var(--muted);white-space:nowrap}
+  .tools{display:flex;gap:6px;flex-wrap:wrap}
+  .ib{border:1px solid var(--line2);background:#fff;border-radius:10px;padding:7px 11px;font-size:12.5px;font-weight:600;color:var(--ink2);cursor:pointer;white-space:nowrap;text-decoration:none}
+  .ib:hover{border-color:var(--p);color:var(--p)} .ib.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .layout{max-width:1180px;margin:0 auto;padding:22px 20px 60px;display:grid;grid-template-columns:270px 1fr;gap:22px}
+  @media(max-width:900px){.layout{grid-template-columns:1fr;padding:14px 14px 40px}}
+  aside{position:sticky;top:66px;align-self:start;min-width:0} @media(max-width:900px){aside{position:static}}
+  @media(max-width:900px){.topbar .in{flex-wrap:wrap;padding:8px 14px}.prog{order:3;flex-basis:100%}.brand{flex:1}}
+  html,body{overflow-x:hidden}
+  .lesson{background:var(--navy);color:#fff;border-radius:var(--r);padding:18px 18px 16px;box-shadow:var(--shadow);background-image:radial-gradient(120% 90% at 100% 0%,rgba(109,140,255,.35),transparent 60%)}
+  .lesson .no{font-size:12px;letter-spacing:.12em;opacity:.8;font-weight:700}
+  .lesson h1{margin:4px 0 6px;font-size:21px;font-weight:800;line-height:1.3}
+  .lesson p{margin:0;font-size:12.5px;opacity:.85}
+  .goalbox{margin-top:10px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.55}
+  .goalbox b{color:#ffd48a}
+  .dl{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+  .dl a{flex:1;text-align:center;background:#fff;color:var(--navy);text-decoration:none;font-size:12px;font-weight:700;border-radius:9px;padding:7px 8px}
+  .steps{margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:8px;box-shadow:var(--shadow)}
+  .st{border-radius:12px;padding:8px 10px;cursor:pointer;display:flex;gap:10px;align-items:flex-start}
+  .st:hover{background:#f6f7fb}
+  .st .n{width:24px;height:24px;border-radius:8px;background:#eef0f5;color:var(--muted);font-weight:800;font-size:12px;display:grid;place-items:center;flex:none;margin-top:2px}
+  .st .t{font-size:13.5px;font-weight:700;color:var(--ink2);display:flex;flex-direction:column}
+  .st .t small{font-weight:500;color:var(--muted);font-size:11.5px}
+  .st.cur{background:var(--p-soft)} .st.cur .n{background:var(--p);color:#fff} .st.done .n{background:var(--ok-soft);color:var(--ok)}
+  .sub{display:none;flex-direction:column;gap:2px;margin:0 0 6px 42px} .st.cur + .sub{display:flex}
+  .sub button{border:0;background:none;text-align:left;font-size:12.5px;color:var(--muted);padding:3px 8px;border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:6px}
+  .sub button:hover{background:#fff;color:var(--p)} .sub button.cur{color:var(--p);font-weight:700;background:#fff}
+  .sub button i{width:6px;height:6px;border-radius:50%;background:var(--line2);flex:none} .sub button.done i{background:var(--ok)}
+  @media(max-width:900px){.steps{display:flex;overflow-x:auto;gap:4px;padding:6px}.st{flex:none;padding:6px 10px}.st .t small{display:none}.sub{display:none!important}.lesson .goalbox{display:none}}
+  .stage{min-width:0}
+  .screen{display:none;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);animation:in .28s ease}
+  .screen.cur{display:block} @keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .sh{padding:20px 26px 14px;border-bottom:1px solid var(--line);display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+  .sh .kicker{font-size:12px;font-weight:700;color:var(--p);letter-spacing:.04em;display:flex;gap:8px;align-items:center}
+  .sh .kicker .time{color:var(--acc);background:var(--acc-soft);border-radius:999px;padding:1px 9px;font-size:11.5px}
+  .sh h2{margin:4px 0 0;font-size:20px;font-weight:800;line-height:1.35;flex:1 1 100%}
+  .sh .ref{font-size:12.5px;color:var(--muted);flex:1 1 100%}
+  .sb{padding:18px 26px 22px} @media(max-width:600px){.sh,.sb{padding-left:16px;padding-right:16px}}
+  .why{font-size:13px;color:var(--ink2);background:#f7f8fc;border:1px solid var(--line);border-left:3px solid var(--p);border-radius:10px;padding:8px 12px;margin:0 0 14px}
+  .prompt{font-weight:700;margin:14px 0 6px;font-size:15px} .prompt:first-child{margin-top:0}
+  /* 교과서 읽기 */
+  .tb{background:#fffdf7;border:1px solid #f0e2bd;border-radius:12px;padding:12px 16px;margin:6px 0 12px;font-size:14.5px;line-height:1.8}
+  .tb .lab{display:inline-block;font-size:11px;font-weight:800;color:#fff;background:#b45309;border-radius:6px;padding:1px 8px;margin-right:6px;vertical-align:2px;letter-spacing:.04em}
+  .tb b{color:#8a4b06}
+  .tb .fig{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+  @media(max-width:700px){.tb .fig{grid-template-columns:1fr}}
+  .tb .fig div{background:#fff;border:1px solid #f0e2bd;border-radius:10px;padding:8px 10px;font-size:13px}
+  .tb .fig .arrow{font-family:ui-monospace,Consolas,monospace;background:#f7f2e4;border-radius:8px;padding:5px 8px;text-align:center;font-size:13px;margin-top:4px}
+  .tag{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:var(--ink2);border-radius:6px;padding:1px 7px;margin-right:6px;vertical-align:2px;white-space:nowrap}
+  .tag.tb{background:#111}.tag.lv1{background:var(--ok)}.tag.lv2{background:var(--acc)}.tag.lv3{background:var(--unsup)}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0}
+  input[type=text],input[type=number],select,textarea{font-family:inherit;font-size:14.5px;border:1.5px solid var(--line2);border-radius:10px;padding:9px 11px;background:#fff;color:var(--ink);transition:.15s}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--p);box-shadow:0 0 0 3px var(--p-soft)}
+  input.short{width:86px;text-align:center}
+  textarea{width:100%;min-height:86px;resize:vertical;line-height:1.6} textarea.s{min-height:58px}
+  .opt{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line2);border-radius:999px;padding:6px 14px;cursor:pointer;font-size:14px;background:#fff}
+  .opt:hover{border-color:var(--p)} .opt input{accent-color:var(--p)}
+  table{border-collapse:separate;border-spacing:0;width:100%;margin:8px 0;font-size:14.5px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:9px 10px;text-align:center;vertical-align:middle}
+  th:last-child,td:last-child{border-right:0} tr:last-child td{border-bottom:0}
+  th{background:#f6f7fb;font-weight:700;color:var(--ink2);font-size:13.5px}
+  td.l,th.l{text-align:left} td textarea{min-height:44px;font-size:13.5px} td input[type=text]{width:100%}
+  .pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;color:#fff}
+  .pill.sup{background:var(--sup)}.pill.unsup{background:var(--unsup)}.pill.rl{background:var(--rl)}
+  .ba{display:grid;grid-template-columns:1fr 1fr;gap:10px} @media(max-width:700px){.ba{grid-template-columns:1fr}}
+  .bab{border:1.5px dashed var(--line2);border-radius:12px;padding:10px 12px;background:#fcfcfe} .bab h4{margin:0 0 6px;font-size:13px;color:var(--muted)}
+  .hint{font-size:12.5px;color:var(--muted);margin-top:6px}
+  .btn{border:0;border-radius:10px;padding:9px 15px;font-weight:700;cursor:pointer;font-size:13.5px;transition:.15s;display:inline-flex;align-items:center;gap:6px}
+  .btn.p{background:var(--p);color:#fff} .btn.g{background:#eef0f5;color:var(--ink2)} .btn.line{background:#fff;border:1.5px solid var(--line2);color:var(--ink2)}
+  .btn:disabled{opacity:.45;cursor:not-allowed} .btn:not(:disabled):hover{filter:brightness(1.05);transform:translateY(-1px)}
+  .acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+  .fb{font-size:13.5px;margin-top:10px;padding:9px 12px;border-radius:10px;display:none}
+  .fb.ok{display:block;background:var(--ok-soft);color:var(--ok)} .fb.bad{display:block;background:var(--bad-soft);color:var(--bad)} .fb.info{display:block;background:var(--p-soft);color:var(--p)}
+  .model{display:none;background:#fffaf1;border:1px solid #ffe3b3;border-radius:12px;padding:12px 16px;font-size:14px;margin-top:12px;line-height:1.7}
+  .model.show{display:block} .model b{color:#b45309} .model .src{display:block;font-size:12px;color:#8a6d3b;margin-top:6px}
+  .kw{display:inline-block;background:#eef1fd;border:1px solid var(--p-line);border-radius:6px;padding:0 6px;font-size:12.5px;margin:2px} .kw.hit{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+  .selfchk td label{margin:0 6px;cursor:pointer}
+  .foot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 26px;border-top:1px solid var(--line);background:#fafbfd;border-radius:0 0 var(--r) var(--r)}
+  .foot .st-txt{font-size:12.5px;color:var(--muted)} .foot .st-txt b{color:var(--ok)} .nav{display:flex;gap:8px}
+  /* 링크 카드 */
+  .links{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+  .link{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;transition:.15s}
+  .link:hover{border-color:var(--p);box-shadow:0 10px 24px -12px rgba(52,83,216,.4);transform:translateY(-2px)}
+  .link .th{aspect-ratio:3/2;background:#eef0f5;overflow:hidden} .link .th img{width:100%;height:100%;object-fit:cover;display:block}
+  .link .bd{padding:10px 12px 12px}
+  .link .k{font-size:10.5px;font-weight:700;color:#fff;background:var(--muted);border-radius:6px;padding:1px 7px;margin-right:5px}
+  .link .k.v{background:#d13c3c}.link .k.t{background:var(--ok)}.link .k.s{background:var(--p)}.link .k.g{background:#111}.link .k.n{background:var(--acc)}.link .k.d{background:#6b4f2a}
+  .link .src{font-size:10.5px;color:var(--muted)}
+  .link b{display:block;font-size:14.5px;margin-top:4px;line-height:1.35}
+  .link p{margin:4px 0 0;font-size:12.5px;color:var(--muted);line-height:1.5}
+  .link .task{margin-top:7px;font-size:12.5px;color:var(--ink2);background:#f6f7fb;border-radius:8px;padding:6px 8px;line-height:1.5}
+  details.teacher{margin-top:14px} details.teacher summary{cursor:pointer;font-weight:700;color:#b45309;font-size:13.5px}
+  .ans{background:#fffaf1;border:1px solid #ffe3b3;border-radius:12px;padding:10px 14px;font-size:14px;margin-top:6px;line-height:1.7} .ans b{color:#b45309}
+  /* 반응형 보강 */
+  .topbar .in,.layout{max-width:1440px}
+  .fig>*,.part-h>div,.ba>*,.lab-b>*{min-width:0}
+  .tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0}
+  .tscroll>table{margin:0;min-width:100%}
+  img{max-width:100%;height:auto}
+  @media(max-width:1024px) and (min-width:901px){.layout{grid-template-columns:230px 1fr}}
+  @media(max-width:900px){.tools .ib{padding:6px 9px;font-size:12px}}
+  @media(max-width:600px){
+    body{font-size:15px}
+    .sh h2{font-size:19px;line-height:1.4}
+    input[type=text],input[type=number],select,textarea{font-size:16px}  /* iOS 확대 방지 */
+    input.short{width:60px;padding:8px 6px}
+    .blank-in{max-width:100%}
+    .tscroll>table{width:max-content;min-width:100%}
+    .tscroll td,.tscroll th{white-space:nowrap}
+    .tscroll td.l{white-space:normal;min-width:180px}
+    .opt{padding:8px 14px}
+    .row,.line{line-height:2.1}
+    .foot{position:sticky;bottom:0;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);z-index:5}
+    .foot .nav .btn{padding:12px 14px}
+    .links{grid-template-columns:1fr 1fr;gap:10px}
+    .tools .ib{flex:1 1 auto;text-align:center}
+  }
+  @media(max-width:420px){.links{grid-template-columns:1fr}}
+  .site-foot{max-width:1440px;margin:0 auto;padding:6px 20px 28px;text-align:center;color:var(--muted);font-size:12.5px;line-height:1.8}
+  .site-foot b{color:var(--ink2);font-size:13.5px}
+</style>
+<style>
+  .fig{display:grid;grid-template-columns:minmax(0,46%) 1fr;gap:18px;align-items:center;margin:4px 0 8px}
+  @media(max-width:760px){.fig{grid-template-columns:1fr}}
+  .fig img{width:100%;border-radius:14px;border:1px solid var(--line);display:block;background:#fff}
+  .wide{width:100%;border-radius:14px;border:1px solid var(--line);display:block;margin:2px 0 10px}
+  .cap{font-size:12px;color:var(--muted);margin-top:4px;text-align:center}
+  .blank-in{width:108px;text-align:center;border:0;border-bottom:2px solid var(--p);border-radius:0;padding:4px 2px;font-weight:700;color:var(--p);background:transparent}
+  .blank-in:focus{box-shadow:none;border-bottom-color:var(--acc)}
+  .line{font-size:15px;line-height:2.1}
+  .tb-lab{display:inline-block;font-size:11px;font-weight:800;color:#fff;background:#b45309;border-radius:6px;padding:1px 8px;margin-right:6px;vertical-align:2px}
+  .qr{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:center;background:#eef3fb;border:1px solid #cdd9f2;border-radius:16px;padding:16px}
+  @media(max-width:600px){.qr{grid-template-columns:1fr;text-align:center}}
+  .qr img{width:140px;height:140px;image-rendering:pixelated;background:#fff;border-radius:10px;padding:6px}
+  .go{display:inline-flex;gap:6px;align-items:center;background:var(--p);color:#fff;text-decoration:none;font-weight:700;border-radius:10px;padding:9px 14px;font-size:14px}
+  .three{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px}
+  @media(max-width:760px){.three{grid-template-columns:1fr}}
+  .three div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fbfbfe;font-size:14.5px;line-height:1.9}
+  .three b{display:block;margin-bottom:2px}
+
+  .part{padding:4px 0 22px;margin-bottom:18px;border-bottom:1px dashed var(--line2)}
+  .part:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+  .part-h{display:flex;gap:10px;align-items:center;margin:4px 0 12px}
+  .part-n{width:26px;height:26px;border-radius:50%;background:var(--p);color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center;flex:none}
+  .part-h b{display:block;font-size:16px}
+  .part-h small{display:block;font-size:12px;color:var(--muted)}
+
+  /* 왼쪽 박스 접기/펼치기 */
+  .rail-toggle{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:40;border:1px solid var(--line2);border-left:0;background:#fff;color:var(--ink2);
+    border-radius:0 12px 12px 0;padding:14px 7px;cursor:pointer;font-weight:700;font-size:12.5px;writing-mode:vertical-rl;letter-spacing:.08em;box-shadow:var(--shadow)}
+  .rail-toggle:hover{color:var(--p);border-color:var(--p)}
+  body.rail-off aside{display:none}
+  body.rail-off .layout{grid-template-columns:1fr}
+  @media(max-width:900px){.rail-toggle{display:none}}
+
+  .home{display:inline-flex;align-items:center;gap:6px;flex:none;text-decoration:none;background:var(--navy);color:#fff;border-radius:12px;padding:8px 12px 8px 10px;font-weight:700;font-size:13px;box-shadow:0 4px 12px -6px rgba(28,43,90,.6);transition:.15s}
+  .home:hover{background:var(--p);transform:translateY(-1px)}
+  @media(max-width:600px){.home span{display:none}.home{padding:8px}}
+  .lab{margin-top:14px;border:1px solid #cdd9f2;background:#f6f9ff;border-radius:16px;padding:14px 16px}
+  .lab-h{font-weight:800;color:var(--navy);margin-bottom:10px}.lab-h small{font-weight:400;color:var(--muted);margin-left:8px}
+  .lab-b{display:grid;grid-template-columns:260px 1fr;gap:18px;align-items:center}
+  @media(max-width:600px){.lab-b{grid-template-columns:1fr}}
+  #labSvg{width:100%;max-width:260px;background:#fff;border-radius:12px;border:1px solid var(--line)}
+  .lab-c{display:flex;flex-direction:column;gap:10px;font-size:14.5px}.lab-c label{display:flex;align-items:center;gap:10px}
+  .lab-c input[type=range]{flex:1;accent-color:var(--p)}.lab-c b{min-width:34px;text-align:right}
+  .lab-c select{font:inherit;padding:4px 8px;border-radius:8px;border:1px solid var(--line2)}
+  .lab-msg{background:#fff;border:1px dashed var(--line2);border-radius:10px;padding:8px 12px;font-size:14px}.lab-msg.ok{border-color:#1f9d6a;color:#137a52;background:#eefaf3}
+  .lab-note{font-size:12.5px;color:var(--muted);margin:8px 0 0}
+  table.tt td,table.tt th{padding:6px 4px}
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="mathAll()"></script>
+<script>function mathAll(el){if(window.renderMathInElement)renderMathInElement(el||document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false});}</script>
+<style>.katex{font-size:1.08em}</style>
+<!-- 넓은 화면 시작 -->
+<style>
+  @media(min-width:1500px){.topbar .in,.layout,.site-foot{max-width:1720px}.links{grid-template-columns:repeat(auto-fill,minmax(max(200px,calc((100% - 48px)/5)),1fr))}}
+  @media(max-width:1100px){.topnav{display:none!important}}
+  /* 노트북·넓은 화면에서 글씨가 작다는 요청(2026-09-26): 페이지 전체를 약 3단계 확대 */
+  @media(min-width:1024px){body{zoom:1.25}}
+  @media(min-width:1440px){body{zoom:1.35}}
+  @media(min-width:1900px){body{zoom:1.5}}
+</style>
+<!-- 넓은 화면 끝 -->
+</head>
+
+<body>
+
+<div class="topbar"><div class="in">
+  <a class="home" href="index.html" title="메인으로" aria-label="메인으로"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg><span>메인</span></a>
+  <div class="brand"><a href="index.html">인공지능 수학 · 차시별 학습 활동지</a><strong>3차시 퍼셉트론과 논리 연산</strong></div>
+<!-- 위 차시 이동 시작 --><span class="topnav" style="display:flex;gap:6px"><a href="lesson02.html" title="2차시 인공신경망과 퍼셉트론" style="padding:4px 9px;border:1px solid var(--line,#dde3ee);border-radius:8px;text-decoration:none;color:inherit;font-size:13px;white-space:nowrap">◀ 2차시</a><a href="lesson04.html" title="4차시 전문가 시스템과 알고리즘" style="padding:4px 9px;border:1px solid var(--line,#dde3ee);border-radius:8px;text-decoration:none;color:inherit;font-size:13px;white-space:nowrap">4차시 ▶</a></span><!-- 위 차시 이동 끝 -->
+  <div class="prog"><div class="bar"><i id="barFill"></i></div><small id="progTxt">0 / 0</small></div>
+  <div class="tools">
+    <a class="ib" href="../3차시_퍼셉트론과_논리_연산_학생활동지.pdf" target="_blank">🖨 학생 활동지 PDF(A4 2쪽)</a>
+    <a class="ib" href="../3차시_퍼셉트론과_논리_연산_학생활동지.hwpx" download>📄 한글 파일(HWPX)</a>
+    <button class="ib" onclick="saveAll()">💾 저장</button>
+    <button class="ib" onclick="clearAll()" title="모든 답안 지우기">↺</button>
+  </div>
+</div></div>
+
+<button class="rail-toggle" id="railBtn" onclick="toggleRail()" title="왼쪽 박스 접기/펼치기">◀ 왼쪽 메뉴 접기</button>
+<div class="layout">
+<aside>
+  <div class="lesson" onclick="if(!event.target.closest('a'))toggleRail()" style="cursor:pointer" title="누르면 왼쪽 박스를 접습니다">
+    <div class="no">Ⅰ. 인공지능과 빅데이터 › 1. 인공지능 › 2. 인공지능의 역사 속 수학의 역할</div>
+    <h1>3차시 · 퍼셉트론과 논리 연산</h1>
+    <p>씨마스 교과서 20~25쪽 · 지도서 Ⅰ-1-2 · 성취기준 [12인수01-02]</p>
+    <div class="goalbox"><b>활동 목표</b> 진리표로 논리 연산의 진릿값을 구하고, 다층 퍼셉트론으로 배타적 논리합 문제를 해결하는 과정을 이해할 수 있다. <span style="opacity:.75">(지도서 지도 목표)</span></div>
+    <div class="dl"><a href="../3차시_퍼셉트론과_논리_연산_학생활동지.pdf" target="_blank">활동지 PDF</a><a href="../3차시_퍼셉트론과_논리_연산_학생활동지.hwpx" download>한글 HWPX</a></div>
+  </div>
+  <nav class="steps" id="stepNav"></nav>
+</aside>
+
+<div class="stage" id="stage">
+
+<!-- ① -->
+<article class="screen" data-step="1" data-stitle="마중 퀴즈" data-time="5분" data-title="복습 · 인공지능의 역사 속 수학" data-need="before">
+  <div class="sh"><div class="kicker">① 마중 퀴즈 <span class="time">5분</span></div>
+    <h2>퍼셉트론은 무엇을 못 했을까?</h2><div class="ref">2차시 복습 · 교과서 20쪽 생각 열기 연표·25쪽 재구성</div></div>
+  <div class="sb">
+    <div class="line"><b>[2차시 복습]</b> 퍼셉트론은 입력값과 <input class="blank-in" id="r1" data-min="2">를 곱해 더한 값이 <input class="blank-in" id="r2" data-min="2"> 이상이면 \(1\), 아니면 \(0\)을 출력한다.</div>
+    <div class="acts"><button class="btn p" onclick="chk1()">확인</button></div><div class="fb" id="fb1"></div>
+    <div class="fig" style="margin-top:14px">
+      <div><img src="assets/lesson03/photo_history.jpg" alt="Mark I 퍼셉트론 사진과 마빈 민스키 사진">
+        <div class="cap">▲ Mark I 퍼셉트론(1958)과 마빈 민스키<br><span style="font-size:11px">사진 <a href="https://commons.wikimedia.org/wiki/File:330-PSA-80-60_(USN_710739)_(20897323365).jpg" target="_blank" rel="noopener">미국 해군</a>(퍼블릭 도메인) · <a href="https://commons.wikimedia.org/wiki/File:Marvin_Minsky_(cropped).jpg" target="_blank" rel="noopener">David Orban</a>(<a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>)</span></div></div>
+      <div><p class="prompt"><span class="tb-lab">교과서 20쪽 생각 열기 연표·25쪽 재구성</span>인공지능의 역사 속 수학</p>
+        <p style="margin:0 0 8px">1957년 로젠블랫의 퍼셉트론은 큰 기대를 받았지만, 1969년 민스키와 페퍼트가 한계를 짚자 신경망 연구는 정체를 겪었어요.</p>
+        <p class="prompt">퍼셉트론이 못 한 일은 무엇이었을까? <small style="font-weight:400;color:var(--muted)">(교사 재구성 질문 · 내 생각 — ④에서 다시 봅니다)</small></p>
+        <textarea id="before" placeholder="지금 아는 만큼 써 보자."></textarea></div>
+    </div>
+  </div>
+</article>
+
+<!-- ② -->
+<article class="screen" data-step="2" data-stitle="교과서 활동 ➊" data-time="15분" data-title="교과서 21~23쪽" data-need="op1,op2,op3,op4,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,p1,p4,p7,pf,pg">
+  <div class="sh"><div class="kicker">② 교과서 활동 ➊ <span class="time">15분</span></div>
+    <h2>논리 연산과 진리표, 퍼셉트론으로 구현하기</h2><div class="ref">교과서 21~23쪽 · 21쪽 논리 연산자·확인하기 1 → 22쪽 진리표 → 22~23쪽 퍼셉트론을 이용한 논리합·논리곱</div></div>
+  <div class="sb">
+    <div class="part"><div class="part-h"><span class="part-n">1</span><div><b>논리 연산자</b><small>교과서 21쪽</small></div></div>
+      <p style="margin:0 0 10px">참 또는 거짓을 명확히 구분할 수 있는 문장이나 식을 <b>명제</b>, 명제의 참과 거짓을 <b>진릿값</b>이라 한다. 프로그래밍에서는 참을 \(1\), 거짓을 \(0\)으로 나타낸다.</p>
+      <div class="fig">
+        <div><img src="assets/lesson03/fig_circuit.jpg" alt="스위치 두 개를 직렬로 연결한 회로와 병렬로 연결한 회로 삽화"><div class="cap">왼쪽: 스위치를 한 줄로(직렬) · 오른쪽: 두 갈래로(병렬)</div></div>
+        <div><table><tr><th>연산자</th><th>기호</th><th>뜻</th></tr>
+          <tr><td>NOT (부정)</td><td>\(\sim p\)</td><td class="l">참이면 거짓, 거짓이면 <input class="blank-in" id="op1" style="width:70px" data-min="1"></td></tr>
+          <tr><td>OR (논리합)</td><td>\(p\vee q\)</td><td class="l"><input class="blank-in" id="op2" style="width:90px" data-min="2"> 참이면 참</td></tr>
+          <tr><td>AND (논리곱)</td><td>\(p\wedge q\)</td><td class="l"><input class="blank-in" id="op3" style="width:90px" data-min="2"> 참이면 참</td></tr>
+          <tr><td>XOR (배타적 논리합)</td><td>\(p\oplus q\)</td><td class="l"><input class="blank-in" id="op4" style="width:90px" data-min="2"> 참이면 참</td></tr></table>
+          <div class="row" style="margin-top:8px">스위치·전구가 켜지면 \(1\)이라 할 때, 논리곱(AND)과 같은 회로는
+            <label class="opt"><input type="radio" name="cir" value="왼쪽">왼쪽</label><label class="opt"><input type="radio" name="cir" value="오른쪽">오른쪽</label> <small>(교사 보충 · 지도서 92쪽 내용 연구)</small></div></div>
+      </div>
+      <div class="acts"><button class="btn p" onclick="chkOp()">확인</button></div><div class="fb" id="fbOp"></div>
+    </div>
+    <div class="part"><div class="part-h"><span class="part-n">2</span><div><b>확인하기 1</b><small>교과서 21쪽 (1)</small></div></div>
+      <p class="prompt">\(p\): \(4\)와 \(6\)은 서로소이다. &nbsp; \(q\): \(3\)과 \(6\)의 최대공약수는 \(3\)이다.</p>
+      <div class="row">\(p\vee q\) <label class="opt"><input type="radio" name="k1" value="참">참</label><label class="opt"><input type="radio" name="k1" value="거짓">거짓</label>
+        &nbsp; \(p\wedge q\) <label class="opt"><input type="radio" name="k2" value="참">참</label><label class="opt"><input type="radio" name="k2" value="거짓">거짓</label>
+        &nbsp; \(p\oplus q\) <label class="opt"><input type="radio" name="k3" value="참">참</label><label class="opt"><input type="radio" name="k3" value="거짓">거짓</label></div>
+      <div class="acts"><button class="btn p" onclick="chkK()">확인</button></div><div class="fb" id="fbK"></div>
+    </div>
+    <div class="part"><div class="part-h"><span class="part-n">3</span><div><b>진리표</b><small>교과서 22쪽 · 참 = \(1\), 거짓 = \(0\)</small></div></div>
+      <table class="tt"><tr><th>\(p\)</th><th>\(q\)</th><th>\(\sim p\)</th><th>\(\sim q\)</th><th>\(p\vee q\) (논리합)</th><th>\(p\wedge q\) (논리곱)</th><th>\(p\oplus q\) (배타적 논리합)</th></tr>
+        <tr><td>\(0\)</td><td>\(0\)</td><td>\(1\)</td><td>\(1\)</td><td>\(0\)</td><td>\(0\)</td><td><input type="number" class="short" data-min="1" id="t7"></td></tr>
+        <tr><td>\(0\)</td><td>\(1\)</td><td>\(1\)</td><td><input type="number" class="short" data-min="1" id="t1"></td><td><input type="number" class="short" data-min="1" id="t3"></td><td>\(0\)</td><td><input type="number" class="short" data-min="1" id="t8"></td></tr>
+        <tr><td>\(1\)</td><td>\(0\)</td><td>\(0\)</td><td><input type="number" class="short" data-min="1" id="t2"></td><td><input type="number" class="short" data-min="1" id="t4"></td><td><input type="number" class="short" data-min="1" id="t5"></td><td><input type="number" class="short" data-min="1" id="t9"></td></tr>
+        <tr><td>\(1\)</td><td>\(1\)</td><td>\(0\)</td><td>\(0\)</td><td>\(1\)</td><td><input type="number" class="short" data-min="1" id="t6"></td><td><input type="number" class="short" data-min="1" id="t10"></td></tr></table>
+      <div class="acts"><button class="btn p" onclick="chkT()">확인</button></div><div class="fb" id="fbT"></div>
+    </div>
+    <div class="part"><div class="part-h"><span class="part-n">4</span><div><b>퍼셉트론을 이용한 논리합, 논리곱</b><small>교과서 22~23쪽 · 가중치 \(w_1=1,\ w_2=1\)이면 \(x=x_1\times 1+x_2\times 1=x_1+x_2\)</small></div></div>
+      <table><tr><th>\(x_1\)</th><th>\(x_2\)</th><th>\(x=x_1+x_2\)</th><th>\(f(x)\) (임곗값 \(1\))</th><th>\(g(x)\) (임곗값 \(2\))</th></tr>
+        <tr><td>\(0\)</td><td>\(0\)</td><td>\(0\)</td><td>\(0\)</td><td>\(0\)</td></tr>
+        <tr><td>\(0\)</td><td>\(1\)</td><td><input type="number" class="short" data-min="1" id="p1"></td><td><input type="number" class="short" data-min="1" id="p2"></td><td><input type="number" class="short" data-min="1" id="p3"></td></tr>
+        <tr><td>\(1\)</td><td>\(0\)</td><td><input type="number" class="short" data-min="1" id="p4"></td><td><input type="number" class="short" data-min="1" id="p5"></td><td><input type="number" class="short" data-min="1" id="p6"></td></tr>
+        <tr><td>\(1\)</td><td>\(1\)</td><td><input type="number" class="short" data-min="1" id="p7"></td><td><input type="number" class="short" data-min="1" id="p8"></td><td><input type="number" class="short" data-min="1" id="p9"></td></tr></table>
+      <div class="line">\(f(x)=\begin{cases}0&(x<1)\\1&(x\ge 1)\end{cases}\) 는 논리 <input class="blank-in" id="pf" style="width:70px" data-min="1"> 연산, &nbsp;
+        \(g(x)=\begin{cases}0&(x<2)\\1&(x\ge 2)\end{cases}\) 는 논리 <input class="blank-in" id="pg" style="width:70px" data-min="1"> 연산이 된다.</div>
+      <div class="acts"><button class="btn p" onclick="chkP()">확인</button></div><div class="fb" id="fbP"></div>
+    </div>
+  </div>
+</article>
+
+<!-- ③ -->
+<article class="screen" data-step="3" data-stitle="교과서 활동 ➋" data-time="10분" data-title="교과서 24~25쪽 · 직접 해 보기" data-need="cw,z1,z2,z3,z4,z5,z6,y1,y2,y3,nx,qr1,qr2">
+  <div class="sh"><div class="kicker">③ 교과서 활동 ➋ <span class="time">10분</span></div>
+    <h2>단층 퍼셉트론의 한계와 다층 퍼셉트론</h2><div class="ref">교과서 25쪽 논리 연산에 따른 분류 방식 → 24쪽 다층 퍼셉트론으로 배타적 논리합 → 논리 회로 탐정</div></div>
+  <div class="sb">
+    <div class="part"><div class="part-h"><span class="part-n">1</span><div><b>논리 연산에 따른 분류 방식</b><small>교과서 25쪽</small></div></div>
+      <img class="wide" src="assets/lesson03/fig_classify.png" alt="논리합, 논리곱은 직선 하나로 나뉘고 배타적 논리합은 나뉘지 않는 그림">
+      <p style="margin:6px 0 10px">퍼셉트론은 진릿값이 같은 점들을 <b>직선 하나로</b> 구분한다.</p>
+      <div class="row">(a) 논리합, (b) 논리곱: 직선 하나로 <label class="opt"><input type="radio" name="cab" value="가능">가능</label><label class="opt"><input type="radio" name="cab" value="불가능">불가능</label></div>
+      <div class="row">(c) 배타적 논리합: 직선 하나로 <label class="opt"><input type="radio" name="cc" value="가능">가능</label><label class="opt"><input type="radio" name="cc" value="불가능">불가능</label>
+        → 인공신경망 연구가 한동안 <input class="blank-in" id="cw" style="width:80px" data-min="2">를 겪음</div>
+      <div class="acts"><button class="btn p" onclick="chkC()">확인</button></div><div class="fb" id="fbC"></div>
+      <div class="lab">
+        <div class="lab-h">🧪 직접 해 보기 — 직선 하나로 나눠 보기 <small>\(w_1x_1+w_2x_2\ge c\) 이면 \(1\)</small></div>
+        <div class="lab-b">
+          <svg id="labSvg" viewBox="0 0 260 260" aria-label="네 점과 경계 직선"></svg>
+          <div class="lab-c">
+            <label>목표 연산 <select id="labOp" onchange="labDraw()"><option value="or">논리합(OR)</option><option value="and">논리곱(AND)</option><option value="xor">배타적 논리합(XOR)</option></select></label>
+            <label>\(w_1\) <input type="range" id="lw1" min="-3" max="3" step="0.5" value="1" oninput="labDraw()"> <b id="lw1v"></b></label>
+            <label>\(w_2\) <input type="range" id="lw2" min="-3" max="3" step="0.5" value="1" oninput="labDraw()"> <b id="lw2v"></b></label>
+            <label>\(c\) <input type="range" id="lc" min="-3" max="3" step="0.5" value="2" oninput="labDraw()"> <b id="lcv"></b></label>
+            <div id="labMsg" class="lab-msg"></div>
+          </div>
+        </div>
+        <p class="lab-note">● 목표가 \(1\)인 점, ○ 목표가 \(0\)인 점 · 파란 영역은 퍼셉트론이 \(1\)을 내는 곳. XOR에서 네 점을 모두 맞히는 직선을 찾을 수 있을까?</p>
+      </div>
+    </div>
+    <div class="part"><div class="part-h"><span class="part-n">2</span><div><b>다층 퍼셉트론으로 배타적 논리합</b><small>교과서 24쪽 · \(f(x)=\begin{cases}0&(x<3)\\1&(x\ge 3)\end{cases}\)</small></div></div>
+      <div class="fig">
+        <div><img src="assets/lesson03/fig_xor_net.png" alt="입력층 x1, x2와 은닉층 z1, z2, 출력층 y로 이루어진 다층 퍼셉트론과 가중치"></div>
+        <div><table><tr><th>\(x_1\)</th><th>\(x_2\)</th><th>\(z_1\)</th><th>\(z_2\)</th><th>\(y\)</th></tr>
+          <tr><td>\(0\)</td><td>\(0\)</td><td>\(0\)</td><td>\(0\)</td><td>\(0\)</td></tr>
+          <tr><td>\(0\)</td><td>\(1\)</td><td><input type="number" class="short" data-min="1" id="z1"></td><td><input type="number" class="short" data-min="1" id="z2"></td><td><input type="number" class="short" data-min="1" id="y1"></td></tr>
+          <tr><td>\(1\)</td><td>\(0\)</td><td><input type="number" class="short" data-min="1" id="z3"></td><td><input type="number" class="short" data-min="1" id="z4"></td><td><input type="number" class="short" data-min="1" id="y2"></td></tr>
+          <tr><td>\(1\)</td><td>\(1\)</td><td><input type="number" class="short" data-min="1" id="z5"></td><td><input type="number" class="short" data-min="1" id="z6"></td><td><input type="number" class="short" data-min="1" id="y3"></td></tr></table>
+          <div class="line">\(y=x_1\oplus x_2\) 이므로 퍼셉트론 <input type="number" class="short" data-min="1" id="nx" style="width:60px">개로 배타적 논리합을 구현한다.</div></div>
+      </div>
+      <div class="acts"><button class="btn p" onclick="chkX()">확인</button></div><div class="fb" id="fbX"></div>
+    </div>
+    <div class="part"><div class="part-h"><span class="part-n">3</span><div><b>▶ 직접 해 보기 — 논리 회로 탐정</b><small>AI_MATH 웹 교재 · 대전대신고 하진수</small></div></div>
+      <div class="qr">
+        <img src="assets/lesson03/qr_logic.png" alt="논리 회로 탐정 QR 코드">
+        <div><p style="margin:0 0 8px">QR로 접속해 <b>스위치 \(p,\ q\)를 눌러 보며</b> 전구 반응을 조사하고, 블랙박스 속 게이트를 맞혀 보자.</p>
+          <a class="go" href="https://hajinsu9951.github.io/AI_MATH/games/logic.html" target="_blank" rel="noopener">논리 회로 탐정 열기 ↗</a></div>
+      </div>
+      <p class="prompt" style="margin-top:14px">① 스위치 \(p,\ q\)의 네 경우 중 전구가 켜진 경우를 진리표로 적어 보자.</p>
+      <textarea class="s" id="qr1" placeholder="예: (p, q) = (0, 0) → 꺼짐, ..."></textarea>
+      <p class="prompt">② 블랙박스 속 게이트는 무엇이었고, 어떻게 알아냈나?</p>
+      <textarea class="s" id="qr2"></textarea>
+      <div class="acts"><button class="btn g" data-need="qr1,qr2" data-model="mQr" onclick="reveal(this)">예시 답안과 비교</button></div>
+      <div class="model" id="mQr">네 경우 \((0,0),\ (0,1),\ (1,0),\ (1,1)\)을 모두 눌러 전구의 켜짐(\(1\))·꺼짐(\(0\))을 적으면 출력 열이 나온다. 출력 열이 \(0\ 0\ 0\ 1\)이면 논리곱, \(0\ 1\ 1\ 1\)이면 논리합, \(0\ 1\ 1\ 0\)이면 배타적 논리합이다. <b>진리표의 출력 열</b>로 게이트를 판별한다.<span class="src">교과서 22쪽 진리표 · 지도서 내용 연구 ‘논리 회로’</span></div>
+    </div>
+  </div>
+</article>
+
+<!-- ④ -->
+<article class="screen" data-step="4" data-stitle="핵심 질문" data-time="10분" data-title="단층 퍼셉트론의 한계와 극복" data-need="core">
+  <div class="sh"><div class="kicker">④ 핵심 질문 <span class="time">10분</span></div>
+    <h2>단층 퍼셉트론은 왜 배타적 논리합을 구현할 수 없었고, 이 한계는 어떻게 극복되었을까?</h2><div class="ref">교과서 25쪽 · ①에서 쓴 내 생각과 비교해 보자</div></div>
+  <div class="sb">
+    <div class="ba"><div class="bab"><h4>수업 전 내 생각 (①)</h4><div id="beforeCopy" style="font-size:14px;min-height:60px;white-space:pre-wrap"></div></div>
+      <div class="bab"><h4>근거를 들어 설명하기</h4><textarea id="core" style="min-height:110px" placeholder="네 점의 위치, 직선, 은닉층, 역전파 …"></textarea></div></div>
+    <div class="acts"><button class="btn g" data-need="core" data-model="mQ" onclick="reveal(this)">예시 답안과 비교</button></div>
+    <div class="model" id="mQ">단층 퍼셉트론은 진릿값이 같은 점들을 <b>직선 하나로</b> 구분한다. 배타적 논리합은 \((0,1),\ (1,0)\)이 \(1\)이고 \((0,0),\ (1,1)\)이 \(0\)이라 <b>직선 하나로 나눌 수 없어</b> 구현할 수 없었고, 이 때문에 인공신경망 연구가 정체되었다. 이후 1986년 힌턴 등이 <b>오류 역전파 알고리즘</b>으로 은닉층이 있는 <b>다층 퍼셉트론</b>을 학습시키는 데 성공하면서 극복되었다. 핵심 낱말: <span class="kw" data-w="직선">직선</span><span class="kw" data-w="다층|은닉|2개|두 개">다층·은닉층</span><span class="kw" data-w="역전파">역전파</span><span class="kw" data-w="정체|겨울">정체</span><span class="src">교과서 24~25쪽 · 지도서 보충 자료 ‘배타적 논리합의 인공신경 모델에서 역할’</span></div>
+  </div>
+</article>
+
+<!-- ⑤ -->
+<article class="screen" data-step="5" data-stitle="형성 평가·자기 점검" data-time="10분" data-title="기초 · 기본 · 발전 · 자기 점검" data-need="">
+  <div class="sh"><div class="kicker">⑤ 수준별 형성 평가 <span class="time">10분</span></div>
+    <h2>수준별 형성 평가 / 자기 점검</h2><div class="ref">기초 교과서 22쪽 확인하기 2 · 기본 교과서 23쪽 확인하기 3, 4 · 발전 교과서 24쪽 확인하기 5 변형</div></div>
+  <div class="sb">
+    <p class="prompt"><span class="tag lv1">기초</span>참이면 \(1\), 거짓이면 \(0\)으로 나타내시오.</p>
+    <div class="row">(1) \(p\): 지구는 행성이다. \(q\): \((1+i)^2=2\)이다. → \(p\vee q=\) <input type="number" class="short" data-min="1" id="e1"></div>
+    <div class="row">(2) \(p\): 홀수는 소수이다. \(q\): \(35\)는 두 소수의 곱으로 나타낼 수 있다. → \(p\wedge q=\) <input type="number" class="short" data-min="1" id="e2"></div>
+    <p class="prompt"><span class="tag lv2">기본</span>\(f(x)=\begin{cases}0&(x&lt;c)\\1&(x\ge c)\end{cases}\) 일 때 임곗값 \(c\)의 값의 범위</p>
+    <div class="row">\(w_1=3,\ w_2=2\), 논리합(OR): <input type="number" class="short" data-min="1" id="c1" style="width:60px"> \(&lt;c\le\) <input type="number" class="short" data-min="1" id="c2" style="width:60px"></div>
+    <div class="row">\(w_1=1,\ w_2=2\), 논리곱(AND): <input type="number" class="short" data-min="1" id="c3" style="width:60px"> \(&lt;c\le\) <input type="number" class="short" data-min="1" id="c4" style="width:60px"></div>
+    <p class="prompt"><span class="tag lv3">발전</span>[교과서 24쪽 확인하기 5 변형] ③-2와 같은 구조에서 \(w_{11}=3,\ w_{12}=1,\ w_{21}=2,\ w_{22}=1,\ w_{31}=3,\ w_{32}=-3\), \(f(x)=\begin{cases}0&(x<1)\\1&(x\ge 1)\end{cases}\)</p>
+    <table><tr><th>\((x_1,\ x_2)\)</th><th>\((0,\ 1)\)</th><th>\((1,\ 0)\)</th><th>\((1,\ 1)\)</th></tr>
+      <tr><th>출력 \(y\)</th><td><input type="number" class="short" data-min="1" id="d1"></td><td><input type="number" class="short" data-min="1" id="d2"></td><td><input type="number" class="short" data-min="1" id="d3"></td></tr></table>
+    <div class="row">이 퍼셉트론은 배타적 논리합을 구현하는가? <label class="opt"><input type="radio" name="dx" value="예">예</label><label class="opt"><input type="radio" name="dx" value="아니요">아니요</label></div>
+    <div class="acts"><button class="btn p" onclick="chkE()">확인</button></div><div class="fb" id="fbE"></div>
+    <table class="selfchk" style="margin-top:14px"><tr><th class="l">자기 점검</th><th style="width:170px">○ / △ / ×</th></tr>
+      <tr><td class="l">논리 연산자(부정·논리합·논리곱·배타적 논리합)의 뜻을 알고 진리표를 완성할 수 있다.</td><td><label><input type="radio" name="sc1" value="3">○</label><label><input type="radio" name="sc1" value="2">△</label><label><input type="radio" name="sc1" value="1">×</label></td></tr>
+      <tr><td class="l">가중치와 임곗값을 정해 퍼셉트론으로 논리합·논리곱을 구현할 수 있다.</td><td><label><input type="radio" name="sc2" value="3">○</label><label><input type="radio" name="sc2" value="2">△</label><label><input type="radio" name="sc2" value="1">×</label></td></tr>
+      <tr><td class="l">단층 퍼셉트론이 배타적 논리합을 구현하지 못하는 까닭을 설명할 수 있다.</td><td><label><input type="radio" name="sc3" value="3">○</label><label><input type="radio" name="sc3" value="2">△</label><label><input type="radio" name="sc3" value="1">×</label></td></tr></table>
+  </div>
+</article>
+
+<!-- ⑥ -->
+<article class="screen" data-step="6" data-stitle="활동 관련 자료 링크" data-time="" data-title="탐구 과제가 있는 자료" data-need="">
+  <div class="sh"><div class="kicker">⑥ 활동 관련 자료 링크</div>
+    <h2>보고 나서 답할 질문이 있는 자료</h2><div class="ref">📘 교과서 · 🧪 조작 활동 · 🎬 영상 · 📘 지도서 자료 · 🐙 AI_MATH(대전대신고 하진수) — 자료마다 <u>탐구 과제</u>가 붙어 있습니다.</div></div>
+  <div class="sb">
+    <div class="links">
+      <a class="link" href="textbook.html?p=25" target="_blank" rel="noopener"><div class="th"><img src="assets/thumbs/L03_tb25.jpg" alt="교과서 25쪽"></div><div class="bd"><span class="k s">교과서</span><span class="src">씨마스 교과서 25쪽</span><b>단층 퍼셉트론을 이용한 논리 연산의 한계점은 무엇일까?</b><p>교과서 파일의 25쪽이 바로 열립니다.</p><div class="task">과제: 로젠블랫(1957) → 민스키·페퍼트(1969) → 역전파(1986)의 흐름을 세 문장으로 정리하기</div></div></a>
+      <a class="link" href="https://hajinsu9951.github.io/AI_MATH/games/logic.html" target="_blank" rel="noopener"><div class="th"><img src="assets/thumbs/L03_01.jpg" alt=""></div><div class="bd"><span class="k t">조작 활동 · QR</span><span class="src">AI_MATH · 대전대신고 하진수</span><b>논리 회로 탐정 — 블랙박스 회로 맞히기</b><p>스위치를 눌러 전구 반응을 조사하고 게이트 블록으로 회로를 맞힌다.</p><div class="task">과제: 전구 반응을 진리표로 적은 뒤 게이트를 판정한 근거 쓰기</div></div></a>
+      <a class="link" href="https://hajinsu9951.github.io/AI_MATH/" target="_blank" rel="noopener"><div class="th"><img src="assets/thumbs/L03_03.jpg" alt=""></div><div class="bd"><span class="k g">웹 교재</span><span class="src">AI_MATH · 대전대신고 하진수</span><b>3차시 「규칙으로 생각하는 AI」</b><p>진리표를 먼저 예측하고 회로에서 확인한다. (차시 목록 → 3차시)</p><div class="task">과제: 계단 양쪽 전등 스위치가 왜 배타적 논리합인지 설명하기</div></div></a>
+      <a class="link" href="https://dshskr.notion.site/1ad7f8928da3800393d8f321a9ff5798" target="_blank" rel="noopener"><div class="th"><img src="assets/thumbs/L03_02.jpg" alt=""></div><div class="bd"><span class="k g">교실 활동</span><span class="src">노션 자료실 · 대전대신고 하진수</span><b>논리회로 · 논리집합 카드 게임</b><p>연산 카드와 명제 카드로 논리식을 만들어 진리표를 완성한다.</p><div class="task">과제: 출력 열이 \(0\ 1\ 1\ 0\)인 논리식을 연산자를 가장 적게 써서 만들기</div></div></a>
+      <a class="link" href="https://www.youtube.com/watch?v=gI-qXk7XojA" target="_blank" rel="noopener"><div class="th"><img src="assets/thumbs/L03_05.jpg" alt=""></div><div class="bd"><span class="k v">영상</span><span class="src">지도서 보충 자료 · Crash Course</span><b>Boolean Logic &amp; Logic Gates (컴퓨터 과학 특강 3)</b><p>컴퓨터가 참·거짓을 전기 신호로 계산하는 원리. (자막 설정 가능)</p><div class="task">과제: 영상 속 AND·OR·XOR 회로를 오늘 진리표와 짝짓기</div></div></a>
+      <a class="link" href="https://www.samsungsds.com/kr/insights/091517_cx_cvp3.html" target="_blank" rel="noopener"><div class="th"><img src="assets/thumbs/L03_04.jpg" alt=""></div><div class="bd"><span class="k d">읽기 자료</span><span class="src">지도서 보충 자료 · 삼성SDS</span><b>인공지능은 어떻게 발달해 왔는가</b><p>인공지능의 붐과 겨울, 다시 찾아온 봄의 역사.</p><div class="task">과제: 첫 번째 인공지능 겨울이 온 까닭을 오늘 배운 수학으로 설명하기</div></div></a>
+    </div>
+  </div>
+</article>
+
+</div></div>
+
+<!-- 차시 이동 시작 -->
+<nav aria-label="차시 이동" style="max-width:1100px;margin:18px auto 0;padding:0 16px;display:flex;gap:10px;flex-wrap:wrap"><a href="lesson02.html" style="display:flex;flex-direction:column;gap:2px;padding:10px 14px;border:1px solid var(--line,#dde3ee);border-radius:10px;background:var(--card,#fff);text-decoration:none;color:inherit;min-width:0;flex:1"><small style="color:var(--muted,#667)">◀ 이전 차시</small><b>2차시 · 인공신경망과 퍼셉트론</b></a><a href="index.html" style="display:flex;flex-direction:column;gap:2px;padding:10px 14px;border:1px solid var(--line,#dde3ee);border-radius:10px;background:var(--card,#fff);text-decoration:none;color:inherit;min-width:0;flex:1;flex:0 0 auto;align-items:center;justify-content:center"><b>☰ 전체 차시</b></a><a href="lesson04.html" style="display:flex;flex-direction:column;gap:2px;padding:10px 14px;border:1px solid var(--line,#dde3ee);border-radius:10px;background:var(--card,#fff);text-decoration:none;color:inherit;min-width:0;flex:1;text-align:right"><small style="color:var(--muted,#667)">다음 차시 ▶</small><b>4차시 · 전문가 시스템과 알고리즘</b></a></nav>
+<!-- 차시 이동 끝 -->
+<!-- 자료 출처 시작 -->
+<section style="max-width:1100px;margin:18px auto 0;padding:0 16px"><details style="border:1px solid var(--line,#dde3ee);border-radius:10px;padding:10px 14px;background:var(--card,#fff)"><summary style="cursor:pointer;font-weight:700">📎 자료 출처</summary><ul style="margin:8px 0 2px;padding-left:20px;font-size:13px;line-height:1.7"><li><b>활동 내용·문제</b>: 씨마스 『인공지능 수학』(2022 개정) 교과서 20~25쪽 · 교사용 지도서 Ⅰ-1-2. 각 활동 앞의 [교과서 ○쪽], [지도서 ○쪽] 표시가 그 활동의 출처예요. ‘변형’은 교과서 문제의 수나 조건을 바꾼 것, ‘교사 보충’은 교과서·지도서 밖에서 교사가 더한 자료예요.</li><li>photo_history.jpg (합성) / · 왼쪽: Mark I Perceptron, 미국 해군 공개 사진 330-PSA-80-60 (USN 710739), National Museum of the U.S. Navy — 퍼블릭 도메인 / · 오른쪽: Marvin Minsky (cropped), David Orban — CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/) — <a href="https://commons.wikimedia.org/wiki/File:330-PSA-80-60_(USN_710739)_(20897323365).jpg" target="_blank" rel="noopener">위키미디어 공용</a>, <a href="https://commons.wikimedia.org/wiki/File:Marvin_Minsky_(cropped).jpg" target="_blank" rel="noopener">위키미디어 공용</a></li><li>fig_circuit.jpg: 생성형 AI(Higgsfield) 삽화</li><li>fig_classify.png, fig_xor_net.png: 교과서 24·25쪽 그림을 matplotlib로 다시 그림</li><li>qr_logic.png: https://hajinsu9951.github.io/AI_MATH/games/logic.html (AI_MATH 웹 교재 · 대전대신고 하진수)</li><li>⑥ 활동 관련 자료: 각 카드에 적힌 기관·제작자의 자료이며, 카드의 썸네일은 자료 내용을 알아보기 쉽도록 생성형 AI(Higgsfield)로 만든 그림이에요.</li></ul></details></section>
+<!-- 자료 출처 끝 -->
+<footer class="site-foot">『인공지능 수학』(씨마스, 2022 개정) · 차시별 학습 활동지<br><b>제작: 대전대신고 교사 하진수</b></footer>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+function fb(id,ok,msg){const e=$('#'+id);e.className='fb '+(ok===true?'ok':ok===false?'bad':'info');e.textContent=msg;mathAll(e);}
+function radio(n){const r=document.querySelector(`input[name="${n}"]:checked`);return r?r.value:null;}
+function num(id){const v=$('#'+id).value.trim();return v===''?null:Number(v);}
+function norm(s){return (s||'').replace(/\s/g,'');}
+const minOf=id=>Number(($('#'+id).dataset.min)||8);
+const filled=id=>($('#'+id).value||'').trim().length>=minOf(id);
+const screens=$$('.screen');let cur=0;
+const stepMeta={};screens.forEach((s,i)=>{const st=s.dataset.step;if(!stepMeta[st])stepMeta[st]={title:s.dataset.stitle,time:s.dataset.time,idx:[]};stepMeta[st].idx.push(i);});
+function isDone(i){const need=(screens[i].dataset.need||'').split(',').filter(Boolean);return need.length>0&&need.every(filled);}
+function buildNav(){const nav=$('#stepNav');nav.innerHTML='';Object.keys(stepMeta).forEach(st=>{const m=stepMeta[st];const d=document.createElement('div');d.className='st';d.dataset.step=st;d.innerHTML=`<div class="n">${st}</div><div class="t">${m.title}<small>${m.idx.length>1?m.idx.length+'개 활동':''}${m.idx.length>1&&m.time?' · ':''}${m.time||''}</small></div>`;d.onclick=()=>go(m.idx[0]);nav.appendChild(d);const sub=document.createElement('div');sub.className='sub';m.idx.forEach(i=>{const b=document.createElement('button');b.dataset.i=i;b.innerHTML=`<i></i>${screens[i].dataset.title}`;b.onclick=e=>{e.stopPropagation();go(i);};sub.appendChild(b);});nav.appendChild(sub);});}
+function stats(){const st=screens[cur].dataset.step;$$('#stepNav .st').forEach(d=>{const m=stepMeta[d.dataset.step];d.classList.toggle('cur',d.dataset.step===st);d.classList.toggle('done',m.idx.every(i=>isDone(i)||!screens[i].dataset.need));});$$('#stepNav .sub button').forEach(b=>{const i=Number(b.dataset.i);b.classList.toggle('cur',i===cur);b.classList.toggle('done',isDone(i));});const doneN=screens.filter((s,i)=>isDone(i)).length,needN=screens.filter(s=>s.dataset.need).length;$('#barFill').style.width=(needN?doneN/needN*100:0)+'%';$('#progTxt').textContent=`${doneN} / ${needN} 활동 완료`;const f=screens[cur].querySelector('.foot .st-txt');if(f)f.innerHTML=`${cur+1} / ${screens.length} ${screens[cur].dataset.need?(isDone(cur)?'<b>✔ 이 활동을 마쳤습니다</b>':'· 빈칸과 생각을 채우면 완료로 표시됩니다'):''}`;}
+function render(){screens.forEach((s,i)=>{s.classList.toggle('cur',i===cur);if(!s.querySelector('.foot')){const f=document.createElement('div');f.className='foot';f.innerHTML=`<div class="st-txt"></div><div class="nav"><button class="btn line" onclick="go(${i-1})" ${i===0?'disabled':''}>← 이전</button><button class="btn p" onclick="go(${i+1})" ${i===screens.length-1?'disabled':''}>다음 활동 →</button></div>`;s.appendChild(f);}});stats();window.scrollTo({top:0,behavior:'smooth'});syncBefore();try{localStorage.setItem('aimath_l03_cur',cur);}catch(e){}}
+function go(i){if(i<0||i>=screens.length)return;cur=i;render();}
+document.addEventListener('keydown',e=>{if(['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName))return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1);});
+function reveal(btn){const need=(btn.dataset.need||'').split(',').filter(Boolean);const empty=need.filter(id=>!filled(id));if(empty.length){alert('먼저 자신의 생각을 쓴 뒤 예시 답안을 볼 수 있어요.');$('#'+empty[0]).focus();return;}const m=$('#'+btn.dataset.model);m.classList.add('show');btn.textContent='예시 답안 보는 중';m.querySelectorAll('.kw').forEach(k=>{const re=new RegExp(k.dataset.w);const txt=need.map(id=>$('#'+id).value).join(' ');k.classList.toggle('hit',re.test(txt));});}
+function refreshGates(){$$('button[data-need]').forEach(b=>{const ok=b.dataset.need.split(',').every(filled);b.disabled=!ok;b.title=ok?'':'자신의 생각을 먼저 쓰면 열립니다';});}
+let t;document.addEventListener('input',()=>{refreshGates();clearTimeout(t);t=setTimeout(stats,250);});
+let teacher=false;function toggleTeacher(){teacher=!teacher;$$('.model').forEach(m=>m.classList.toggle('show',teacher));$$('details.teacher').forEach(d=>d.open=teacher);$('#tBtn').classList.toggle('on',teacher);$('#tBtn').textContent=teacher?'🔒 교사용 닫기':'🔑 교사용';}
+const has=(id,re)=>re.test(norm($('#'+id).value));
+function chk1(){const ok=has('r1',/가중치/)&&has('r2',/임곗값|임계값|임계/);fb('fb1',ok,ok?'정답! 가중치를 곱해 더한 값이 임곗값 이상이면 \\(1\\), 아니면 \\(0\\)이에요.':'2차시 교과서 17쪽 활성화함수를 떠올려 보세요.');}
+function chkOp(){const r=[has('op1',/참|1/),has('op2',/하나라도|하나이상|적어도하나|한개이상/),has('op3',/모두|둘다|전부/),has('op4',/하나만|한개만|한쪽만|하나뿐/),radio('cir')==='왼쪽'];const ok=r.every(Boolean);fb('fbOp',ok,ok?'정답! 직렬(왼쪽)은 두 스위치를 모두 켜야 불이 켜지므로 논리곱 \\(p\\wedge q\\), 병렬(오른쪽)은 하나만 켜도 되므로 논리합 \\(p\\vee q\\)예요.':'교과서 21쪽 논리 연산자 표를 다시 보세요.'+(r[4]?'':' 회로: 두 스위치를 모두 켜야 불이 켜지는 쪽은?'));}
+function chkK(){const a=[radio('k1'),radio('k2'),radio('k3')];if(a.some(x=>!x))return fb('fbK',null,'세 연산을 모두 고르세요.');const ok=a[0]==='참'&&a[1]==='거짓'&&a[2]==='참';fb('fbK',ok,ok?'정답! \\(4\\)와 \\(6\\)의 최대공약수는 \\(2\\)라 \\(p\\)는 거짓, \\(q\\)는 참 → \\(p\\vee q\\) 참, \\(p\\wedge q\\) 거짓, \\(p\\oplus q\\) 참':'먼저 \\(p\\), \\(q\\) 각각의 참·거짓을 정하세요. \\(4\\)와 \\(6\\)의 최대공약수는?');}
+function chkT(){const ans={t1:0,t2:1,t3:1,t4:1,t5:0,t6:1,t7:0,t8:1,t9:1,t10:0};const wrong=Object.keys(ans).filter(k=>num(k)!==ans[k]);fb('fbT',!wrong.length,!wrong.length?'정답! 배타적 논리합의 출력 열 \\(0,\\ 1,\\ 1,\\ 0\\) — 두 입력이 같으면 \\(0\\), 다르면 \\(1\\)':'다시 볼 칸 '+wrong.length+'개. 논리곱은 곱하기처럼, 배타적 논리합은 “하나만 참”으로 생각해 보세요.');}
+function chkP(){const ok1=[1,1,2].every((v,i)=>num('p'+[1,4,7][i])===v),ok2=[1,1,1].every((v,i)=>num('p'+[2,5,8][i])===v)&&[0,0,1].every((v,i)=>num('p'+[3,6,9][i])===v),ok3=has('pf',/합|OR|or/)&&has('pg',/곱|AND|and/);fb('fbP',ok1&&ok2&&ok3,(ok1?'\\(x\\) ✔ ':'\\(x=x_1+x_2\\)를 계산하세요. ')+(ok2?'출력 ✔ ':'\\(x\\)를 임곗값 \\(1\\), \\(2\\)와 비교하세요. ')+(ok3?'연산 ✔ \\(f(x)=x_1\\vee x_2,\\ g(x)=x_1\\wedge x_2\\)':'출력 열을 진리표의 논리합·논리곱 열과 비교하세요.'));}
+function chkC(){const ok=radio('cab')==='가능'&&radio('cc')==='불가능'&&has('cw',/정체|겨울|침체/);fb('fbC',ok,ok?'정답! 배타적 논리합은 어떤 직선으로도 ●과 ○를 나눌 수 없어 연구가 정체되었어요. 아래 실험에서 직접 확인해 보세요.':'교과서 25쪽 그림 (a), (b), (c)를 비교해 보세요.');}
+function chkX(){const ans={z1:1,z2:0,y1:1,z3:1,z4:0,y2:1,z5:1,z6:1,y3:0,nx:2};const wrong=Object.keys(ans).filter(k=>num(k)!==ans[k]);fb('fbX',!wrong.length,!wrong.length?'정답! 예: \\((1,1)\\)에서 \\(z_1=f(9)=1,\\ z_2=f(3)=1\\), \\(y=f(1\\times 4+1\\times(-4))=f(0)=0\\). 퍼셉트론 \\(2\\)개(은닉층)로 배타적 논리합을 구현!':'다시 볼 칸 '+wrong.length+'개. \\(z_1=f(5x_1+4x_2),\\ z_2=f(x_1+2x_2),\\ y=f(4z_1-4z_2)\\), 임곗값은 \\(3\\)');}
+function chkE(){const ok1=num('e1')===1&&num('e2')===0,ok2=num('c1')===0&&num('c2')===2&&num('c3')===2&&num('c4')===3,ok3=[1,2,3].every(i=>num('d'+i)===0)&&radio('dx')==='아니요';fb('fbE',ok1&&ok2&&ok3,(ok1?'기초 ✔ ':'기초: \\((1+i)^2=2i\\), \\(9\\)는 홀수지만 소수가 아니에요. ')+(ok2?'기본 ✔ ':'기본: 네 입력의 \\(x\\) 값을 모두 구해 \\(f(x)\\)가 논리합·논리곱이 되도록 \\(c\\)를 정하세요. ')+(ok3?'발전 ✔ 모든 입력에서 \\(z_1=z_2\\)라 \\(y=0\\) — 배타적 논리합이 아니에요.':'발전: \\(z_1=f(3x_1+x_2),\\ z_2=f(2x_1+x_2)\\)를 먼저 구하세요.'));}
+// 직선 하나로 나눠 보기
+const LAB_T={or:[0,1,1,1],and:[0,0,0,1],xor:[0,1,1,0]},LAB_P=[[0,0],[0,1],[1,0],[1,1]];
+function labDraw(){const s=$('#labSvg');if(!s)return;const w1=+$('#lw1').value,w2=+$('#lw2').value,c=+$('#lc').value,op=$('#labOp').value;$('#lw1v').textContent=w1;$('#lw2v').textContent=w2;$('#lcv').textContent=c;
+  const X=v=>40+v*160,Y=v=>220-v*160,lo=-0.25,hi=1.375;let cells='';const n=26;
+  for(let i=0;i<n;i++)for(let j=0;j<n;j++){const x=lo+(hi-lo)*(i+.5)/n,y=lo+(hi-lo)*(j+.5)/n;if(w1*x+w2*y>=c)cells+=`<rect x="${X(lo+(hi-lo)*i/n).toFixed(1)}" y="${Y(lo+(hi-lo)*(j+1)/n).toFixed(1)}" width="${(160*(hi-lo)/n+.6).toFixed(1)}" height="${(160*(hi-lo)/n+.6).toFixed(1)}" fill="#bcd7fb"/>`;}
+  let line='';if(w2!==0){const ya=(c-w1*lo)/w2,yb=(c-w1*hi)/w2;line=`<line x1="${X(lo)}" y1="${Y(ya)}" x2="${X(hi)}" y2="${Y(yb)}" stroke="#3453d8" stroke-width="3"/>`;}else if(w1!==0){const xa=c/w1;line=`<line x1="${X(xa)}" y1="${Y(lo)}" x2="${X(xa)}" y2="${Y(hi)}" stroke="#3453d8" stroke-width="3"/>`;}
+  let pts='',hit=0;LAB_P.forEach(([a,b],k)=>{const t=LAB_T[op][k],o=w1*a+w2*b>=c?1:0;if(o===t)hit++;pts+=`<circle cx="${X(a)}" cy="${Y(b)}" r="11" fill="${t?'#1c2b5a':'#fff'}" stroke="${o===t?'#1c2b5a':'#e0621b'}" stroke-width="${o===t?2:4}"/><text x="${X(a)+(a?-14:14)}" y="${Y(b)+(b?-16:26)}" font-size="13" text-anchor="middle" fill="#555">(${a}, ${b})</text>`;});
+  s.innerHTML=`<defs><clipPath id="labClip"><rect x="${X(lo)}" y="${Y(hi)}" width="${160*(hi-lo)}" height="${160*(hi-lo)}"/></clipPath></defs><g clip-path="url(#labClip)">${cells}${line}</g><line x1="${X(lo)}" y1="${Y(0)}" x2="${X(hi)}" y2="${Y(0)}" stroke="#7a8194"/><line x1="${X(0)}" y1="${Y(lo)}" x2="${X(0)}" y2="${Y(hi)}" stroke="#7a8194"/>${pts}`;
+  const m=$('#labMsg');m.className='lab-msg '+(hit===4?'ok':'');m.innerHTML=hit===4?`✔ 네 점을 모두 맞혔어요! \\(${w1}x_1${w2<0?'':'+'}${w2}x_2\\ge ${c}\\)`:`네 점 중 <b>${hit}</b>개 일치 (주황 테두리 = 틀린 점)`+(op==='xor'?'<br><small>XOR에서도 넷을 모두 맞히는 직선이 있을까? 계속 바꿔 보자.</small>':'');mathAll(m);}
+function syncBefore(){const b=$('#beforeCopy');if(b)b.textContent=$('#before').value||'(①에서 쓴 내 생각이 여기에 보여요)';}
+$('#before').addEventListener('input',syncBefore);
+const FIELDS=()=>$$('input[type=text],input[type=number],input.blank-in,select,textarea');
+function saveAll(){const o={};FIELDS().forEach(e=>{if(e.id)o[e.id]=e.value;});$$('input[type=radio]:checked').forEach(r=>o['r:'+r.name]=r.value);try{localStorage.setItem('aimath_l03',JSON.stringify(o));alert('저장했습니다. 같은 브라우저에서 다시 열면 복원됩니다.');}catch(e){alert('이 환경에서는 브라우저 저장을 사용할 수 없습니다.');}}
+function loadAll(){try{const o=JSON.parse(localStorage.getItem('aimath_l03')||'null');if(!o)return;FIELDS().forEach(e=>{if(e.id&&o[e.id]!=null)e.value=o[e.id];});Object.keys(o).filter(k=>k.startsWith('r:')).forEach(k=>{const r=document.querySelector(`input[name="${k.slice(2)}"][value="${o[k]}"]`);if(r)r.checked=true;});}catch(e){}}
+function clearAll(){if(!confirm('모든 답안을 지울까요?'))return;try{localStorage.removeItem('aimath_l03');localStorage.removeItem('aimath_l03_cur');}catch(e){}location.reload();}
+document.querySelectorAll('.sb table').forEach(t=>{if(t.parentElement.classList.contains('tscroll'))return;const w=document.createElement('div');w.className='tscroll';t.parentNode.insertBefore(w,t);w.appendChild(t);});loadAll();buildNav();labDraw();refreshGates();try{const c=Number(localStorage.getItem('aimath_l03_cur'));if(c>=0&&c<screens.length)cur=c;}catch(e){}render();
+function toggleRail(force){const off=force!==undefined?force:!document.body.classList.contains('rail-off');document.body.classList.toggle('rail-off',off);$('#railBtn').textContent=off?'▶ 왼쪽 메뉴 펼치기':'◀ 왼쪽 메뉴 접기';try{localStorage.setItem('aimath_rail_off',off?'1':'0');}catch(e){}}
+try{if(localStorage.getItem('aimath_rail_off')==='1')toggleRail(true);}catch(e){}
+</script>
+<!-- 자동 저장·답안 내려받기 시작 -->
+<script>
+/* 자동 저장 + 답안 내려받기 (2026-09-26 사용자 요청)
+   - 입력할 때마다 같은 브라우저에 자동 저장(기존 저장 키 그대로 사용 → 예전에 저장한 답도 이어서 복원)
+   - '💾 저장' 버튼 → '📄 답안 내려받기': 입력한 답을 A4 답안지로 정리해 새 창에 열고, 인쇄 창에서 'PDF로 저장'
+   add_credits.py가 각 차시 페이지 맨 끝에 넣는다. */
+(function () {
+  if (typeof FIELDS !== 'function') return;
+  var KEY = null;
+  try { KEY = (String(window.saveAll).match(/setItem\('([^']+)'/) || [])[1]; } catch (e) {}
+  if (!KEY) return;
+  var STU = 'aimath_student';
+
+  function silentSave() {
+    var o = {};
+    FIELDS().forEach(function (e) { if (e.id) o[e.id] = e.value; });
+    document.querySelectorAll('input[type=radio]:checked').forEach(function (r) { o['r:' + r.name] = r.value; });
+    try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {}
+  }
+  var t = null;
+  function later() { clearTimeout(t); t = setTimeout(silentSave, 400); }
+  document.addEventListener('input', later, true);
+  document.addEventListener('change', later, true);
+  window.addEventListener('pagehide', silentSave);
+  window.addEventListener('beforeunload', silentSave);
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  function fieldsOf(root) { return root.querySelectorAll('input, select, textarea'); }
+
+  function buildScreen(sc) {
+    var orig = fieldsOf(sc);
+    var has = Array.prototype.some.call(orig, function (e) { return e.type !== 'button' && e.type !== 'range' && e.type !== 'hidden'; });
+    if (!has) return '';
+    var cl = sc.cloneNode(true);
+    var cf = fieldsOf(cl);
+    for (var i = 0; i < orig.length; i++) {
+      var o = orig[i], c = cf[i];
+      if (!c) continue;
+      var tag = o.tagName.toLowerCase(), type = (o.type || '').toLowerCase();
+      if (type === 'radio' || type === 'checkbox') {
+        var lab = c.closest('label');
+        if (lab) { lab.classList.add(o.checked ? 'pick' : 'nopick'); if (o.checked) lab.insertAdjacentHTML('afterbegin', '✔ '); }
+        c.remove();
+      } else if (type === 'range' || type === 'button' || type === 'hidden' || type === 'file') {
+        c.remove();
+      } else if (tag === 'textarea') {
+        var d = document.createElement('div'); d.className = 'box';
+        d.textContent = o.value.trim() ? o.value : '(쓰지 않음)'; if (!o.value.trim()) d.classList.add('empty');
+        c.replaceWith(d);
+      } else if (tag === 'select') {
+        var s = document.createElement('span'); s.className = 'ans';
+        s.textContent = o.selectedIndex >= 0 && o.value ? o.options[o.selectedIndex].text : '(선택 안 함)';
+        c.replaceWith(s);
+      } else {
+        var sp = document.createElement('span'); sp.className = 'ans' + (o.value.trim() ? '' : ' empty');
+        sp.textContent = o.value.trim() ? o.value : '　　';
+        c.replaceWith(sp);
+      }
+    }
+    cl.querySelectorAll('details, .model, .acts, .fb, button, script, style, img, canvas, video, iframe, .links, .cvbar, .fq, .cap, .kicker .time').forEach(function (e) { e.remove(); });
+    cl.querySelectorAll('svg').forEach(function (e) { if (!e.closest('.katex')) e.remove(); });
+    var kick = cl.querySelector('.kicker'); var h2 = cl.querySelector('h2');
+    var head = '<div class="sh2"><b>' + esc(kick ? kick.textContent.trim() : '') + '</b> ' + esc(h2 ? h2.textContent.trim() : '') + '</div>';
+    var sh = cl.querySelector('.sh'); if (sh) sh.remove();
+    return '<section>' + head + cl.innerHTML + '</section>';
+  }
+
+  window.exportAnswers = function () {
+    silentSave();
+    var title = (document.querySelector('h1') || {}).textContent || document.title;
+    var stu = {}; try { stu = JSON.parse(localStorage.getItem(STU) || '{}'); } catch (e) {}
+    var body = Array.prototype.map.call(document.querySelectorAll('article.screen'), buildScreen).join('');
+    var now = new Date(); var date = now.getFullYear() + '. ' + (now.getMonth() + 1) + '. ' + now.getDate() + '.';
+    var css = 'body{font-family:Pretendard,"Noto Sans KR","Malgun Gothic",sans-serif;color:#1c2437;margin:0;padding:18px 22px;font-size:12.5px;line-height:1.55}'
+      + '.top{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 18px;border-bottom:2px solid #1c2b5a;padding-bottom:8px;margin-bottom:10px}'
+      + '.top h1{font-size:17px;margin:0;flex:1 1 100%}.top label{font-size:12.5px}.top input{font:inherit;border:0;border-bottom:1px solid #889;width:110px;padding:1px 4px}'
+      + '.bar{margin:0 0 12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.bar button{font:inherit;font-weight:700;padding:7px 14px;border-radius:8px;border:1px solid #3453d8;background:#3453d8;color:#fff;cursor:pointer}.bar small{color:#667}'
+      + 'section{border:1px solid #d8deea;border-radius:8px;padding:8px 12px;margin:0 0 10px;break-inside:avoid-page}.sh2{font-size:13.5px;color:#1c2b5a;margin:0 0 6px;border-bottom:1px dashed #cfd6e4;padding-bottom:4px}'
+      + '.ref,.src{display:none}.ans{display:inline-block;min-width:34px;padding:0 5px;margin:0 2px;border-bottom:1.5px solid #3453d8;color:#1d3fbf;font-weight:700}.ans.empty{border-bottom-color:#b8bfcc}'
+      + '.box{border:1px solid #c9d2e3;border-radius:6px;padding:6px 8px;margin:4px 0 8px;white-space:pre-wrap;min-height:24px;color:#1d3fbf}.box.empty{color:#99a}'
+      + 'label.nopick{color:#9aa3b5}label.pick{font-weight:700;color:#1d3fbf}table{border-collapse:collapse;margin:4px 0}td,th{border:1px solid #cfd6e4;padding:2px 6px}'
+      + 'p{margin:3px 0}.line{margin:4px 0}.tag,.tb-lab,.part-n{font-weight:700;margin-right:4px}.part-h small{display:none}.foot{color:#667;font-size:11px;margin-top:8px}'
+      + '@media print{.bar{display:none}body{padding:0}@page{size:A4;margin:12mm}}';
+    var html = '<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>' + esc(title) + ' 답안</title>'
+      + '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"><style>' + css + '</style></head><body>'
+      + '<div class="top"><h1>' + esc(title) + ' · 답안</h1><label>학번 <input id="sid" value="' + esc(stu.id || '') + '"></label><label>이름 <input id="snm" value="' + esc(stu.name || '') + '"></label><span>' + date + '</span></div>'
+      + '<div class="bar"><button onclick="window.print()">🖨 PDF로 저장 / 인쇄</button><small>인쇄 창의 ‘대상’에서 <b>PDF로 저장</b>을 고르면 파일로 받을 수 있어요. 학번·이름을 먼저 적어 주세요.</small></div>'
+      + body + '<div class="foot">『인공지능 수학』(씨마스) 차시별 학습 활동지 · 웹 활동지에서 내려받은 답안</div>'
+      + '<script>["sid","snm"].forEach(function(id){document.getElementById(id).addEventListener("input",function(){try{localStorage.setItem("' + STU + '",JSON.stringify({id:document.getElementById("sid").value,name:document.getElementById("snm").value}));}catch(e){}});});<\/script>'
+      + '</body></html>';
+    var w = window.open('', '_blank');
+    if (w) { w.document.open(); w.document.write(html); w.document.close(); return; }
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
+    a.download = title.replace(/[\\/:*?"<>|]/g, '').replace(/\s+/g, '_') + '_답안.html';
+    document.body.appendChild(a); a.click(); a.remove();
+  };
+  window.saveAll = window.exportAnswers;
+  document.querySelectorAll('[onclick="saveAll()"]').forEach(function (b) {
+    b.textContent = '📄 답안 내려받기';
+    b.title = '입력한 답은 자동 저장됩니다. 누르면 답안을 한 장으로 정리해 PDF로 저장할 수 있어요.';
+  });
+})();
+</script>
+<!-- 자동 저장·답안 내려받기 끝 -->
+</body>
+</html>

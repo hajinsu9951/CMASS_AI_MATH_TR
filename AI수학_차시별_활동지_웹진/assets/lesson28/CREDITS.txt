@@ -1,0 +1,8 @@
+28차시 이미지 출처
+- photo_history.jpg: Adrien-Marie Legendre, Julien-Léopold Boilly 캐리커처(1820) — 퍼블릭 도메인
+  https://commons.wikimedia.org/wiki/File:Legendre.jpg
+- fig_bus.jpg, fig_meal.jpg, fig_walk.jpg: Higgsfield(gpt_image_2_5) 생성 삽화(1~9차시와 같은 평면 삽화 양식)
+- fig_loss.jpg, fig_meal_loss.jpg: 교과서 158·160~161쪽 데이터로 matplotlib 작성
+- qr_sheets.png: 구글 스프레드시트 새 시트(sheets.new) 주소
+
+- card.jpg(메인 화면 차시 카드 그림): Higgsfield(gpt_image_2_5) 생성 삽화(1~9차시와 같은 평면 삽화 양식)

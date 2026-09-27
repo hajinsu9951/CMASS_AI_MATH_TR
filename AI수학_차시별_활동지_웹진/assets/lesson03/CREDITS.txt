@@ -1,0 +1,9 @@
+3차시 이미지 출처
+- photo_history.jpg (합성)
+  · 왼쪽: Mark I Perceptron, 미국 해군 공개 사진 330-PSA-80-60 (USN 710739), National Museum of the U.S. Navy — 퍼블릭 도메인
+    https://commons.wikimedia.org/wiki/File:330-PSA-80-60_(USN_710739)_(20897323365).jpg
+  · 오른쪽: Marvin Minsky (cropped), David Orban — CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/)
+    https://commons.wikimedia.org/wiki/File:Marvin_Minsky_(cropped).jpg
+- fig_circuit.jpg: Higgsfield(gpt_image_2_5) 생성 삽화
+- fig_classify.png, fig_xor_net.png: 교과서 24·25쪽 그림을 matplotlib로 다시 그림
+- qr_logic.png: https://hajinsu9951.github.io/AI_MATH/games/logic.html (AI_MATH 웹 교재 · 대전대신고 하진수)

@@ -1,0 +1,8 @@
+32차시 이미지 출처
+- photo_history.jpg: Yoshua Bengio(2019), 사진 Maryse Boyce — CC BY 4.0
+  https://commons.wikimedia.org/wiki/File:Yoshua_Bengio_2019_cropped.jpg
+- fig_lab.jpg: Higgsfield(gpt_image_2_5) 생성 삽화(1~9차시와 같은 평면 삽화 양식)
+- fig_lr.jpg: 교과서 171쪽 학습률별 최적화를 matplotlib로 다시 그림(L(a)=3a²−6a+11/3, 값은 코드로 계산)
+- qr_gdsheet.png: AI_MATH(대전대신고 하진수) 종합 실습 주소
+
+- card.jpg(메인 화면 차시 카드 그림): Higgsfield(gpt_image_2_5) 생성 삽화(1~9차시와 같은 평면 삽화 양식)

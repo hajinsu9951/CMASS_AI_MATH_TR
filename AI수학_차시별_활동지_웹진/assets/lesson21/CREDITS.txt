@@ -1,0 +1,9 @@
+21차시 이미지 출처
+- photo_history.jpg: Fei-Fei Li at AI for Good 2017, ITU Pictures — CC BY 2.0
+  https://commons.wikimedia.org/wiki/File:Fei-Fei_Li_at_AI_for_Good_2017.jpg
+- fig_filters.jpg, filt1~5.jpg, cheom_sq.jpg: 교과서 121쪽 첨성대 사진(base_cheom.jpg)에 같은 쪽 필터 5종을 numpy 합성곱으로 직접 적용
+- fig_conv.jpg: 교과서 117쪽 합성곱 도식을 matplotlib로 다시 그림
+- qr_cnn.png: Adam W. Harley, 합성곱 신경망 손글씨 인식 2D 시각화 주소
+- base_cheom.jpg: 씨마스 『인공지능 수학』(2022 개정) 교과서 121쪽 수록 이미지(교과서 PDF에서 추출), 원출처 셔터스톡(교과서 214쪽 사진 자료 출처)
+
+- card.jpg(메인 화면 차시 카드 그림): Higgsfield(gpt_image_2_5) 생성 삽화(1~9차시와 같은 평면 삽화 양식)

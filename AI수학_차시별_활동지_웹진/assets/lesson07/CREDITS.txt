@@ -1,0 +1,4 @@
+7차시 이미지 출처
+- fig_news.jpg, fig_bag.jpg, fig_cut.jpg: Higgsfield(gpt_image_2_5) 생성 삽화
+- fig_venn.png: 교과서 48쪽 한 줄 평 A, B, C의 단어집합을 matplotlib로 그림
+- qr_bigkinds.png: https://www.bigkinds.or.kr (한국언론진흥재단 빅카인즈, 교과서 46쪽 AI 프롤로그)

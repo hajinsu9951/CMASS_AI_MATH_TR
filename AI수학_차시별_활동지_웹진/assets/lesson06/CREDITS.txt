@@ -1,0 +1,6 @@
+6차시 이미지 출처
+- photo_history.jpg: Joy Buolamwini, 2018 (cropped), Niccolò Caranti — CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Joy_Buolamwini,_2018_(cropped).jpg
+- fig_swan.jpg, fig_hiring.jpg: Higgsfield(gpt_image_2_5) 생성 삽화
+- fig_swans100.png, fig_flow_loop.png: matplotlib (정확도의 함정 백조 100장 — 교사 보충(AI_MATH 5차시), 43쪽 대단원 마무리 07 순서도)
+- qr_bestfit.png: https://www.survivalofthebestfit.com/ (채용 인공지능 편향 체험 게임)

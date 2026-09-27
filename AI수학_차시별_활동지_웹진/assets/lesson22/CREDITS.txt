@@ -1,0 +1,9 @@
+22차시 이미지 출처
+- photo_history.jpg: Pierre-Simon Laplace, Paulin Jean-Baptiste Guérin 그림 — 퍼블릭 도메인
+  https://commons.wikimedia.org/wiki/File:Pierre-Simon_Laplace.jpg
+- fig_yut.jpg, fig_car.jpg: Higgsfield(gpt_image_2_5) 생성 삽화(1~9차시와 같은 평면 삽화 양식)
+- fig_rel.jpg: 윷가락 B(등이 나올 확률 3/5) 던지기 모의실험을 matplotlib로 그림
+- qr_prob.png: Seeing Theory(브라운 대학교) 기초 확률 주소
+- fig_sick.jpg: 씨마스 『인공지능 수학』(2022 개정) 교과서 131쪽 수록 삽화(교과서 PDF에서 추출)
+
+- card.jpg(메인 화면 차시 카드 그림): Higgsfield(gpt_image_2_5) 생성 삽화(1~9차시와 같은 평면 삽화 양식)

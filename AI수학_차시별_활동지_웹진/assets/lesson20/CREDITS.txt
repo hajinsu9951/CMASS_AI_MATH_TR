@@ -1,0 +1,8 @@
+20차시 이미지 출처
+- photo_history.jpg: Geoffrey E. Hinton(2024 노벨 물리학상), Arthur Petron — CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Geoffrey_E._Hinton,_2024_Nobel_Prize_Laureate_in_Physics_(cropped1).jpg
+- fig_catdog.jpg: Higgsfield(gpt_image_2_5) 생성 삽화
+- fig_net2.jpg, fig_matmul.jpg: 교과서 115~116쪽 그림을 matplotlib로 다시 그림
+- qr_mlp.png: Adam W. Harley, 다층 퍼셉트론 손글씨 인식 2D 시각화 주소
+
+- card.jpg(메인 화면 차시 카드 그림): Higgsfield(gpt_image_2_5) 생성 삽화(1~9차시와 같은 평면 삽화 양식)

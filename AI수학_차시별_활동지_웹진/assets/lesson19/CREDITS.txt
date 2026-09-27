@@ -1,0 +1,8 @@
+19차시 이미지 출처
+- photo_history.jpg: Yann LeCun(2018), Jérémy Barande / École polytechnique — CC BY-SA 2.0
+  https://commons.wikimedia.org/wiki/File:Yann_LeCun_-_2018_(cropped).jpg
+- fig_postal.jpg: Higgsfield(gpt_image_2_5) 생성 삽화
+- fig_145.jpg, fig_d.jpg, fig_e.jpg: 교과서 112~113쪽 손글씨 숫자 이미지를 matplotlib로 다시 그림
+- qr_draw.png: Quick, Draw!(Google) 주소
+
+- card.jpg(메인 화면 차시 카드 그림): Higgsfield(gpt_image_2_5) 생성 삽화(1~9차시와 같은 평면 삽화 양식)

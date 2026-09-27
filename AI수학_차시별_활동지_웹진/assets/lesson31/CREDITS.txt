@@ -1,0 +1,9 @@
+31차시 이미지 출처
+- photo_history.jpg: Isaac Newton, Godfrey Kneller 그림(1689) — 퍼블릭 도메인
+  https://commons.wikimedia.org/wiki/File:GodfreyKneller-IsaacNewton-1689.jpg
+- fig_descent.jpg: Higgsfield(gpt_image_2_5) 생성 삽화(1~9차시와 같은 평면 삽화 양식)
+- fig_sign.jpg, fig_gd.jpg: 교과서 167·169~170쪽 내용을 matplotlib로 다시 그림(갱신 값은 코드로 계산)
+- qr_gd.png: AI_MATH(대전대신고 하진수) 경사하강법 주소
+
+- card.jpg(메인 화면 차시 카드 그림): Higgsfield(gpt_image_2_5) 생성 삽화(1~9차시와 같은 평면 삽화 양식)
+- fig_flow.jpg: 교과서 168쪽 경사하강법 순서도를 matplotlib로 다시 그림(빈칸 ①~③은 활동용)

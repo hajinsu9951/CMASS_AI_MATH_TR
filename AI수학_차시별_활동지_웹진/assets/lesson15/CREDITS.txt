@@ -1,0 +1,8 @@
+15차시 이미지 출처
+- photo_history.jpg: Piet Mondriaan, Composition II in Red, Blue, and Yellow(1930) — 퍼블릭 도메인
+  https://commons.wikimedia.org/wiki/File:Piet_Mondriaan,_1930_-_Mondrian_Composition_II_in_Red,_Blue,_and_Yellow.jpg
+- fig_char.jpg, fig_lion.jpg: 교과서 92쪽 그림을 matplotlib로 다시 그림
+- qr_rgb.png: AI_MATH 15차시 「컬러 이미지와 세 개의 행렬」(대전대신고 하진수) 주소
+- 교과서 93쪽 탐구 활동의 애스크매스 AI 웹실험실(askmath.kofac.re.kr)은 2026-09-25 현재 도메인이 없어 웹 활동지 안에 같은 방식의 10×10 픽셀 팔레트를 만들었다.
+
+- card.jpg(메인 화면 차시 카드 그림): Higgsfield(gpt_image_2_5) 생성 삽화(1~9차시와 같은 평면 삽화 양식)

@@ -1,0 +1,9 @@
+4차시 이미지 출처
+- photo_history.jpg (합성)
+  · 왼쪽: IBM Watson w Jeopardy (Watson stage replica in Jeopardy! contest), Atomic Taco — CC BY-SA 2.0
+    https://commons.wikimedia.org/wiki/File:IBM_Watson_w_Jeopardy.jpg
+  · 오른쪽: Dr. Edward A. Feigenbaum (27th Chief Scientist of the USAF), United States Air Force — 퍼블릭 도메인
+    https://commons.wikimedia.org/wiki/File:27._Dr._Edward_A._Feigenbaum_1994-1997.jpg
+- fig_expert.jpg, fig_dog.jpg: Higgsfield(gpt_image_2_5) 생성 삽화
+- fig_symbols.png, fig_flow_linear.png, fig_flow_quad.png: 교과서 28·29쪽 그림을 matplotlib로 다시 그림
+- qr_dog.png: https://interactive.hankookilbo.com/v/e4fe0c1ef9294bdbb8e34c3b326ec2ed/ (한국일보 「나에게 맞는 강아지 찾기」, 교과서 27쪽 QR과 같은 곳)

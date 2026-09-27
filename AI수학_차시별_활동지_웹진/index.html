@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>인공지능 수학 차시별 학습 활동지</title>
+<meta name="description" content="씨마스 『인공지능 수학』(2022 개정) 차시별 학습 활동지 웹진 — 차시를 골라 웹 활동지, 학생 활동지 PDF, 한글 파일을 엽니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{--ink:#16181d;--ink2:#3c4150;--muted:#7a8194;--line:#e6e8ee;--bg:#f3f4f8;--navy:#1c2b5a;--p:#3453d8;--p-soft:#eef1fd;--acc:#ff6b2c;
+        --u1:#3453d8;--u2:#178a4c;--u3:#7c3aed;--u4:#e0621b;--r:18px;--shadow:0 1px 2px rgba(20,25,50,.04),0 10px 28px -14px rgba(20,25,50,.22)}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Pretendard,"Noto Sans KR","Malgun Gothic",sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1680px;margin:0 auto;padding:22px clamp(14px,3vw,40px) 60px}
+  /* 머리 */
+  .hero{background:var(--navy);color:#fff;border-radius:24px;padding:36px 36px 30px;box-shadow:var(--shadow);position:relative;overflow:hidden;
+        background-image:radial-gradient(90% 120% at 100% 0%,rgba(109,140,255,.45),transparent 55%),radial-gradient(60% 80% at 0% 100%,rgba(255,107,44,.22),transparent 60%)}
+  .hero .no{font-size:12px;letter-spacing:.14em;opacity:.8;font-weight:700}
+  .hero h1{margin:6px 0 8px;font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1.25}
+  .hero p{margin:0;opacity:.9;font-size:15.5px;max-width:720px}
+  .flowline{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .flowline span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:5px 13px;font-size:13px}
+  .flowline b{color:#ffd48a;margin-right:4px}
+  /* 지금 열린 차시 */
+  .sec-h{display:flex;align-items:baseline;gap:10px;margin:34px 0 14px}
+  .sec-h h2{margin:0;font-size:21px;letter-spacing:-.01em}
+  .sec-h small{color:var(--muted);font-size:13.5px}
+  .open{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px}
+  .lesson{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:.18s}
+  .lesson:hover{transform:translateY(-3px);box-shadow:0 18px 40px -18px rgba(52,83,216,.45)}
+  .lesson .ph{position:relative;display:block;aspect-ratio:16/8;overflow:hidden;background:#eef0f5}
+  .lesson .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:.35s}
+  .lesson:hover .ph img{transform:scale(1.03)}
+  .lesson .badge{position:absolute;left:14px;top:14px;background:var(--u1);color:#fff;font-weight:800;font-size:13px;border-radius:10px;padding:5px 11px;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+  .lesson .bd{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .lesson .unit{font-size:12px;color:var(--muted);font-weight:600}
+  .lesson h3{margin:0;font-size:22px;letter-spacing:-.01em}
+  .lesson h3 a{text-decoration:none}
+  .tags{display:flex;flex-wrap:wrap;gap:6px}
+  .tags span{font-size:12px;background:var(--p-soft);color:var(--p);border-radius:999px;padding:3px 10px;font-weight:600}
+  .tags span.qr{background:#fff2ea;color:var(--acc)}
+  .lesson ul{margin:2px 0 0;padding-left:18px;color:var(--ink2);font-size:14px}
+  .lesson li{margin:2px 0}
+  .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+  .btn{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:700;font-size:14px;border-radius:12px;padding:10px 16px;transition:.15s}
+  .btn.p{background:var(--p);color:#fff}
+  .btn.p:hover{filter:brightness(1.07)}
+  .btn.l{background:#fff;border:1.5px solid var(--line);color:var(--ink2)}
+  .btn.l:hover{border-color:var(--p);color:var(--p)}
+  /* 전체 목차 */
+  h2.unit{display:flex;align-items:center;gap:10px;font-size:18px;margin:26px 0 12px;letter-spacing:-.01em}
+  h2.unit .bar{width:6px;height:22px;border-radius:4px}
+  h2.unit small{color:var(--muted);font-weight:500;font-size:13px}
+  .u1 .bar{background:var(--u1)}.u2 .bar{background:var(--u2)}.u3 .bar{background:var(--u3)}.u4 .bar{background:var(--u4)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+  .c{display:block;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;transition:.15s;position:relative}
+  .c .n{font-size:11.5px;font-weight:800;color:#fff;border-radius:6px;padding:2px 8px;display:inline-block;margin-bottom:8px}
+  .u1 .c .n{background:var(--u1)}.u2 .c .n{background:var(--u2)}.u3 .c .n{background:var(--u3)}.u4 .c .n{background:var(--u4)}
+  .c b{display:block;font-size:15px;line-height:1.35}
+  .c small{display:block;color:var(--muted);font-size:12.5px;margin-top:5px}
+  .c.on{box-shadow:var(--shadow);border-color:#c7d0f7}
+  .c.on:hover{border-color:var(--p);transform:translateY(-2px)}
+  .c.on::after{content:"열기 →";position:absolute;right:14px;top:14px;font-size:12px;color:var(--p);font-weight:700}
+  .c.off{opacity:.55;cursor:default}
+  .c.off::after{content:"제작 예정";position:absolute;right:12px;top:12px;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 8px}
+  footer{color:var(--muted);font-size:12.5px;text-align:center;padding:30px 16px 24px;line-height:1.8}
+  footer .maker{color:var(--ink2);font-size:13.5px}
+  @media(max-width:600px){.hero{padding:26px 20px}.hero h1{font-size:26px}}
+  /* 반응형 보강 */
+  .grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}
+  @media(min-width:1400px){.hero h1{font-size:38px}.lesson h3{font-size:21px}}
+  @media(max-width:1024px){.hero{padding:30px 26px 26px}}
+  @media(max-width:600px){.hero{border-radius:18px}.hero p{font-size:14.5px}.flowline span{font-size:12px;padding:4px 10px}
+    .sec-h{flex-wrap:wrap;margin:26px 0 12px}.sec-h h2{font-size:19px}
+    .lesson .bd{padding:16px}.lesson h3{font-size:20px}
+    .acts .btn{flex:1 1 auto;justify-content:center;padding:12px 14px}
+    .grid{grid-template-columns:1fr 1fr;gap:10px}.c{padding:12px}.c b{font-size:14px}.c small{font-size:12px}
+    .c.on::after,.c.off::after{display:none}}
+  @media(max-width:330px){.grid{grid-template-columns:1fr}}
+  /* 교과서 바로가기 아이콘 버튼 */
+  .btn.tb{margin-left:auto;background:#fff7ed;border:1.5px solid #fed7aa;color:#c2410c;padding:9px 12px}
+  .btn.tb:hover{background:#ffedd5;border-color:#fb923c}
+  .btn.tb span{font-size:13px}
+  /* 창 너비에 따라 차시 카드 개수가 가변적으로 늘어남: 약 280px마다 한 칸 (2026-09-26) */
+  .wrap{max-width:2560px}
+  .open{grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+  /* 노트북 이상에서 소개 문장을 한 줄로(2026-09-26): 폭 제한을 풀고, 좁은 노트북에서는 글자를 조금 줄여 맞춤 */
+  @media(min-width:1000px){.hero p{max-width:none;white-space:nowrap;font-size:min(17px,calc((100vw - 180px)/74.5))}}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <section class="hero">
+    <div class="no">CMASS · 2022 개정 교육과정 · 인공지능 수학</div>
+    <h1>차시별 학습 활동지</h1>
+    <p>교과서와 교사용 지도서를 바탕으로, 한 차시 50분 동안 삽화를 보고 빈칸을 채우고 직접 체험하며 핵심 개념을 익히는 활동지입니다. 웹에서 풀고, A4 2쪽 활동지로 인쇄해 나눠 줄 수 있습니다.</p>
+    <div class="flowline">
+      <span><b>①</b> 마중 퀴즈</span><span><b>②</b> 교과서 활동 ➊</span><span><b>③</b> 교과서 활동 ➋ · QR 체험</span>
+      <span><b>④</b> 핵심 질문</span><span><b>⑤</b> 형성 평가·자기 점검</span><span><b>⑥</b> 활동 관련 자료</span>
+    </div>
+  </section>
+
+  <div class="sec-h"><h2>지금 열린 차시</h2><small>카드를 누르면 웹 활동지가 열립니다</small></div>
+  <div class="open">
+    <article class="lesson">
+      <a class="ph" href="lesson01.html"><img src="assets/lesson01/fig_prog_ml.jpg" alt="사람이 규칙을 주는 프로그램과 컴퓨터가 규칙을 찾는 기계학습 삽화"><span class="badge">1차시</span></a>
+      <div class="bd">
+        <div class="unit">Ⅰ. 인공지능과 빅데이터 › 1. 인공지능 · 교과서 10~15쪽</div>
+        <h3><a href="lesson01.html">인공지능의 개념과 역사</a></h3>
+        <div class="tags"><span>데이터·모델·학습</span><span>프로그램 vs 기계학습</span><span>지도·비지도·강화 학습</span><span class="qr">QR · AI for Oceans</span></div>
+        <ul><li>다트머스 회의 사진으로 여는 생각 열기</li><li>교과서 13쪽 규칙 찾기, 15쪽 확인하기 1</li></ul>
+        <div class="acts">
+          <a class="btn p" href="lesson01.html">웹 활동지 열기 →</a>
+          <a class="btn l" href="../1차시_인공지능의_개념과_역사_학생활동지.pdf" target="_blank">활동지 PDF</a>
+          <a class="btn l" href="../1차시_인공지능의_개념과_역사_학생활동지.hwpx" download>한글 HWPX</a>
+          <a class="btn tb" href="textbook.html?p=10" target="_blank" rel="noopener" title="교과서 10~15쪽 바로 가기" aria-label="1차시 교과서 10쪽 바로 가기"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v16H6.5a1.5 1.5 0 0 0 0 3H20v1H6.5A2.5 2.5 0 0 1 4 19.5z" fill="currentColor" opacity=".18"/><path d="M6.5 2H20v16H6.5A2.5 2.5 0 0 0 4 20.5v-16A2.5 2.5 0 0 1 6.5 2zM8 6h8M8 9.5h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>교과서</span></a>
+        </div>
+      </div>
+    </article>
+    <article class="lesson">
+      <a class="ph" href="lesson02.html"><img src="assets/lesson02/fig_neuron.jpg" alt="생물 뉴런과 인공 뉴런을 비교한 삽화"><span class="badge">2차시</span></a>
+      <div class="bd">
+        <div class="unit">Ⅰ. 인공지능과 빅데이터 › 1. 인공지능 · 교과서 16~19쪽</div>
+        <h3><a href="lesson02.html">인공신경망과 퍼셉트론</a></h3>
+        <div class="tags"><span>뉴런과 인공신경망</span><span>가중치·임곗값·활성화함수</span><span>단층·다층 퍼셉트론</span><span class="qr">QR · 텐서플로 플레이그라운드</span></div>
+        <ul><li>앨런 튜링 사진과 튜링 테스트로 여는 질문</li><li>교과서 17쪽 함께 하기 1, 18쪽 확인하기 2·3</li></ul>
+        <div class="acts">
+          <a class="btn p" href="lesson02.html">웹 활동지 열기 →</a>
+          <a class="btn l" href="../2차시_인공신경망과_퍼셉트론_학생활동지.pdf" target="_blank">활동지 PDF</a>
+          <a class="btn l" href="../2차시_인공신경망과_퍼셉트론_학생활동지.hwpx" download>한글 HWPX</a>
+          <a class="btn tb" href="textbook.html?p=16" target="_blank" rel="noopener" title="교과서 16~19쪽 바로 가기" aria-label="2차시 교과서 16쪽 바로 가기"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v16H6.5a1.5 1.5 0 0 0 0 3H20v1H6.5A2.5 2.5 0 0 1 4 19.5z" fill="currentColor" opacity=".18"/><path d="M6.5 2H20v16H6.5A2.5 2.5 0 0 0 4 20.5v-16A2.5 2.5 0 0 1 6.5 2zM8 6h8M8 9.5h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>교과서</span></a>
+        </div>
+      </div>
+    </article>
+    <article class="lesson">
+      <a class="ph" href="lesson03.html"><img src="assets/lesson03/fig_circuit.jpg" alt="스위치 두 개를 직렬과 병렬로 연결한 회로 삽화"><span class="badge">3차시</span></a>
+      <div class="bd">
+        <div class="unit">Ⅰ. 인공지능과 빅데이터 › 2. 인공지능의 역사 속 수학의 역할 · 교과서 20~25쪽</div>
+        <h3><a href="lesson03.html">퍼셉트론과 논리 연산</a></h3>
+        <div class="tags"><span>명제·진릿값·진리표</span><span>논리합·논리곱·배타적 논리합</span><span>단층 퍼셉트론의 한계</span><span class="qr">QR · 논리 회로 탐정</span></div>
+        <ul><li>Mark I 퍼셉트론·민스키 사진으로 여는 질문</li><li>교과서 21~24쪽 확인하기 1~5, 직선 하나로 나눠 보기 실험</li></ul>
+        <div class="acts">
+          <a class="btn p" href="lesson03.html">웹 활동지 열기 →</a>
+          <a class="btn l" href="../3차시_퍼셉트론과_논리_연산_학생활동지.pdf" target="_blank">활동지 PDF</a>
+          <a class="btn l" href="../3차시_퍼셉트론과_논리_연산_학생활동지.hwpx" download>한글 HWPX</a>
+          <a class="btn tb" href="textbook.html?p=20" target="_blank" rel="noopener" title="교과서 20~25쪽 바로 가기" aria-label="3차시 교과서 20쪽 바로 가기"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v16H6.5a1.5 1.5 0 0 0 0 3H20v1H6.5A2.5 2.5 0 0 1 4 19.5z" fill="currentColor" opacity=".18"/><path d="M6.5 2H20v16H6.5A2.5 2.5 0 0 0 4 20.5v-16A2.5 2.5 0 0 1 6.5 2zM8 6h8M8 9.5h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>교과서</span></a>
+        </div>
+      </div>
+    </article>
+    <article class="lesson">
+      <a class="ph" href="lesson04.html"><img src="assets/lesson04/fig_expert.jpg" alt="사용자, 추론 엔진, 지식 베이스, 전문가를 잇는 전문가 시스템 삽화"><span class="badge">4차시</span></a>
+      <div class="bd">
+        <div class="unit">Ⅰ. 인공지능과 빅데이터 › 2. 인공지능의 역사 속 수학의 역할 · 교과서 26~29쪽</div>
+        <h3><a href="lesson04.html">전문가 시스템과 알고리즘</a></h3>
+        <div class="tags"><span>지식 베이스·추론 엔진</span><span>코로나19 전문가 시스템</span><span>알고리즘·순서도</span><span class="qr">QR · 나에게 맞는 강아지 찾기</span></div>
+        <ul><li>왓슨 퀴즈 쇼 무대·파이겐바움 사진으로 여는 질문</li><li>교과서 27쪽 탐구 활동, 28쪽 보기, 29쪽 확인하기 6</li></ul>
+        <div class="acts">
+          <a class="btn p" href="lesson04.html">웹 활동지 열기 →</a>
+          <a class="btn l" href="../4차시_전문가_시스템과_알고리즘_학생활동지.pdf" target="_blank">활동지 PDF</a>
+          <a class="btn l" href="../4차시_전문가_시스템과_알고리즘_학생활동지.hwpx" download>한글 HWPX</a>
+          <a class="btn tb" href="textbook.html?p=26" target="_blank" rel="noopener" title="교과서 26~29쪽 바로 가기" aria-label="4차시 교과서 26쪽 바로 가기"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v16H6.5a1.5 1.5 0 0 0 0 3H20v1H6.5A2.5 2.5 0 0 1 4 19.5z" fill="currentColor" opacity=".18"/><path d="M6.5 2H20v16H6.5A2.5 2.5 0 0 0 4 20.5v-16A2.5 2.5 0 0 1 6.5 2zM8 6h8M8 9.5h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>교과서</span></a>
+        </div>
+      </div>
+    </article>
+    <article class="lesson">
+      <a class="ph" href="lesson05.html"><img src="assets/lesson05/fig_5v.jpg" alt="규모, 속도, 다양성, 정확성, 가치를 나타낸 빅데이터 5V 삽화"><span class="badge">5차시</span></a>
+      <div class="bd">
+        <div class="unit">Ⅰ. 인공지능과 빅데이터 › 2. 빅데이터 · 교과서 32~39쪽</div>
+        <h3><a href="lesson05.html">빅데이터와 인공지능</a></h3>
+        <div class="tags"><span>정형·비정형 데이터</span><span>연속형·범주형</span><span>빅데이터의 5V</span><span class="qr">QR · 공공데이터포털</span></div>
+        <ul><li>케플러 망원경과 케플러-90 행성계 그림으로 여는 질문</li><li>교과서 34쪽 확인하기 1, 37쪽 배차 알고리즘 가중치</li></ul>
+        <div class="acts">
+          <a class="btn p" href="lesson05.html">웹 활동지 열기 →</a>
+          <a class="btn l" href="../5차시_빅데이터와_인공지능_학생활동지.pdf" target="_blank">활동지 PDF</a>
+          <a class="btn l" href="../5차시_빅데이터와_인공지능_학생활동지.hwpx" download>한글 HWPX</a>
+          <a class="btn tb" href="textbook.html?p=32" target="_blank" rel="noopener" title="교과서 32~39쪽 바로 가기" aria-label="5차시 교과서 32쪽 바로 가기"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v16H6.5a1.5 1.5 0 0 0 0 3H20v1H6.5A2.5 2.5 0 0 1 4 19.5z" fill="currentColor" opacity=".18"/><path d="M6.5 2H20v16H6.5A2.5 2.5 0 0 0 4 20.5v-16A2.5 2.5 0 0 1 6.5 2zM8 6h8M8 9.5h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>교과서</span></a>
+        </div>
+      </div>
+    </article>
+    <article class="lesson">
+      <a class="ph" href="lesson06.html"><img src="assets/lesson06/fig_swan.jpg" alt="하얀 백조 사진만 배운 로봇이 검은 백조를 보고 갸우뚱하는 삽화"><span class="badge">6차시</span></a>
+      <div class="bd">
+        <div class="unit">Ⅰ. 인공지능과 빅데이터 › 2. 빅데이터 · 교과서 40~43쪽</div>
+        <h3><a href="lesson06.html">인공지능의 편향</a></h3>
+        <div class="tags"><span>데이터 편향성</span><span>정확도의 함정</span><span>공정성과 윤리</span><span class="qr">QR · 채용 인공지능 게임</span></div>
+        <ul><li>조이 부올람위니 사진으로 여는 질문</li><li>교과서 40~41쪽 사례 1·2, 42~43쪽 대단원 마무리</li></ul>
+        <div class="acts">
+          <a class="btn p" href="lesson06.html">웹 활동지 열기 →</a>
+          <a class="btn l" href="../6차시_인공지능의_편향_학생활동지.pdf" target="_blank">활동지 PDF</a>
+          <a class="btn l" href="../6차시_인공지능의_편향_학생활동지.hwpx" download>한글 HWPX</a>
+          <a class="btn tb" href="textbook.html?p=40" target="_blank" rel="noopener" title="교과서 40~43쪽 바로 가기" aria-label="6차시 교과서 40쪽 바로 가기"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v16H6.5a1.5 1.5 0 0 0 0 3H20v1H6.5A2.5 2.5 0 0 1 4 19.5z" fill="currentColor" opacity=".18"/><path d="M6.5 2H20v16H6.5A2.5 2.5 0 0 0 4 20.5v-16A2.5 2.5 0 0 1 6.5 2zM8 6h8M8 9.5h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>교과서</span></a>
+        </div>
+      </div>
+    </article>
+    <article class="lesson">
+      <a class="ph" href="lesson07.html"><img src="assets/lesson07/fig_cut.jpg" alt="문장을 단어 조각으로 자르고 불용어를 버려 집합에 담는 삽화"><span class="badge">7차시</span></a>
+      <div class="bd">
+        <div class="unit">Ⅱ. 텍스트 데이터 처리 › 1. 텍스트 데이터의 표현과 이해 · 교과서 46~49쪽</div>
+        <h3><a href="lesson07.html">텍스트 데이터 표현 (1)</a></h3>
+        <div class="tags"><span>단어 가방</span><span>불용어·단어집합</span><span>합집합·교집합</span><span class="qr">QR · 빅카인즈</span></div>
+        <ul><li>뉴스 분석 서비스로 여는 질문</li><li>교과서 48쪽 한 줄 평 A, B, C의 단어집합</li></ul>
+        <div class="acts">
+          <a class="btn p" href="lesson07.html">웹 활동지 열기 →</a>
+          <a class="btn l" href="../7차시_텍스트_데이터_표현(1)_학생활동지.pdf" target="_blank">활동지 PDF</a>
+          <a class="btn l" href="../7차시_텍스트_데이터_표현(1)_학생활동지.hwpx" download>한글 HWPX</a>
+          <a class="btn tb" href="textbook.html?p=46" target="_blank" rel="noopener" title="교과서 46~49쪽 바로 가기" aria-label="7차시 교과서 46쪽 바로 가기"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v16H6.5a1.5 1.5 0 0 0 0 3H20v1H6.5A2.5 2.5 0 0 1 4 19.5z" fill="currentColor" opacity=".18"/><path d="M6.5 2H20v16H6.5A2.5 2.5 0 0 0 4 20.5v-16A2.5 2.5 0 0 1 6.5 2zM8 6h8M8 9.5h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>교과서</span></a>
+        </div>
+      </div>
+    </article>
+    <article class="lesson">
+      <a class="ph" href="lesson08.html"><img src="assets/lesson08/fig_onehot.jpg" alt="단어마다 하나의 불만 켜진 스위치판으로 원-핫 벡터를 나타낸 삽화"><span class="badge">8차시</span></a>
+      <div class="bd">
+        <div class="unit">Ⅱ. 텍스트 데이터 처리 › 1. 텍스트 데이터의 표현과 이해 · 교과서 49~55쪽</div>
+        <h3><a href="lesson08.html">텍스트 데이터 표현 (2)</a></h3>
+        <div class="tags"><span>벡터의 성분·차원</span><span>원-핫 벡터</span><span>빈도수 벡터</span><span class="qr">QR · 형태소 분석기</span></div>
+        <ul><li>토마시 미콜로프 사진과 단어 임베딩으로 여는 질문</li><li>교과서 50쪽 원-핫 벡터, 52쪽 김유신 평가 빈도수 벡터</li></ul>
+        <div class="acts">
+          <a class="btn p" href="lesson08.html">웹 활동지 열기 →</a>
+          <a class="btn l" href="../8차시_텍스트_데이터_표현(2)_학생활동지.pdf" target="_blank">활동지 PDF</a>
+          <a class="btn l" href="../8차시_텍스트_데이터_표현(2)_학생활동지.hwpx" download>한글 HWPX</a>
+          <a class="btn tb" href="textbook.html?p=49" target="_blank" rel="noopener" title="교과서 49~55쪽 바로 가기" aria-label="8차시 교과서 49쪽 바로 가기"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v16H6.5a1.5 1.5 0 0 0 0 3H20v1H6.5A2.5 2.5 0 0 1 4 19.5z" fill="currentColor" opacity=".18"/><path d="M6.5 2H20v16H6.5A2.5 2.5 0 0 0 4 20.5v-16A2.5 2.5 0 0 1 6.5 2zM8 6h8M8 9.5h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>교과서</span></a>
+        </div>
+      </div>
+    </article>
+    <article class="lesson">
+      <a class="ph" href="lesson09.html"><img src="assets/lesson09/fig_idf.jpg" alt="세 문서에 모두 나오는 단어는 흐리게, 한 문서에만 나오는 단어는 크게 강조한 삽화"><span class="badge">9차시</span></a>
+      <div class="bd">
+        <div class="unit">Ⅱ. 텍스트 데이터 처리 › 1. 텍스트 데이터의 표현과 이해 · 교과서 56~65쪽</div>
+        <h3><a href="lesson09.html">텍스트 데이터 이해</a></h3>
+        <div class="tags"><span>TF·DF</span><span>IDF</span><span>TF-IDF</span><span class="qr">QR · 단어 구름 코랩</span></div>
+        <ul><li>캐런 스파크 존스 사진으로 여는 질문</li><li>교과서 57~59쪽 치킨 후기, 61쪽 확인하기 1</li></ul>
+        <div class="acts">
+          <a class="btn p" href="lesson09.html">웹 활동지 열기 →</a>
+          <a class="btn l" href="../9차시_텍스트_데이터_이해_학생활동지.pdf" target="_blank">활동지 PDF</a>
+          <a class="btn l" href="../9차시_텍스트_데이터_이해_학생활동지.hwpx" download>한글 HWPX</a>
+          <a class="btn tb" href="textbook.html?p=56" target="_blank" rel="noopener" title="교과서 56~65쪽 바로 가기" aria-label="9차시 교과서 56쪽 바로 가기"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v16H6.5a1.5 1.5 0 0 0 0 3H20v1H6.5A2.5 2.5 0 0 1 4 19.5z" fill="currentColor" opacity=".18"/><path d="M6.5 2H20v16H6.5A2.5 2.5 0 0 0 4 20.5v-16A2.5 2.5 0 0 1 6.5 2zM8 6h8M8 9.5h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>교과서</span></a>
+        </div>
+      </div>
+    </article>
+    <article class="lesson">
+      <a class="ph" href="lesson10.html"><img src="assets/lesson10/card.jpg" alt="웹툰을 보며 리뷰를 남기는 두 고등학생 삽화"><span class="badge">10차시</span></a>
+      <div class="bd">
+        <div class="unit">Ⅱ. 텍스트 데이터 처리 › 2. 텍스트 데이터 분석 · 교과서 66~69쪽</div>
+        <h3><a href="lesson10.html">텍스트 데이터 감성 분석</a></h3>
+        <div class="tags"><span>감정과 감성</span><span>감성 사전</span><span>감성 점수</span><span class="qr">QR · AI_MATH 감성 분석</span></div>
+        <ul><li>교과서 66쪽 AI 프롤로그 리뷰 분석 서비스</li><li>교과서 68~69쪽 웹툰 리뷰 A~E의 감성 점수</li></ul>
+        <div class="acts">
+          <a class="btn p" href="lesson10.html">웹 활동지 열기 →</a>
+          <a class="btn l" href="../10차시_텍스트_데이터_감성_분석_학생활동지.pdf" target="_blank">활동지 PDF</a>
+          <a class="btn l" href="../10차시_텍스트_데이터_감성_분석_학생활동지.hwpx" download>한글 HWPX</a>
+          <a class="btn tb" href="textbook.html?p=66" target="_blank" rel="noopener" title="교과서 66~69쪽 바로 가기" aria-label="10차시 교과서 66쪽 바로 가기"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v16H6.5a1.5 1.5 0 0 0 0 3H20v1H6.5A2.5 2.5 0 0 1 4 19.5z" fill="currentColor" opacity=".18"/><path d="M6.5 2H20v16H6.5A2.5 2.5 0 0 0 4 20.5v-16A2.5 2.5 0 0 1 6.5 2zM8 6h8M8 9.5h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>교과서</span></a>
+        </div>
+      </div>
+    </article>
+    <article class="lesson">
+      <a class="ph" href="lesson11.html"><img src="assets/lesson11/card.jpg" alt="두 음식점 리뷰를 비교하는 두 고등학생과 겹쳐진 두 원"><span class="badge">11차시</span></a>
+      <div class="bd">
+        <div class="unit">Ⅱ. 텍스트 데이터 처리 › 2. 텍스트 데이터 분석 · 교과서 70~74쪽</div>
+        <h3><a href="lesson11.html">자카드 유사도와 유클리드 유사도</a></h3>
+        <div class="tags"><span>자카드 유사도</span><span>벡터의 크기</span><span>유클리드 유사도</span><span class="qr">QR · AI_MATH 유사도</span></div>
+        <ul><li>폴 자카르 사진으로 여는 질문</li><li>교과서 70~71쪽 음식점 리뷰, 73~74쪽 빈도수 벡터</li></ul>
+        <div class="acts">
+          <a class="btn p" href="lesson11.html">웹 활동지 열기 →</a>
+          <a class="btn l" href="../11차시_자카드_유사도와_유클리드_유사도_학생활동지.pdf" target="_blank">활동지 PDF</a>
+          <a class="btn l" href="../11차시_자카드_유사도와_유클리드_유사도_학생활동지.hwpx" download>한글 HWPX</a>
+          <a class="btn tb" href="textbook.html?p=70" target="_blank" rel="noopener" title="교과서 70~74쪽 바로 가기" aria-label="11차시 교과서 70쪽 바로 가기"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v16H6.5a1.5 1.5 0 0 0 0 3H20v1H6.5A2.5 2.5 0 0 1 4 19.5z" fill="currentColor" opacity=".18"/><path d="M6.5 2H20v16H6.5A2.5 2.5 0 0 0 4 20.5v-16A2.5 2.5 0 0 1 6.5 2zM8 6h8M8 9.5h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>교과서</span></a>
+        </div>
+      </div>
+    </article>
+    <article class="lesson">
+      <a class="ph" href="lesson12.html"><img src="assets/lesson12/card.jpg" alt="좌표평면 위의 토끼·여우·강아지와 화살표"><span class="badge">12차시</span></a>
+      <div class="bd">
+        <div class="unit">Ⅱ. 텍스트 데이터 처리 › 2. 텍스트 데이터 분석 · 교과서 75~83쪽</div>
+        <h3><a href="lesson12.html">코사인 유사도와 유사도 비교</a></h3>
+        <div class="tags"><span>두 벡터가 이루는 각</span><span>코사인 유사도</span><span>유사도 비교</span><span class="qr">QR · AI_MATH 리뷰 분석</span></div>
+        <ul><li>지도서 보충 자료 ‘나랑 가까운 친구는?’으로 여는 질문</li><li>교과서 75~77쪽 리뷰 X·리조트 리뷰, 80~81쪽 중단원 마무리</li></ul>
+        <div class="acts">
+          <a class="btn p" href="lesson12.html">웹 활동지 열기 →</a>
+          <a class="btn l" href="../12차시_코사인_유사도와_유사도_비교_학생활동지.pdf" target="_blank">활동지 PDF</a>
+          <a class="btn l" href="../12차시_코사인_유사도와_유사도_비교_학생활동지.hwpx" download>한글 HWPX</a>
+          <a class="btn tb" href="textbook.html?p=75" target="_blank" rel="noopener" title="교과서 75~83쪽 바로 가기" aria-label="12차시 교과서 75쪽 바로 가기"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v16H6.5a1.5 1.5 0 0 0 0 3H20v1H6.5A2.5 2.5 0 0 1 4 19.5z" fill="currentColor" opacity=".18"/><path d="M6.5 2H20v16H6.5A2.5 2.5 0 0 0 4 20.5v-16A2.5 2.5 0 0 1 6.5 2zM8 6h8M8 9.5h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>교과서</span></a>
+        </div>
+      </div>
+    </article>
+    <article class="lesson">
+      <a class="ph" href="lesson13.html"><img src="assets/lesson13/card.jpg" alt="VR 기기를 쓴 학생 주변의 풍경이 작은 픽셀로 바뀌는 삽화"><span class="badge">13차시</span></a>
+      <div class="bd">
+        <div class="unit">Ⅲ. 이미지 데이터 처리 › 1. 이미지 데이터의 표현과 처리 · 교과서 86~89쪽</div>
+        <h3><a href="lesson13.html">이미지 데이터 표현 (1)</a></h3>
+        <div class="tags"><span>픽셀</span><span>해상도</span><span>0과 1로 된 행렬</span><span class="qr">QR · AI_MATH 이미지와 행렬</span></div>
+        <ul><li>최초의 디지털 이미지(1957) 사진으로 여는 질문</li><li>교과서 88~89쪽 거꾸로하트·H 모양·시계 모양, 웹에서 픽셀 칠하기</li></ul>
+        <div class="acts">
+          <a class="btn p" href="lesson13.html">웹 활동지 열기 →</a>
+          <a class="btn l" href="../13차시_이미지_데이터_표현(1)_학생활동지.pdf" target="_blank">활동지 PDF</a>
+          <a class="btn l" href="../13차시_이미지_데이터_표현(1)_학생활동지.hwpx" download>한글 HWPX</a>
+          <a class="btn tb" href="textbook.html?p=86" target="_blank" rel="noopener" title="교과서 86~89쪽 바로 가기" aria-label="13차시 교과서 86쪽 바로 가기"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v16H6.5a1.5 1.5 0 0 0 0 3H20v1H6.5A2.5 2.5 0 0 1 4 19.5z" fill="currentColor" opacity=".18"/><path d="M6.5 2H20v16H6.5A2.5 2.5 0 0 0 4 20.5v-16A2.5 2.5 0 0 1 6.5 2zM8 6h8M8 9.5h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>교과서</span></a>
+        </div>
+      </div>
+    </article>
+    <article class="lesson">
+      <a class="ph" href="lesson14.html"><img src="assets/lesson14/card.jpg" alt="CT 영상을 함께 보는 두 의사 삽화"><span class="badge">14차시</span></a>
+      <div class="bd">
+        <div class="unit">Ⅲ. 이미지 데이터 처리 › 1. 이미지 데이터의 표현과 처리 · 교과서 90~92쪽</div>
+        <h3><a href="lesson14.html">이미지 데이터 표현 (2)</a></h3>
+        <div class="tags"><span>그레이 스케일</span><span>빛의 삼원색</span><span>행렬 R·G·B</span><span class="qr">QR · 색공간 변환 실험실</span></div>
+        <ul><li>최초의 컬러 사진(1861) ‘타탄 리본’으로 여는 질문</li><li>교과서 90쪽 뇌 영상 픽셀값, 91~92쪽 색상 정보, 웹에서 RGB 섞기</li></ul>
+        <div class="acts">
+          <a class="btn p" href="lesson14.html">웹 활동지 열기 →</a>
+          <a class="btn l" href="../14차시_이미지_데이터_표현(2)_학생활동지.pdf" target="_blank">활동지 PDF</a>
+          <a class="btn l" href="../14차시_이미지_데이터_표현(2)_학생활동지.hwpx" download>한글 HWPX</a>
+          <a class="btn tb" href="textbook.html?p=90" target="_blank" rel="noopener" title="교과서 90~92쪽 바로 가기" aria-label="14차시 교과서 90쪽 바로 가기"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v16H6.5a1.5 1.5 0 0 0 0 3H20v1H6.5A2.5 2.5 0 0 1 4 19.5z" fill="currentColor" opacity=".18"/><path d="M6.5 2H20v16H6.5A2.5 2.5 0 0 0 4 20.5v-16A2.5 2.5 0 0 1 6.5 2zM8 6h8M8 9.5h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>교과서</span></a>
+        </div>
+      </div>
+    </article>
+    <article class="lesson">
+      <a class="ph" href="lesson15.html"><img src="assets/lesson15/card.jpg" alt="태블릿에 사자 픽셀 그림을 칠하는 두 학생과 빨강·초록·파랑 격자"><span class="badge">15차시</span></a>
+      <div class="bd">
+        <div class="unit">Ⅲ. 이미지 데이터 처리 › 1. 이미지 데이터의 표현과 처리 · 교과서 92~93쪽</div>
+        <h3><a href="lesson15.html">컬러 이미지 데이터와 행렬</a></h3>
+        <div class="tags"><span>색상 정보</span><span>세 행렬 R·G·B</span><span>픽셀 팔레트</span><span class="qr">QR · AI_MATH 컬러와 행렬</span></div>
+        <ul><li>몬드리안 그림(1930)으로 여는 질문</li><li>교과서 92쪽 함께 하기 2·확인하기 2, 웹에서 10×10 팔레트로 93쪽 탐구 활동</li></ul>
+        <div class="acts">
+          <a class="btn p" href="lesson15.html">웹 활동지 열기 →</a>
+          <a class="btn l" href="../15차시_컬러_이미지_데이터와_행렬_학생활동지.pdf" target="_blank">활동지 PDF</a>
+          <a class="btn l" href="../15차시_컬러_이미지_데이터와_행렬_학생활동지.hwpx" download>한글 HWPX</a>
+          <a class="btn tb" href="textbook.html?p=92" target="_blank" rel="noopener" title="교과서 92~93쪽 바로 가기" aria-label="15차시 교과서 92쪽 바로 가기"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v16H6.5a1.5 1.5 0 0 0 0 3H20v1H6.5A2.5 2.5 0 0 1 4 19.5z" fill="currentColor" opacity=".18"/><path d="M6.5 2H20v16H6.5A2.5 2.5 0 0 0 4 20.5v-16A2.5 2.5 0 0 1 6.5 2zM8 6h8M8 9.5h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>교과서</span></a>
+        </div>
+      </div>
+    </article>
+    <article class="lesson">
+      <a class="ph" href="lesson16.html"><img src="assets/lesson16/card.jpg" alt="스마트폰으로 사진의 밝기를 바꾸는 학생 삽화"><span class="badge">16차시</span></a>
+      <div class="bd">
+        <div class="unit">Ⅲ. 이미지 데이터 처리 › 1. 이미지 데이터의 표현과 처리 · 교과서 94~97쪽</div>
+        <h3><a href="lesson16.html">이미지 데이터 처리 (1)</a></h3>
+        <div class="tags"><span>R+tJ</span><span>sR</span><span>아다마르 곱</span><span class="qr">QR · 온라인 사진 편집기</span></div>
+        <ul><li>아다마르 사진으로 여는 질문</li><li>교과서 95쪽 확인하기 1, 96~97쪽 아다마르 곱, 웹에서 밝기 실험</li></ul>
+        <div class="acts">
+          <a class="btn p" href="lesson16.html">웹 활동지 열기 →</a>
+          <a class="btn l" href="../16차시_이미지_데이터_처리(1)_학생활동지.pdf" target="_blank">활동지 PDF</a>
+          <a class="btn l" href="../16차시_이미지_데이터_처리(1)_학생활동지.hwpx" download>한글 HWPX</a>
+          <a class="btn tb" href="textbook.html?p=94" target="_blank" rel="noopener" title="교과서 94~97쪽 바로 가기" aria-label="16차시 교과서 94쪽 바로 가기"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v16H6.5a1.5 1.5 0 0 0 0 3H20v1H6.5A2.5 2.5 0 0 1 4 19.5z" fill="currentColor" opacity=".18"/><path d="M6.5 2H20v16H6.5A2.5 2.5 0 0 0 4 20.5v-16A2.5 2.5 0 0 1 6.5 2zM8 6h8M8 9.5h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>교과서</span></a>
+        </div>
+      </div>
+    </article>
+    <article class="lesson">
+      <a class="ph" href="lesson17.html"><img src="assets/lesson17/card.jpg" alt="바다 그림의 왼쪽과 해바라기 그림의 오른쪽을 합성한 그림"><span class="badge">17차시</span></a>
+      <div class="bd">
+        <div class="unit">Ⅲ. 이미지 데이터 처리 › 1. 이미지 데이터의 표현과 처리 · 교과서 98~101쪽</div>
+        <h3><a href="lesson17.html">이미지 데이터 처리 (2)</a></h3>
+        <div class="tags"><span>흑백 변환</span><span>오버랩</span><span>부분 합성</span><span class="qr">QR · 흑백 사진 컬러 변환</span></div>
+        <ul><li>프로쿠딘-고르스키의 세 장 흑백 원판(1911)으로 여는 질문</li><li>교과서 98쪽 확인하기 4, 99~101쪽 합성, 웹에서 가중치·마스크 실험</li></ul>
+        <div class="acts">
+          <a class="btn p" href="lesson17.html">웹 활동지 열기 →</a>
+          <a class="btn l" href="../17차시_이미지_데이터_처리(2)_학생활동지.pdf" target="_blank">활동지 PDF</a>
+          <a class="btn l" href="../17차시_이미지_데이터_처리(2)_학생활동지.hwpx" download>한글 HWPX</a>
+          <a class="btn tb" href="textbook.html?p=98" target="_blank" rel="noopener" title="교과서 98~101쪽 바로 가기" aria-label="17차시 교과서 98쪽 바로 가기"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v16H6.5a1.5 1.5 0 0 0 0 3H20v1H6.5A2.5 2.5 0 0 1 4 19.5z" fill="currentColor" opacity=".18"/><path d="M6.5 2H20v16H6.5A2.5 2.5 0 0 0 4 20.5v-16A2.5 2.5 0 0 1 6.5 2zM8 6h8M8 9.5h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>교과서</span></a>
+        </div>
+      </div>
+    </article>
+    <article class="lesson">
+      <a class="ph" href="lesson18.html"><img src="assets/lesson18/card.jpg" alt="대각선에 대하여 뒤집히는 픽셀 그림을 보는 두 학생"><span class="badge">18차시</span></a>
+      <div class="bd">
+        <div class="unit">Ⅲ. 이미지 데이터 처리 › 1. 이미지 데이터의 표현과 처리 · 교과서 102~107쪽</div>
+        <h3><a href="lesson18.html">전치행렬과 이미지 변환</a></h3>
+        <div class="tags"><span>전치행렬</span><span>대각선 대칭</span><span>중단원 마무리</span><span class="qr">QR · 이미지 변환 코랩</span></div>
+        <ul><li>케일리 사진으로 여는 질문</li><li>교과서 102~103쪽 전치행렬, 104~105쪽 탐구 활동(웹 실험실), 106~107쪽 중단원 마무리</li></ul>
+        <div class="acts">
+          <a class="btn p" href="lesson18.html">웹 활동지 열기 →</a>
+          <a class="btn l" href="../18차시_전치행렬과_이미지_변환_학생활동지.pdf" target="_blank">활동지 PDF</a>
+          <a class="btn l" href="../18차시_전치행렬과_이미지_변환_학생활동지.hwpx" download>한글 HWPX</a>
+          <a class="btn tb" href="textbook.html?p=102" target="_blank" rel="noopener" title="교과서 102~107쪽 바로 가기" aria-label="18차시 교과서 102쪽 바로 가기"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v16H6.5a1.5 1.5 0 0 0 0 3H20v1H6.5A2.5 2.5 0 0 1 4 19.5z" fill="currentColor" opacity=".18"/><path d="M6.5 2H20v16H6.5A2.5 2.5 0 0 0 4 20.5v-16A2.5 2.5 0 0 1 6.5 2zM8 6h8M8 9.5h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>교과서</span></a>
+        </div>
+      </div>
+    </article>
+    <article class="lesson">
+      <a class="ph" href="lesson19.html"><img src="assets/lesson19/card.jpg" alt="택배 상자의 손글씨 숫자를 읽어 자동으로 분류하는 컨베이어 벨트"><span class="badge">19차시</span></a>
+      <div class="bd">
+        <div class="unit">Ⅲ. 이미지 데이터 처리 › 2. 이미지 데이터 분석 · 교과서 108~113쪽</div>
+        <h3><a href="lesson19.html">해밍 거리와 손글씨 인식</a></h3>
+        <div class="tags"><span>해밍 거리</span><span>손글씨 숫자</span><span>MNIST</span><span class="qr">QR · Quick, Draw!</span></div>
+        <ul><li>얀 르쿤 사진과 MNIST 이야기로 여는 질문</li><li>교과서 110~113쪽 문자열·행렬 해밍 거리, 손글씨 1·4·5 분류, 웹에서 그려서 분류하기</li></ul>
+        <div class="acts">
+          <a class="btn p" href="lesson19.html">웹 활동지 열기 →</a>
+          <a class="btn l" href="../19차시_해밍_거리와_손글씨_인식_학생활동지.pdf" target="_blank">활동지 PDF</a>
+          <a class="btn l" href="../19차시_해밍_거리와_손글씨_인식_학생활동지.hwpx" download>한글 HWPX</a>
+          <a class="btn tb" href="textbook.html?p=108" target="_blank" rel="noopener" title="교과서 108~113쪽 바로 가기" aria-label="19차시 교과서 108쪽 바로 가기"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v16H6.5a1.5 1.5 0 0 0 0 3H20v1H6.5A2.5 2.5 0 0 1 4 19.5z" fill="currentColor" opacity=".18"/><path d="M6.5 2H20v16H6.5A2.5 2.5 0 0 0 4 20.5v-16A2.5 2.5 0 0 1 6.5 2zM8 6h8M8 9.5h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>교과서</span></a>
+        </div>
+      </div>
+    </article>
+    <article class="lesson">
+      <a class="ph" href="lesson20.html"><img src="assets/lesson20/card.jpg" alt="고양이 사진과 인공신경망이 그려진 노트북을 든 학생"><span class="badge">20차시</span></a>
+      <div class="bd">
+        <div class="unit">Ⅲ. 이미지 데이터 처리 › 2. 이미지 데이터 분석 · 교과서 114~116쪽</div>
+        <h3><a href="lesson20.html">행렬의 곱셈과 다층 퍼셉트론</a></h3>
+        <div class="tags"><span>행렬의 곱셈</span><span>다층 퍼셉트론</span><span>XW=Y</span><span class="qr">QR · 다층 퍼셉트론 시각화</span></div>
+        <ul><li>힌턴 사진으로 여는 질문</li><li>교과서 115쪽 확인하기 5·6, 116쪽 확인하기 7·8, 웹 층 계산기</li></ul>
+        <div class="acts">
+          <a class="btn p" href="lesson20.html">웹 활동지 열기 →</a>
+          <a class="btn l" href="../20차시_행렬의_곱셈과_다층_퍼셉트론_학생활동지.pdf" target="_blank">활동지 PDF</a>
+          <a class="btn l" href="../20차시_행렬의_곱셈과_다층_퍼셉트론_학생활동지.hwpx" download>한글 HWPX</a>
+          <a class="btn tb" href="textbook.html?p=114" target="_blank" rel="noopener" title="교과서 114~116쪽 바로 가기" aria-label="20차시 교과서 114쪽 바로 가기"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v16H6.5a1.5 1.5 0 0 0 0 3H20v1H6.5A2.5 2.5 0 0 1 4 19.5z" fill="currentColor" opacity=".18"/><path d="M6.5 2H20v16H6.5A2.5 2.5 0 0 0 4 20.5v-16A2.5 2.5 0 0 1 6.5 2zM8 6h8M8 9.5h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>교과서</span></a>
+        </div>
+      </div>
+    </article>
+    <article class="lesson">
+      <a class="ph" href="lesson21.html"><img src="assets/lesson21/card.jpg" alt="화면 속 사진을 작은 3×3 필터가 훑는 모습을 보는 학생들"><span class="badge">21차시</span></a>
+      <div class="bd">
+        <div class="unit">Ⅲ. 이미지 데이터 처리 › 2. 이미지 데이터 분석 · 교과서 117~125쪽</div>
+        <h3><a href="lesson21.html">합성곱과 필터</a></h3>
+        <div class="tags"><span>합성곱</span><span>필터</span><span>CNN</span><span class="qr">QR · 합성곱 신경망 시각화</span></div>
+        <ul><li>페이페이 리 사진으로 여는 질문</li><li>교과서 117~120쪽 합성곱·함께 하기 2·확인하기 9, 121쪽 필터, 웹 합성곱 계산기·필터 실험실</li></ul>
+        <div class="acts">
+          <a class="btn p" href="lesson21.html">웹 활동지 열기 →</a>
+          <a class="btn l" href="../21차시_합성곱과_필터_학생활동지.pdf" target="_blank">활동지 PDF</a>
+          <a class="btn l" href="../21차시_합성곱과_필터_학생활동지.hwpx" download>한글 HWPX</a>
+          <a class="btn tb" href="textbook.html?p=117" target="_blank" rel="noopener" title="교과서 117~127쪽 바로 가기" aria-label="21차시 교과서 117쪽 바로 가기"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v16H6.5a1.5 1.5 0 0 0 0 3H20v1H6.5A2.5 2.5 0 0 1 4 19.5z" fill="currentColor" opacity=".18"/><path d="M6.5 2H20v16H6.5A2.5 2.5 0 0 0 4 20.5v-16A2.5 2.5 0 0 1 6.5 2zM8 6h8M8 9.5h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>교과서</span></a>
+        </div>
+      </div>
+    </article>
+    <article class="lesson">
+      <a class="ph" href="lesson22.html"><img src="assets/lesson22/card.jpg" alt="윷가락을 던지며 등이 나온 횟수를 세는 학생들"><span class="badge">22차시</span></a>
+      <div class="bd">
+        <div class="unit">Ⅳ. 예측과 최적화 › 1. 경향성과 예측 · 교과서 130~133쪽</div>
+        <h3><a href="lesson22.html">확률을 이용한 예측</a></h3>
+        <div class="tags"><span>상대도수</span><span>확률</span><span>예측</span><span class="qr">QR · 동전 던지기 모의실험</span></div>
+        <ul><li>라플라스 사진과 자율주행 ‘사람 89%’로 여는 질문</li><li>교과서 131~132쪽 진단 검사 데이터, 133쪽 윷가락 함께 하기 1, 웹 윷가락 던지기 모의실험</li></ul>
+        <div class="acts">
+          <a class="btn p" href="lesson22.html">웹 활동지 열기 →</a>
+          <a class="btn l" href="../22차시_확률을_이용한_예측_학생활동지.pdf" target="_blank">활동지 PDF</a>
+          <a class="btn l" href="../22차시_확률을_이용한_예측_학생활동지.hwpx" download>한글 HWPX</a>
+          <a class="btn tb" href="textbook.html?p=130" target="_blank" rel="noopener" title="교과서 130~133쪽 바로 가기" aria-label="22차시 교과서 130쪽 바로 가기"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v16H6.5a1.5 1.5 0 0 0 0 3H20v1H6.5A2.5 2.5 0 0 1 4 19.5z" fill="currentColor" opacity=".18"/><path d="M6.5 2H20v16H6.5A2.5 2.5 0 0 0 4 20.5v-16A2.5 2.5 0 0 1 6.5 2zM8 6h8M8 9.5h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>교과서</span></a>
+        </div>
+      </div>
+    </article>
+    <article class="lesson">
+      <a class="ph" href="lesson23.html"><img src="assets/lesson23/card.jpg" alt="특수 기호가 있는 메일이 스팸함으로 옮겨지는 노트북 화면을 보는 학생"><span class="badge">23차시</span></a>
+      <div class="bd">
+        <div class="unit">Ⅳ. 예측과 최적화 › 1. 경향성과 예측 · 교과서 134~135쪽</div>
+        <h3><a href="lesson23.html">조건이 주어진 경우의 예측</a></h3>
+        <div class="tags"><span>조건</span><span>상대도수</span><span>스팸 필터</span><span class="qr">QR · 스팸 필터 체험</span></div>
+        <ul><li>베이즈 초상과 스팸 메일로 여는 질문</li><li>교과서 134쪽 증상별 표, 135쪽 함께 하기 2·확인하기 1, 웹 조건 표 계산기</li></ul>
+        <div class="acts">
+          <a class="btn p" href="lesson23.html">웹 활동지 열기 →</a>
+          <a class="btn l" href="../23차시_조건이_주어진_경우의_예측_학생활동지.pdf" target="_blank">활동지 PDF</a>
+          <a class="btn l" href="../23차시_조건이_주어진_경우의_예측_학생활동지.hwpx" download>한글 HWPX</a>
+          <a class="btn tb" href="textbook.html?p=134" target="_blank" rel="noopener" title="교과서 134~135쪽 바로 가기" aria-label="23차시 교과서 134쪽 바로 가기"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v16H6.5a1.5 1.5 0 0 0 0 3H20v1H6.5A2.5 2.5 0 0 1 4 19.5z" fill="currentColor" opacity=".18"/><path d="M6.5 2H20v16H6.5A2.5 2.5 0 0 0 4 20.5v-16A2.5 2.5 0 0 1 6.5 2zM8 6h8M8 9.5h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>교과서</span></a>
+        </div>
+      </div>
+    </article>
+    <article class="lesson">
+      <a class="ph" href="lesson24.html"><img src="assets/lesson24/card.jpg" alt="학교 매점에서 과자와 캔 음료를 고르는 학생들"><span class="badge">24차시</span></a>
+      <div class="bd">
+        <div class="unit">Ⅳ. 예측과 최적화 › 1. 경향성과 예측 · 교과서 136~139쪽</div>
+        <h3><a href="lesson24.html">확률을 이용한 예측의 활용</a></h3>
+        <div class="tags"><span>추천 시스템</span><span>상대도수</span><span>탐구 활동</span><span class="qr">QR · 기상청 강수확률</span></div>
+        <ul><li>피츠로이 초상과 ‘예보’로 여는 질문</li><li>교과서 136~137쪽 매점 데이터·확인하기 2, 138~139쪽 북극곰 탐구, 웹 매점 추천 계산기</li></ul>
+        <div class="acts">
+          <a class="btn p" href="lesson24.html">웹 활동지 열기 →</a>
+          <a class="btn l" href="../24차시_확률을_이용한_예측의_활용_학생활동지.pdf" target="_blank">활동지 PDF</a>
+          <a class="btn l" href="../24차시_확률을_이용한_예측의_활용_학생활동지.hwpx" download>한글 HWPX</a>
+          <a class="btn tb" href="textbook.html?p=136" target="_blank" rel="noopener" title="교과서 136~139쪽 바로 가기" aria-label="24차시 교과서 136쪽 바로 가기"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v16H6.5a1.5 1.5 0 0 0 0 3H20v1H6.5A2.5 2.5 0 0 1 4 19.5z" fill="currentColor" opacity=".18"/><path d="M6.5 2H20v16H6.5A2.5 2.5 0 0 0 4 20.5v-16A2.5 2.5 0 0 1 6.5 2zM8 6h8M8 9.5h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>교과서</span></a>
+        </div>
+      </div>
+    </article>
+    <article class="lesson">
+      <a class="ph" href="lesson25.html"><img src="assets/lesson25/card.jpg" alt="스프레드시트 데이터와 추세선이 그려진 산점도를 보는 학생들"><span class="badge">25차시</span></a>
+      <div class="bd">
+        <div class="unit">Ⅳ. 예측과 최적화 › 1. 경향성과 예측 · 교과서 140~144쪽</div>
+        <h3><a href="lesson25.html">추세선과 공학 도구</a></h3>
+        <div class="tags"><span>추세선</span><span>산점도</span><span>공학 도구</span><span class="qr">QR · 지오지브라 클래식</span></div>
+        <ul><li>가우스 초상과 기후 예측으로 여는 질문</li><li>교과서 140~141쪽 세 직선 비교, 142~144쪽 서울 기온 추세선·함께 하기 1, 웹 비교기·추세선 도구</li></ul>
+        <div class="acts">
+          <a class="btn p" href="lesson25.html">웹 활동지 열기 →</a>
+          <a class="btn l" href="../25차시_추세선과_공학_도구_학생활동지.pdf" target="_blank">활동지 PDF</a>
+          <a class="btn l" href="../25차시_추세선과_공학_도구_학생활동지.hwpx" download>한글 HWPX</a>
+          <a class="btn tb" href="textbook.html?p=140" target="_blank" rel="noopener" title="교과서 140~144쪽 바로 가기" aria-label="25차시 교과서 140쪽 바로 가기"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v16H6.5a1.5 1.5 0 0 0 0 3H20v1H6.5A2.5 2.5 0 0 1 4 19.5z" fill="currentColor" opacity=".18"/><path d="M6.5 2H20v16H6.5A2.5 2.5 0 0 0 4 20.5v-16A2.5 2.5 0 0 1 6.5 2zM8 6h8M8 9.5h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>교과서</span></a>
+        </div>
+      </div>
+    </article>
+    <article class="lesson">
+      <a class="ph" href="lesson26.html"><img src="assets/lesson26/card.jpg" alt="플라스틱을 분리배출하는 학생들"><span class="badge">26차시</span></a>
+      <div class="bd">
+        <div class="unit">Ⅳ. 예측과 최적화 › 1. 경향성과 예측 · 교과서 145~151쪽</div>
+        <h3><a href="lesson26.html">추세선을 이용한 예측과 오차</a></h3>
+        <div class="tags"><span>예측값</span><span>오차</span><span>탐구 활동</span><span class="qr">QR · KOSIS 국가통계포털</span></div>
+        <ul><li>보스코비치 초상으로 여는 질문</li><li>교과서 145~146쪽 예측값·오차, 147쪽 과대적합, 148~149쪽 폐합성수지류 탐구, 150~151쪽 중단원 마무리, 웹 오차 계산기</li></ul>
+        <div class="acts">
+          <a class="btn p" href="lesson26.html">웹 활동지 열기 →</a>
+          <a class="btn l" href="../26차시_추세선을_이용한_예측과_오차_학생활동지.pdf" target="_blank">활동지 PDF</a>
+          <a class="btn l" href="../26차시_추세선을_이용한_예측과_오차_학생활동지.hwpx" download>한글 HWPX</a>
+          <a class="btn tb" href="textbook.html?p=145" target="_blank" rel="noopener" title="교과서 145~151쪽 바로 가기" aria-label="26차시 교과서 145쪽 바로 가기"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v16H6.5a1.5 1.5 0 0 0 0 3H20v1H6.5A2.5 2.5 0 0 1 4 19.5z" fill="currentColor" opacity=".18"/><path d="M6.5 2H20v16H6.5A2.5 2.5 0 0 0 4 20.5v-16A2.5 2.5 0 0 1 6.5 2zM8 6h8M8 9.5h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>교과서</span></a>
+        </div>
+      </div>
+    </article>
+    <article class="lesson">
+      <a class="ph" href="lesson27.html"><img src="assets/lesson27/card.jpg" alt="차량과 보행자를 인식하는 인공지능 신호등이 있는 교차로"><span class="badge">27차시</span></a>
+      <div class="bd">
+        <div class="unit">Ⅳ. 예측과 최적화 › 2. 최적화 · 교과서 152~155쪽</div>
+        <h3><a href="lesson27.html">손실함수의 뜻</a></h3>
+        <div class="tags"><span>오차의 제곱</span><span>손실함수</span><span>최적화</span><span class="qr">QR · PhET 최소제곱 회귀</span></div>
+        <ul><li>월드 사진과 CT 진단 AI로 여는 질문</li><li>교과서 153쪽 인공지능 신호등, 154쪽 두 추세선의 오차 비교, 155쪽 손실함수, 웹 오차 제곱 정사각형 도구</li></ul>
+        <div class="acts">
+          <a class="btn p" href="lesson27.html">웹 활동지 열기 →</a>
+          <a class="btn l" href="../27차시_손실함수의_뜻_학생활동지.pdf" target="_blank">활동지 PDF</a>
+          <a class="btn l" href="../27차시_손실함수의_뜻_학생활동지.hwpx" download>한글 HWPX</a>
+          <a class="btn tb" href="textbook.html?p=152" target="_blank" rel="noopener" title="교과서 152~155쪽 바로 가기" aria-label="27차시 교과서 152쪽 바로 가기"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v16H6.5a1.5 1.5 0 0 0 0 3H20v1H6.5A2.5 2.5 0 0 1 4 19.5z" fill="currentColor" opacity=".18"/><path d="M6.5 2H20v16H6.5A2.5 2.5 0 0 0 4 20.5v-16A2.5 2.5 0 0 1 6.5 2zM8 6h8M8 9.5h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>교과서</span></a>
+        </div>
+      </div>
+    </article>
+    <article class="lesson">
+      <a class="ph" href="lesson28.html"><img src="assets/lesson28/card.jpg" alt="급식실에서 잔반의 무게를 재는 학생들"><span class="badge">28차시</span></a>
+      <div class="bd">
+        <div class="unit">Ⅳ. 예측과 최적화 › 2. 최적화 · 교과서 156~161쪽</div>
+        <h3><a href="lesson28.html">손실함수와 최적인 추세선</a></h3>
+        <div class="tags"><span>손실함수</span><span>최적화</span><span>스프레드시트</span><span class="qr">QR · 구글 스프레드시트</span></div>
+        <ul><li>르장드르 캐리커처와 최소제곱법으로 여는 질문</li><li>교과서 156~159쪽 L(a)·함께 하기 1·2, 160~161쪽 급식 데이터 탐구, 웹 손실함수 탐색기</li></ul>
+        <div class="acts">
+          <a class="btn p" href="lesson28.html">웹 활동지 열기 →</a>
+          <a class="btn l" href="../28차시_손실함수와_최적인_추세선_학생활동지.pdf" target="_blank">활동지 PDF</a>
+          <a class="btn l" href="../28차시_손실함수와_최적인_추세선_학생활동지.hwpx" download>한글 HWPX</a>
+          <a class="btn tb" href="textbook.html?p=156" target="_blank" rel="noopener" title="교과서 156~161쪽 바로 가기" aria-label="28차시 교과서 156쪽 바로 가기"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v16H6.5a1.5 1.5 0 0 0 0 3H20v1H6.5A2.5 2.5 0 0 1 4 19.5z" fill="currentColor" opacity=".18"/><path d="M6.5 2H20v16H6.5A2.5 2.5 0 0 0 4 20.5v-16A2.5 2.5 0 0 1 6.5 2zM8 6h8M8 9.5h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>교과서</span></a>
+        </div>
+      </div>
+    </article>
+    <article class="lesson">
+      <a class="ph" href="lesson29.html"><img src="assets/lesson29/card.jpg" alt="눈을 가린 채 골짜기를 내려가는 학생들"><span class="badge">29차시</span></a>
+      <div class="bd">
+        <div class="unit">Ⅳ. 예측과 최적화 › 2. 최적화 · 교과서 162~164쪽</div>
+        <h3><a href="lesson29.html">경사하강법과 함수의 극한</a></h3>
+        <div class="tags"><span>경사하강법</span><span>함수의 극한</span><span>접선</span><span class="qr">QR · PhET 미적분 그래프</span></div>
+        <ul><li>코시 초상과 눈 가리고 내려가기로 여는 질문</li><li>교과서 162~163쪽 경사하강법의 필요성, 163~164쪽 극한·함께 하기 1·접선, 웹 게임·할선 도구</li></ul>
+        <div class="acts">
+          <a class="btn p" href="lesson29.html">웹 활동지 열기 →</a>
+          <a class="btn l" href="../29차시_경사하강법과_함수의_극한_학생활동지.pdf" target="_blank">활동지 PDF</a>
+          <a class="btn l" href="../29차시_경사하강법과_함수의_극한_학생활동지.hwpx" download>한글 HWPX</a>
+          <a class="btn tb" href="textbook.html?p=162" target="_blank" rel="noopener" title="교과서 162~164쪽 바로 가기" aria-label="29차시 교과서 162쪽 바로 가기"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v16H6.5a1.5 1.5 0 0 0 0 3H20v1H6.5A2.5 2.5 0 0 1 4 19.5z" fill="currentColor" opacity=".18"/><path d="M6.5 2H20v16H6.5A2.5 2.5 0 0 0 4 20.5v-16A2.5 2.5 0 0 1 6.5 2zM8 6h8M8 9.5h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>교과서</span></a>
+        </div>
+      </div>
+    </article>
+    <article class="lesson">
+      <a class="ph" href="lesson30.html"><img src="assets/lesson30/card.jpg" alt="U자 모양 경사로에서 스케이트보드를 타는 학생"><span class="badge">30차시</span></a>
+      <div class="bd">
+        <div class="unit">Ⅳ. 예측과 최적화 › 2. 최적화 · 교과서 165~166쪽</div>
+        <h3><a href="lesson30.html">이차함수의 미분계수</a></h3>
+        <div class="tags"><span>미분계수</span><span>접선의 기울기</span><span>f′(t)=2at+b</span><span class="qr">QR · 데스모스 계산기</span></div>
+        <ul><li>라이프니츠 초상으로 여는 질문</li><li>교과서 165쪽 미분계수의 뜻·함께 하기 2, 166쪽 f′(t)=2at+b·보기, 웹 미분계수 탐색기</li></ul>
+        <div class="acts">
+          <a class="btn p" href="lesson30.html">웹 활동지 열기 →</a>
+          <a class="btn l" href="../30차시_이차함수의_미분계수_학생활동지.pdf" target="_blank">활동지 PDF</a>
+          <a class="btn l" href="../30차시_이차함수의_미분계수_학생활동지.hwpx" download>한글 HWPX</a>
+          <a class="btn tb" href="textbook.html?p=165" target="_blank" rel="noopener" title="교과서 165~166쪽 바로 가기" aria-label="30차시 교과서 165쪽 바로 가기"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v16H6.5a1.5 1.5 0 0 0 0 3H20v1H6.5A2.5 2.5 0 0 1 4 19.5z" fill="currentColor" opacity=".18"/><path d="M6.5 2H20v16H6.5A2.5 2.5 0 0 0 4 20.5v-16A2.5 2.5 0 0 1 6.5 2zM8 6h8M8 9.5h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>교과서</span></a>
+        </div>
+      </div>
+    </article>
+    <article class="lesson">
+      <a class="ph" href="lesson31.html"><img src="assets/lesson31/card.jpg" alt="안개 낀 산길을 한 걸음씩 내려가는 학생들"><span class="badge">31차시</span></a>
+      <div class="bd">
+        <div class="unit">Ⅳ. 예측과 최적화 › 2. 최적화 · 교과서 167~170쪽</div>
+        <h3><a href="lesson31.html">경사하강법의 진행</a></h3>
+        <div class="tags"><span>학습을 위한 식</span><span>학습률</span><span>순서도</span><span class="qr">QR · AI_MATH 경사하강법</span></div>
+        <ul><li>뉴턴 초상과 반복 계산으로 여는 질문</li><li>교과서 167~168쪽 갱신 식·순서도·함께 하기 3, 169~170쪽 갱신 표·함께 하기 4, 웹 경사하강법 시뮬레이터</li></ul>
+        <div class="acts">
+          <a class="btn p" href="lesson31.html">웹 활동지 열기 →</a>
+          <a class="btn l" href="../31차시_경사하강법의_진행_학생활동지.pdf" target="_blank">활동지 PDF</a>
+          <a class="btn l" href="../31차시_경사하강법의_진행_학생활동지.hwpx" download>한글 HWPX</a>
+          <a class="btn tb" href="textbook.html?p=167" target="_blank" rel="noopener" title="교과서 167~170쪽 바로 가기" aria-label="31차시 교과서 167쪽 바로 가기"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v16H6.5a1.5 1.5 0 0 0 0 3H20v1H6.5A2.5 2.5 0 0 1 4 19.5z" fill="currentColor" opacity=".18"/><path d="M6.5 2H20v16H6.5A2.5 2.5 0 0 0 4 20.5v-16A2.5 2.5 0 0 1 6.5 2zM8 6h8M8 9.5h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>교과서</span></a>
+        </div>
+      </div>
+    </article>
+    <article class="lesson">
+      <a class="ph" href="lesson32.html"><img src="assets/lesson32/card.jpg" alt="학습률에 따라 다르게 움직이는 두 화면을 비교하는 학생들"><span class="badge">32차시</span></a>
+      <div class="bd">
+        <div class="unit">Ⅳ. 예측과 최적화 › 2. 최적화 · 교과서 171~177쪽</div>
+        <h3><a href="lesson32.html">학습률과 경사하강법의 조절</a></h3>
+        <div class="tags"><span>학습률</span><span>초매개변수</span><span>탐구 활동</span><span class="qr">QR · AI_MATH 종합 실습</span></div>
+        <ul><li>벤지오 사진과 ‘가장 중요한 초매개변수’로 여는 질문</li><li>교과서 171쪽 학습률·확인하기, 172~173쪽 탐구 활동, 174~175쪽 중단원 마무리, 웹 학습률 실험실</li></ul>
+        <div class="acts">
+          <a class="btn p" href="lesson32.html">웹 활동지 열기 →</a>
+          <a class="btn l" href="../32차시_학습률과_경사하강법의_조절_학생활동지.pdf" target="_blank">활동지 PDF</a>
+          <a class="btn l" href="../32차시_학습률과_경사하강법의_조절_학생활동지.hwpx" download>한글 HWPX</a>
+          <a class="btn tb" href="textbook.html?p=171" target="_blank" rel="noopener" title="교과서 171~177쪽 바로 가기" aria-label="32차시 교과서 171쪽 바로 가기"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v16H6.5a1.5 1.5 0 0 0 0 3H20v1H6.5A2.5 2.5 0 0 1 4 19.5z" fill="currentColor" opacity=".18"/><path d="M6.5 2H20v16H6.5A2.5 2.5 0 0 0 4 20.5v-16A2.5 2.5 0 0 1 6.5 2zM8 6h8M8 9.5h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>교과서</span></a>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <div class="sec-h"><h2>전체 차시</h2><small>32차시 · 열린 차시부터 순서대로 추가됩니다</small></div>
+
+  <div class="u1">
+  <h2 class="unit"><span class="bar"></span>Ⅰ. 인공지능과 빅데이터 <small>1~6차시 · 교과서 10~43쪽</small></h2>
+  <div class="grid">
+    <a class="c on" href="lesson01.html"><span class="n">1차시</span><b>인공지능의 개념과 역사</b><small>인공지능의 뜻, 기계학습, 지도·비지도·강화 학습</small></a>
+    <a class="c on" href="lesson02.html"><span class="n">2차시</span><b>인공신경망과 퍼셉트론</b><small>뉴런과 인공신경망, 활성화함수, 퍼셉트론, 딥러닝</small></a>
+    <a class="c on" href="lesson03.html"><span class="n">3차시</span><b>퍼셉트론과 논리 연산</b><small>명제, 진릿값, 진리표, XOR</small></a>
+    <a class="c on" href="lesson04.html"><span class="n">4차시</span><b>전문가 시스템과 알고리즘</b><small>전문가 시스템, 알고리즘, 순서도</small></a>
+    <a class="c on" href="lesson05.html"><span class="n">5차시</span><b>빅데이터와 인공지능</b><small>정형·비정형 데이터, 연속형·범주형 데이터</small></a>
+    <a class="c on" href="lesson06.html"><span class="n">6차시</span><b>인공지능의 편향</b><small>데이터 편향성, 공정성</small></a>
+  </div></div>
+
+  <div class="u2">
+  <h2 class="unit"><span class="bar"></span>Ⅱ. 텍스트 데이터 처리 <small>7~12차시 · 교과서 46~83쪽</small></h2>
+  <div class="grid">
+    <a class="c on" href="lesson07.html"><span class="n">7차시</span><b>텍스트 데이터 표현 (1)</b><small>집합, 단어, 불용어, 단어집합</small></a>
+    <a class="c on" href="lesson08.html"><span class="n">8차시</span><b>텍스트 데이터 표현 (2)</b><small>벡터, 원-핫 벡터, 빈도수 벡터</small></a>
+    <a class="c on" href="lesson09.html"><span class="n">9차시</span><b>텍스트 데이터 이해</b><small>TF, DF, IDF, TF-IDF</small></a>
+    <a class="c on" href="lesson10.html"><span class="n">10차시</span><b>텍스트 데이터에서의 감성 분석</b><small>감성 사전, 감성 점수, 회귀 분석</small></a>
+    <a class="c on" href="lesson11.html"><span class="n">11차시</span><b>텍스트 분석에 사용되는 유사도 (1)</b><small>유사도, 자카드 유사도, 위치 벡터</small></a>
+    <a class="c on" href="lesson12.html"><span class="n">12차시</span><b>텍스트 분석에 사용되는 유사도 (2)</b><small>유클리드 유사도, 코사인 유사도</small></a>
+  </div></div>
+
+  <div class="u3">
+  <h2 class="unit"><span class="bar"></span>Ⅲ. 이미지 데이터 처리 <small>13~21차시 · 교과서 86~127쪽</small></h2>
+  <div class="grid">
+    <a class="c on" href="lesson13.html"><span class="n">13차시</span><b>이미지 데이터 표현</b><small>해상도, 픽셀, 행렬</small></a>
+    <a class="c on" href="lesson14.html"><span class="n">14차시</span><b>흑백 이미지 데이터 표현</b><small>명도, 그레이 스케일</small></a>
+    <a class="c on" href="lesson15.html"><span class="n">15차시</span><b>컬러 이미지 데이터 표현</b><small>빛의 삼원색, (R, G, B) 색상 정보</small></a>
+    <a class="c on" href="lesson16.html"><span class="n">16차시</span><b>이미지 데이터의 밝기 변환</b><small>행렬의 연산, 아다마르 곱</small></a>
+    <a class="c on" href="lesson17.html"><span class="n">17차시</span><b>이미지 데이터의 합성</b><small>오버랩, 가중치</small></a>
+    <a class="c on" href="lesson18.html"><span class="n">18차시</span><b>이미지 데이터의 변환</b><small>대칭, 전치행렬</small></a>
+    <a class="c on" href="lesson19.html"><span class="n">19차시</span><b>이미지 데이터의 분류 (1)</b><small>손글씨 인식, 해밍 거리</small></a>
+    <a class="c on" href="lesson20.html"><span class="n">20차시</span><b>이미지 데이터의 분류 (2)</b><small>다층 퍼셉트론, 딥러닝</small></a>
+    <a class="c on" href="lesson21.html"><span class="n">21차시</span><b>합성곱 신경망을 이용한 분류</b><small>합성곱 신경망, CNN 알고리즘</small></a>
+  </div></div>
+
+  <div class="u4">
+  <h2 class="unit"><span class="bar"></span>Ⅳ. 예측과 최적화 <small>22~32차시 · 교과서 130~177쪽</small></h2>
+  <div class="grid">
+    <a class="c on" href="lesson22.html"><span class="n">22차시</span><b>확률을 이용한 예측</b><small>확률</small></a>
+    <a class="c on" href="lesson23.html"><span class="n">23차시</span><b>조건이 주어진 경우의 예측</b><small>조건부확률, 스팸 필터</small></a>
+    <a class="c on" href="lesson24.html"><span class="n">24차시</span><b>확률을 이용한 예측의 활용</b><small>북극곰은 어떤 동물과 가까울까</small></a>
+    <a class="c on" href="lesson25.html"><span class="n">25차시</span><b>추세선 알아보기</b><small>산점도, 추세선</small></a>
+    <a class="c on" href="lesson26.html"><span class="n">26차시</span><b>추세선을 이용한 예측</b><small>예측값, 오차</small></a>
+    <a class="c on" href="lesson27.html"><span class="n">27차시</span><b>최적인 추세선의 판정</b><small>평균, 오차의 평균</small></a>
+    <a class="c on" href="lesson28.html"><span class="n">28차시</span><b>추세선에 대한 손실함수</b><small>손실함수</small></a>
+    <a class="c on" href="lesson29.html"><span class="n">29차시</span><b>손실함수의 값의 최소화</b><small>함수의 극한, 접선, 접점</small></a>
+    <a class="c on" href="lesson30.html"><span class="n">30차시</span><b>이차함수의 미분계수</b><small>미분계수, 평균변화율, 순간변화율</small></a>
+    <a class="c on" href="lesson31.html"><span class="n">31차시</span><b>경사하강법</b><small>학습률, 초깃값</small></a>
+    <a class="c on" href="lesson32.html"><span class="n">32차시</span><b>경사하강법을 이용한 최적화</b><small>최댓값, 최솟값</small></a>
+  </div></div>
+
+</main>
+<footer>『인공지능 수학』(씨마스, 2022 개정) · 차시별 학습 활동지 웹진<br><b class="maker">제작: 대전대신고 교사 하진수</b></footer>
+</body>
+</html>

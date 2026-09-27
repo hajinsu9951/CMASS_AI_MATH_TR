@@ -1,0 +1,8 @@
+14차시 이미지 출처
+- photo_history.jpg: 최초의 컬러 사진 ‘타탄 리본’(1861, James Clerk Maxwell·Thomas Sutton) — 퍼블릭 도메인
+  https://commons.wikimedia.org/wiki/File:Tartan_Ribbon.jpg
+- fig_gray.jpg, fig_rgb.jpg, fig_mix.jpg, fig_2x2.jpg: 교과서 90~92쪽 내용을 matplotlib로 그림
+- qr_color.png: AI_MATH 색공간 변환 실험실(대전대신고 하진수) 주소
+- fig_ct.jpg: 씨마스 『인공지능 수학』(2022 개정) 교과서 90쪽 수록 이미지(교과서 PDF에서 추출), 원출처 셔터스톡(교과서 214쪽 사진 자료 출처)
+
+- card.jpg(메인 화면 차시 카드 그림): Higgsfield(gpt_image_2_5) 생성 삽화(1~9차시와 같은 평면 삽화 양식)

@@ -1,0 +1,5 @@
+8차시 이미지 출처
+- photo_history.jpg: Tomáš Mikolov (2020), Jindřich Nosek (NoJin) — CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:Tom%C3%A1%C5%A1_Mikolov_(2020).jpg
+- fig_onehot.jpg, fig_freq.jpg: Higgsfield(gpt_image_2_5) 생성 삽화
+- qr_komoran.png: https://viewer.cmass.kr/qr_html/komoran-demo.html (교과서 54쪽 탐구 활동 형태소 분석기 데모)

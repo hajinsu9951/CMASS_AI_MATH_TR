@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>[교사용] 4차시 전문가 시스템과 알고리즘 | 인공지능 수학 차시별 학습 활동지</title>
+<meta name="description" content="씨마스 『인공지능 수학』 Ⅰ-1-2 인공지능의 역사 속 수학의 역할(교과서 26~29쪽) 4차시 학습 활동지 — 전문가 시스템, 추론, 알고리즘과 순서도">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{
+    --ink:#16181d; --ink2:#3c4150; --muted:#7a8194; --line:#e6e8ee; --line2:#d3d7e0;
+    --bg:#f3f4f8; --card:#fff; --navy:#1c2b5a; --p:#3453d8; --p-soft:#eef1fd; --p-line:#c7d0f7;
+    --acc:#ff6b2c; --acc-soft:#fff2ea; --ok:#178a4c; --ok-soft:#e7f6ee; --bad:#d13c3c; --bad-soft:#fdeeee;
+    --sup:#3453d8; --unsup:#7c3aed; --rl:#e0621b; --r:16px; --shadow:0 1px 2px rgba(20,25,50,.04),0 8px 24px -12px rgba(20,25,50,.18);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Pretendard,"Noto Sans KR","Malgun Gothic",sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;font-size:15.5px;-webkit-font-smoothing:antialiased}
+  a{color:var(--p)} button{font-family:inherit}
+  .topbar{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+  .topbar .in{max-width:1180px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:14px}
+  .brand{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+  .brand a{font-size:11.5px;color:var(--muted);text-decoration:none}
+  .brand strong{font-size:16px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .prog{flex:1;display:flex;align-items:center;gap:10px;min-width:120px}
+  .bar{flex:1;height:6px;background:var(--line);border-radius:999px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--p),#6d8cff);border-radius:999px;transition:width .35s}
+  .prog small{font-size:12px;color:var(--muted);white-space:nowrap}
+  .tools{display:flex;gap:6px;flex-wrap:wrap}
+  .ib{border:1px solid var(--line2);background:#fff;border-radius:10px;padding:7px 11px;font-size:12.5px;font-weight:600;color:var(--ink2);cursor:pointer;white-space:nowrap;text-decoration:none}
+  .ib:hover{border-color:var(--p);color:var(--p)} .ib.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .layout{max-width:1180px;margin:0 auto;padding:22px 20px 60px;display:grid;grid-template-columns:270px 1fr;gap:22px}
+  @media(max-width:900px){.layout{grid-template-columns:1fr;padding:14px 14px 40px}}
+  aside{position:sticky;top:66px;align-self:start;min-width:0} @media(max-width:900px){aside{position:static}}
+  @media(max-width:900px){.topbar .in{flex-wrap:wrap;padding:8px 14px}.prog{order:3;flex-basis:100%}.brand{flex:1}}
+  html,body{overflow-x:hidden}
+  .lesson{background:var(--navy);color:#fff;border-radius:var(--r);padding:18px 18px 16px;box-shadow:var(--shadow);background-image:radial-gradient(120% 90% at 100% 0%,rgba(109,140,255,.35),transparent 60%)}
+  .lesson .no{font-size:12px;letter-spacing:.12em;opacity:.8;font-weight:700}
+  .lesson h1{margin:4px 0 6px;font-size:21px;font-weight:800;line-height:1.3}
+  .lesson p{margin:0;font-size:12.5px;opacity:.85}
+  .goalbox{margin-top:10px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.55}
+  .goalbox b{color:#ffd48a}
+  .dl{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+  .dl a{flex:1;text-align:center;background:#fff;color:var(--navy);text-decoration:none;font-size:12px;font-weight:700;border-radius:9px;padding:7px 8px}
+  .steps{margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:8px;box-shadow:var(--shadow)}
+  .st{border-radius:12px;padding:8px 10px;cursor:pointer;display:flex;gap:10px;align-items:flex-start}
+  .st:hover{background:#f6f7fb}
+  .st .n{width:24px;height:24px;border-radius:8px;background:#eef0f5;color:var(--muted);font-weight:800;font-size:12px;display:grid;place-items:center;flex:none;margin-top:2px}
+  .st .t{font-size:13.5px;font-weight:700;color:var(--ink2);display:flex;flex-direction:column}
+  .st .t small{font-weight:500;color:var(--muted);font-size:11.5px}
+  .st.cur{background:var(--p-soft)} .st.cur .n{background:var(--p);color:#fff} .st.done .n{background:var(--ok-soft);color:var(--ok)}
+  .sub{display:none;flex-direction:column;gap:2px;margin:0 0 6px 42px} .st.cur + .sub{display:flex}
+  .sub button{border:0;background:none;text-align:left;font-size:12.5px;color:var(--muted);padding:3px 8px;border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:6px}
+  .sub button:hover{background:#fff;color:var(--p)} .sub button.cur{color:var(--p);font-weight:700;background:#fff}
+  .sub button i{width:6px;height:6px;border-radius:50%;background:var(--line2);flex:none} .sub button.done i{background:var(--ok)}
+  @media(max-width:900px){.steps{display:flex;overflow-x:auto;gap:4px;padding:6px}.st{flex:none;padding:6px 10px}.st .t small{display:none}.sub{display:none!important}.lesson .goalbox{display:none}}
+  .stage{min-width:0}
+  .screen{display:none;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);animation:in .28s ease}
+  .screen.cur{display:block} @keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .sh{padding:20px 26px 14px;border-bottom:1px solid var(--line);display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+  .sh .kicker{font-size:12px;font-weight:700;color:var(--p);letter-spacing:.04em;display:flex;gap:8px;align-items:center}
+  .sh .kicker .time{color:var(--acc);background:var(--acc-soft);border-radius:999px;padding:1px 9px;font-size:11.5px}
+  .sh h2{margin:4px 0 0;font-size:20px;font-weight:800;line-height:1.35;flex:1 1 100%}
+  .sh .ref{font-size:12.5px;color:var(--muted);flex:1 1 100%}
+  .sb{padding:18px 26px 22px} @media(max-width:600px){.sh,.sb{padding-left:16px;padding-right:16px}}
+  .why{font-size:13px;color:var(--ink2);background:#f7f8fc;border:1px solid var(--line);border-left:3px solid var(--p);border-radius:10px;padding:8px 12px;margin:0 0 14px}
+  .prompt{font-weight:700;margin:14px 0 6px;font-size:15px} .prompt:first-child{margin-top:0}
+  /* 교과서 읽기 */
+  .tb{background:#fffdf7;border:1px solid #f0e2bd;border-radius:12px;padding:12px 16px;margin:6px 0 12px;font-size:14.5px;line-height:1.8}
+  .tb .lab{display:inline-block;font-size:11px;font-weight:800;color:#fff;background:#b45309;border-radius:6px;padding:1px 8px;margin-right:6px;vertical-align:2px;letter-spacing:.04em}
+  .tb b{color:#8a4b06}
+  .tb .fig{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+  @media(max-width:700px){.tb .fig{grid-template-columns:1fr}}
+  .tb .fig div{background:#fff;border:1px solid #f0e2bd;border-radius:10px;padding:8px 10px;font-size:13px}
+  .tb .fig .arrow{font-family:ui-monospace,Consolas,monospace;background:#f7f2e4;border-radius:8px;padding:5px 8px;text-align:center;font-size:13px;margin-top:4px}
+  .tag{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:var(--ink2);border-radius:6px;padding:1px 7px;margin-right:6px;vertical-align:2px;white-space:nowrap}
+  .tag.tb{background:#111}.tag.lv1{background:var(--ok)}.tag.lv2{background:var(--acc)}.tag.lv3{background:var(--unsup)}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0}
+  input[type=text],input[type=number],select,textarea{font-family:inherit;font-size:14.5px;border:1.5px solid var(--line2);border-radius:10px;padding:9px 11px;background:#fff;color:var(--ink);transition:.15s}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--p);box-shadow:0 0 0 3px var(--p-soft)}
+  input.short{width:86px;text-align:center}
+  textarea{width:100%;min-height:86px;resize:vertical;line-height:1.6} textarea.s{min-height:58px}
+  .opt{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line2);border-radius:999px;padding:6px 14px;cursor:pointer;font-size:14px;background:#fff}
+  .opt:hover{border-color:var(--p)} .opt input{accent-color:var(--p)}
+  table{border-collapse:separate;border-spacing:0;width:100%;margin:8px 0;font-size:14.5px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:9px 10px;text-align:center;vertical-align:middle}
+  th:last-child,td:last-child{border-right:0} tr:last-child td{border-bottom:0}
+  th{background:#f6f7fb;font-weight:700;color:var(--ink2);font-size:13.5px}
+  td.l,th.l{text-align:left} td textarea{min-height:44px;font-size:13.5px} td input[type=text]{width:100%}
+  .pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;color:#fff}
+  .pill.sup{background:var(--sup)}.pill.unsup{background:var(--unsup)}.pill.rl{background:var(--rl)}
+  .ba{display:grid;grid-template-columns:1fr 1fr;gap:10px} @media(max-width:700px){.ba{grid-template-columns:1fr}}
+  .bab{border:1.5px dashed var(--line2);border-radius:12px;padding:10px 12px;background:#fcfcfe} .bab h4{margin:0 0 6px;font-size:13px;color:var(--muted)}
+  .hint{font-size:12.5px;color:var(--muted);margin-top:6px}
+  .btn{border:0;border-radius:10px;padding:9px 15px;font-weight:700;cursor:pointer;font-size:13.5px;transition:.15s;display:inline-flex;align-items:center;gap:6px}
+  .btn.p{background:var(--p);color:#fff} .btn.g{background:#eef0f5;color:var(--ink2)} .btn.line{background:#fff;border:1.5px solid var(--line2);color:var(--ink2)}
+  .btn:disabled{opacity:.45;cursor:not-allowed} .btn:not(:disabled):hover{filter:brightness(1.05);transform:translateY(-1px)}
+  .acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+  .fb{font-size:13.5px;margin-top:10px;padding:9px 12px;border-radius:10px;display:none}
+  .fb.ok{display:block;background:var(--ok-soft);color:var(--ok)} .fb.bad{display:block;background:var(--bad-soft);color:var(--bad)} .fb.info{display:block;background:var(--p-soft);color:var(--p)}
+  .model{display:none;background:#fffaf1;border:1px solid #ffe3b3;border-radius:12px;padding:12px 16px;font-size:14px;margin-top:12px;line-height:1.7}
+  .model.show{display:block} .model b{color:#b45309} .model .src{display:block;font-size:12px;color:#8a6d3b;margin-top:6px}
+  .kw{display:inline-block;background:#eef1fd;border:1px solid var(--p-line);border-radius:6px;padding:0 6px;font-size:12.5px;margin:2px} .kw.hit{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+  .selfchk td label{margin:0 6px;cursor:pointer}
+  .foot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 26px;border-top:1px solid var(--line);background:#fafbfd;border-radius:0 0 var(--r) var(--r)}
+  .foot .st-txt{font-size:12.5px;color:var(--muted)} .foot .st-txt b{color:var(--ok)} .nav{display:flex;gap:8px}
+  /* 링크 카드 */
+  .links{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+  .link{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;transition:.15s}
+  .link:hover{border-color:var(--p);box-shadow:0 10px 24px -12px rgba(52,83,216,.4);transform:translateY(-2px)}
+  .link .th{aspect-ratio:3/2;background:#eef0f5;overflow:hidden} .link .th img{width:100%;height:100%;object-fit:cover;display:block}
+  .link .bd{padding:10px 12px 12px}
+  .link .k{font-size:10.5px;font-weight:700;color:#fff;background:var(--muted);border-radius:6px;padding:1px 7px;margin-right:5px}
+  .link .k.v{background:#d13c3c}.link .k.t{background:var(--ok)}.link .k.s{background:var(--p)}.link .k.g{background:#111}.link .k.n{background:var(--acc)}.link .k.d{background:#6b4f2a}
+  .link .src{font-size:10.5px;color:var(--muted)}
+  .link b{display:block;font-size:14.5px;margin-top:4px;line-height:1.35}
+  .link p{margin:4px 0 0;font-size:12.5px;color:var(--muted);line-height:1.5}
+  .link .task{margin-top:7px;font-size:12.5px;color:var(--ink2);background:#f6f7fb;border-radius:8px;padding:6px 8px;line-height:1.5}
+  details.teacher{margin-top:14px} details.teacher summary{cursor:pointer;font-weight:700;color:#b45309;font-size:13.5px}
+  .ans{background:#fffaf1;border:1px solid #ffe3b3;border-radius:12px;padding:10px 14px;font-size:14px;margin-top:6px;line-height:1.7} .ans b{color:#b45309}
+  /* 반응형 보강 */
+  .topbar .in,.layout{max-width:1440px}
+  .fig>*,.part-h>div,.ba>*,.lab-b>*{min-width:0}
+  .tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0}
+  .tscroll>table{margin:0;min-width:100%}
+  img{max-width:100%;height:auto}
+  @media(max-width:1024px) and (min-width:901px){.layout{grid-template-columns:230px 1fr}}
+  @media(max-width:900px){.tools .ib{padding:6px 9px;font-size:12px}}
+  @media(max-width:600px){
+    body{font-size:15px}
+    .sh h2{font-size:19px;line-height:1.4}
+    input[type=text],input[type=number],select,textarea{font-size:16px}  /* iOS 확대 방지 */
+    input.short{width:60px;padding:8px 6px}
+    .blank-in{max-width:100%}
+    .tscroll>table{width:max-content;min-width:100%}
+    .tscroll td,.tscroll th{white-space:nowrap}
+    .tscroll td.l{white-space:normal;min-width:180px}
+    .opt{padding:8px 14px}
+    .row,.line{line-height:2.1}
+    .foot{position:sticky;bottom:0;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);z-index:5}
+    .foot .nav .btn{padding:12px 14px}
+    .links{grid-template-columns:1fr 1fr;gap:10px}
+    .tools .ib{flex:1 1 auto;text-align:center}
+  }
+  @media(max-width:420px){.links{grid-template-columns:1fr}}
+  .site-foot{max-width:1440px;margin:0 auto;padding:6px 20px 28px;text-align:center;color:var(--muted);font-size:12.5px;line-height:1.8}
+  .site-foot b{color:var(--ink2);font-size:13.5px}
+</style>
+<style>
+  .fig{display:grid;grid-template-columns:minmax(0,46%) 1fr;gap:18px;align-items:center;margin:4px 0 8px}
+  @media(max-width:760px){.fig{grid-template-columns:1fr}}
+  .fig img{width:100%;border-radius:14px;border:1px solid var(--line);display:block;background:#fff}
+  .wide{width:100%;border-radius:14px;border:1px solid var(--line);display:block;margin:2px 0 10px}
+  .cap{font-size:12px;color:var(--muted);margin-top:4px;text-align:center}
+  .blank-in{width:108px;text-align:center;border:0;border-bottom:2px solid var(--p);border-radius:0;padding:4px 2px;font-weight:700;color:var(--p);background:transparent}
+  .blank-in:focus{box-shadow:none;border-bottom-color:var(--acc)}
+  .line{font-size:15px;line-height:2.1}
+  .tb-lab{display:inline-block;font-size:11px;font-weight:800;color:#fff;background:#b45309;border-radius:6px;padding:1px 8px;margin-right:6px;vertical-align:2px}
+  .qr{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:center;background:#eef3fb;border:1px solid #cdd9f2;border-radius:16px;padding:16px}
+  @media(max-width:600px){.qr{grid-template-columns:1fr;text-align:center}}
+  .qr img{width:140px;height:140px;image-rendering:pixelated;background:#fff;border-radius:10px;padding:6px}
+  .go{display:inline-flex;gap:6px;align-items:center;background:var(--p);color:#fff;text-decoration:none;font-weight:700;border-radius:10px;padding:9px 14px;font-size:14px}
+  .three{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px}
+  @media(max-width:760px){.three{grid-template-columns:1fr}}
+  .three div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fbfbfe;font-size:14.5px;line-height:1.9}
+  .three b{display:block;margin-bottom:2px}
+
+  .part{padding:4px 0 22px;margin-bottom:18px;border-bottom:1px dashed var(--line2)}
+  .part:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+  .part-h{display:flex;gap:10px;align-items:center;margin:4px 0 12px}
+  .part-n{width:26px;height:26px;border-radius:50%;background:var(--p);color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center;flex:none}
+  .part-h b{display:block;font-size:16px}
+  .part-h small{display:block;font-size:12px;color:var(--muted)}
+
+  /* 왼쪽 박스 접기/펼치기 */
+  .rail-toggle{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:40;border:1px solid var(--line2);border-left:0;background:#fff;color:var(--ink2);
+    border-radius:0 12px 12px 0;padding:14px 7px;cursor:pointer;font-weight:700;font-size:12.5px;writing-mode:vertical-rl;letter-spacing:.08em;box-shadow:var(--shadow)}
+  .rail-toggle:hover{color:var(--p);border-color:var(--p)}
+  body.rail-off aside{display:none}
+  body.rail-off .layout{grid-template-columns:1fr}
+  @media(max-width:900px){.rail-toggle{display:none}}
+
+  .home{display:inline-flex;align-items:center;gap:6px;flex:none;text-decoration:none;background:var(--navy);color:#fff;border-radius:12px;padding:8px 12px 8px 10px;font-weight:700;font-size:13px;box-shadow:0 4px 12px -6px rgba(28,43,90,.6);transition:.15s}
+  .home:hover{background:var(--p);transform:translateY(-1px)}
+  @media(max-width:600px){.home span{display:none}.home{padding:8px}}
+  .lab{margin-top:14px;border:1px solid #cdd9f2;background:#f6f9ff;border-radius:16px;padding:14px 16px}
+  .lab-h{font-weight:800;color:var(--navy);margin-bottom:10px}.lab-h small{font-weight:400;color:var(--muted);margin-left:8px}
+  .lab-b{display:grid;grid-template-columns:260px 1fr;gap:18px;align-items:center}
+  @media(max-width:600px){.lab-b{grid-template-columns:1fr}}
+  #labSvg{width:100%;max-width:260px;background:#fff;border-radius:12px;border:1px solid var(--line)}
+  .lab-c{display:flex;flex-direction:column;gap:10px;font-size:14.5px}.lab-c label{display:flex;align-items:center;gap:10px}
+  .lab-c input[type=range]{flex:1;accent-color:var(--p)}.lab-c b{min-width:34px;text-align:right}
+  .lab-c select{font:inherit;padding:4px 8px;border-radius:8px;border:1px solid var(--line2)}
+  .lab-msg{background:#fff;border:1px dashed var(--line2);border-radius:10px;padding:8px 12px;font-size:14px}.lab-msg.ok{border-color:#1f9d6a;color:#137a52;background:#eefaf3}
+  .lab-note{font-size:12.5px;color:var(--muted);margin:8px 0 0}
+  table.tt td,table.tt th{padding:6px 4px}
+  .cv3{display:grid;grid-template-columns:1fr 1.25fr 1.25fr;gap:26px;margin:6px 0 4px;position:relative}
+  .cvb{border-radius:14px;padding:12px 14px;font-size:13.5px;line-height:1.6;position:relative}
+  .cvb h5{margin:-24px auto 8px;width:max-content;background:#fff;border:1.5px solid currentColor;border-radius:999px;padding:2px 16px;font-size:13.5px}
+  .cvb p{margin:0 0 6px}
+  .cvb.f{background:#f1f7e4;color:#4a6b1e}.cvb.k{background:#e7f3fb;color:#1f5f8b}.cvb.r{background:#fbeaf1;color:#9a2d5b}
+  .cvb p{color:var(--ink)}
+  .cvb:not(:last-child)::after{content:"➜";position:absolute;right:-21px;top:45%;color:#6cc4c9;font-size:18px}
+  @media(max-width:760px){.cv3{grid-template-columns:1fr;gap:30px}.cvb:not(:last-child)::after{content:"⬇";right:auto;left:50%;top:auto;bottom:-26px}}
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="mathAll()"></script>
+<script>function mathAll(el){if(window.renderMathInElement)renderMathInElement(el||document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false});}</script>
+<style>.katex{font-size:1.08em}</style>
+<!-- 넓은 화면 시작 -->
+<style>
+  @media(min-width:1500px){.topbar .in,.layout,.site-foot{max-width:1720px}.links{grid-template-columns:repeat(auto-fill,minmax(max(200px,calc((100% - 48px)/5)),1fr))}}
+  @media(max-width:1100px){.topnav{display:none!important}}
+  /* 노트북·넓은 화면에서 글씨가 작다는 요청(2026-09-26): 페이지 전체를 약 3단계 확대 */
+  @media(min-width:1024px){body{zoom:1.25}}
+  @media(min-width:1440px){body{zoom:1.35}}
+  @media(min-width:1900px){body{zoom:1.5}}
+</style>
+<!-- 넓은 화면 끝 -->
+</head>
+
+<body>
+
+<div class="topbar"><div class="in">
+  <a class="home" href="index.html" title="메인으로" aria-label="메인으로"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg><span>메인</span></a>
+  <div class="brand"><a href="index.html">인공지능 수학 · 차시별 학습 활동지</a><strong>4차시 전문가 시스템과 알고리즘</strong></div>
+<!-- 위 차시 이동 시작 --><span class="topnav" style="display:flex;gap:6px"><a href="lesson03_t.html" title="3차시 퍼셉트론과 논리 연산" style="padding:4px 9px;border:1px solid var(--line,#dde3ee);border-radius:8px;text-decoration:none;color:inherit;font-size:13px;white-space:nowrap">◀ 3차시</a><a href="lesson05_t.html" title="5차시 빅데이터와 인공지능" style="padding:4px 9px;border:1px solid var(--line,#dde3ee);border-radius:8px;text-decoration:none;color:inherit;font-size:13px;white-space:nowrap">5차시 ▶</a></span><!-- 위 차시 이동 끝 -->
+  <div class="prog"><div class="bar"><i id="barFill"></i></div><small id="progTxt">0 / 0</small></div>
+  <div class="tools">
+    <a class="ib" href="../4차시_전문가_시스템과_알고리즘_학생활동지.pdf" target="_blank">🖨 학생 활동지 PDF(A4 2쪽)</a>
+    <a class="ib" href="../4차시_전문가_시스템과_알고리즘_학생활동지.hwpx" download>📄 한글 파일(HWPX)</a>
+    <button class="ib" id="tBtn" onclick="toggleTeacher()">🔑 교사용</button>
+    <button class="ib" onclick="saveAll()">💾 저장</button>
+    <button class="ib" onclick="clearAll()" title="모든 답안 지우기">↺</button>
+  </div>
+</div></div>
+
+<button class="rail-toggle" id="railBtn" onclick="toggleRail()" title="왼쪽 박스 접기/펼치기">◀ 왼쪽 메뉴 접기</button>
+<div class="layout">
+<aside>
+  <div class="lesson" onclick="if(!event.target.closest('a'))toggleRail()" style="cursor:pointer" title="누르면 왼쪽 박스를 접습니다">
+    <div class="no">Ⅰ. 인공지능과 빅데이터 › 1. 인공지능 › 2. 인공지능의 역사 속 수학의 역할</div>
+    <h1>4차시 · 전문가 시스템과 알고리즘</h1>
+    <p>씨마스 교과서 26~29쪽 · 지도서 Ⅰ-1-2 · 성취기준 [12인수01-02]</p>
+    <div class="goalbox"><b>활동 목표</b> 전문가 시스템의 규칙 기반 표현과 추론 과정을 이해하고, 순서도로 문제 해결 과정을 나타낼 수 있다. <span style="opacity:.75">(지도서 지도 목표 재구성)</span></div>
+    <div class="dl"><a href="../4차시_전문가_시스템과_알고리즘_학생활동지.pdf" target="_blank">활동지 PDF</a><a href="../4차시_전문가_시스템과_알고리즘_학생활동지.hwpx" download>한글 HWPX</a></div>
+  </div>
+  <nav class="steps" id="stepNav"></nav>
+</aside>
+
+<div class="stage" id="stage">
+
+<!-- ① -->
+<article class="screen" data-step="1" data-stitle="마중 퀴즈" data-time="5분" data-title="복습 · 선수 학습 · 전문가 시스템" data-need="before">
+  <div class="sh"><div class="kicker">① 마중 퀴즈 <span class="time">5분</span></div>
+    <h2>의사처럼 판단하는 컴퓨터를 만들려면?</h2><div class="ref">3차시 복습 · 선수 학습(방정식 \(ax=b\)) · 교과서 20쪽 연표 재구성</div></div>
+  <div class="sb">
+    <div class="line"><b>[3차시 복습]</b> 단층 퍼셉트론이 직선 하나로 나눌 수 없어 구현하지 못한 논리 연산은 <input class="blank-in" id="r1" style="width:150px" data-min="2">이다.</div>
+    <div class="line"><b>[선수 학습]</b> 방정식 \(ax=b\)에서 \(a=2,\ b=6\)이면 \(x=\) <input type="number" class="short" id="r2" data-min="1">,
+      \(a=0,\ b=0\)이면 해가 <label class="opt"><input type="radio" name="r3" value="없다">없다</label><label class="opt"><input type="radio" name="r3" value="무수히 많다">무수히 많다</label></div>
+    <div class="acts"><button class="btn p" onclick="chk1()">확인</button></div><div class="fb" id="fb1"></div>
+    <div class="fig" style="margin-top:14px">
+      <div><img src="assets/lesson04/photo_history.jpg" alt="IBM 왓슨의 퀴즈 쇼 무대 사진과 에드워드 파이겐바움 사진">
+        <div class="cap">▲ 왓슨의 퀴즈 쇼 무대와 에드워드 파이겐바움(전문가 시스템 연구의 선구자)<br><span style="font-size:11px">사진 <a href="https://commons.wikimedia.org/wiki/File:IBM_Watson_w_Jeopardy.jpg" target="_blank" rel="noopener">Atomic Taco</a>(<a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noopener">CC BY-SA 2.0</a>) · <a href="https://commons.wikimedia.org/wiki/File:27._Dr._Edward_A._Feigenbaum_1994-1997.jpg" target="_blank" rel="noopener">미국 공군</a>(퍼블릭 도메인)</span></div></div>
+      <div><p class="prompt"><span class="tb-lab">교과서 20쪽 연표 재구성</span>전문가 시스템과 왓슨</p>
+        <p style="margin:0 0 8px">1980년대에는 전문가의 지식을 규칙으로 넣은 전문가 시스템이 번영했고, 2011년 인공지능 왓슨은 퀴즈 쇼에서 우승했어요.</p>
+        <p class="prompt">의사처럼 진단하는 컴퓨터를 만들려면 무엇을 넣어 주어야 할까? <small style="font-weight:400;color:var(--muted)">(교사 재구성 질문 · 내 생각 — ④에서 다시 봅니다)</small></p>
+        <textarea id="before" placeholder="지금 아는 만큼 써 보자."></textarea></div>
+    </div>
+  </div>
+</article>
+
+<!-- ② -->
+<article class="screen" data-step="2" data-stitle="교과서 활동 ➊" data-time="15분" data-title="교과서 26쪽, 28쪽" data-need="d1,d2,c1,c2,k1,k3,k4,kr,s1,s2,s3,s4,o1,o2,o3,ow">
+  <div class="sh"><div class="kicker">② 교과서 활동 ➊ <span class="time">15분</span></div>
+    <h2>전문가 시스템과 순서도</h2><div class="ref">교과서 26쪽 전문가 시스템·코로나19 전문가 시스템 → 28쪽 순서도에 사용되는 기호·보기</div></div>
+  <div class="sb">
+    <div class="part"><div class="part-h"><span class="part-n">1</span><div><b>전문가 시스템</b><small>교과서 26쪽</small></div></div>
+      <div class="fig">
+        <div><img src="assets/lesson04/fig_expert.jpg" alt="사용자, 사용자 인터페이스, 추론 엔진, 지식 베이스, 전문가를 잇는 전문가 시스템 삽화"><div class="cap">사용자 ↔ 사용자 인터페이스 ↔ 추론 엔진 ↔ 지식 베이스 ← 전문가</div></div>
+        <div><p style="margin:0 0 8px">전문적 지식과 정보를 이용해 대형 <input class="blank-in" id="d1" style="width:110px" data-min="2">를 구축하고, 사용자가 해결해야 할 문제가 주어질 때 <input class="blank-in" id="d2" style="width:70px" data-min="2">을 통해 응답하는 시스템</p>
+          <table><tr><th>구성</th><th>하는 일</th></tr>
+            <tr><td>사용자 인터페이스</td><td class="l">사용자의 질의를 받고 답변을 보여 준다.</td></tr>
+            <tr><td><input class="blank-in" id="c1" style="width:110px" data-min="2"></td><td class="l">주어진 규칙과 사실에서 새로운 사실을 추론한다.</td></tr>
+            <tr><td><input class="blank-in" id="c2" style="width:110px" data-min="2"></td><td class="l">전문가의 지식을 규칙으로 모아 둔다.</td></tr></table></div>
+      </div>
+      <div class="acts"><button class="btn p" onclick="chkD()">확인</button></div><div class="fb" id="fbD"></div>
+    </div>
+    <div class="part"><div class="part-h"><span class="part-n">2</span><div><b>코로나19 전문가 시스템의 구성</b><small>교과서 26쪽 · 사실과 규칙으로 결론을 추론해 보자</small></div></div>
+      <div class="cv3">
+        <div class="cvb f"><h5>사실</h5><p>증상 ❶ 고열이 있음.</p><p>증상 ❷ 인후통이 있고 재채기를 함.</p><p>증상 ❸ 후각과 미각에 이상이 있음.</p></div>
+        <div class="cvb k"><h5>지식 베이스</h5><p>규칙 ① 고열, 기침, 근육통, 두통, 인후통, 설사가 있으면 코로나19이거나 독감이다.</p><p>규칙 ② 재채기, 콧물, 코막힘, 인후통이 있으면 비염이거나 감기이다.</p><p>규칙 ③ 후각 또는 미각 기능을 상실하면 코로나19이다.</p></div>
+        <div class="cvb r"><h5>추론 엔진</h5><p>결론 1 ❶과 ①에 따라 <input class="blank-in" id="k1" style="width:150px" data-min="3"></p><p>결론 2 ❷와 ①, ②에 따라 코로나19이거나 독감, 비염이거나 감기이다.</p><p>결론 3 ❸과 ③에 따라 <input class="blank-in" id="k3" style="width:110px" data-min="3"></p><p>결론 4 1, 2, 3에 따라 <input class="blank-in" id="k4" style="width:110px" data-min="3"></p></div>
+      </div>
+      <div class="acts"><button class="btn p" onclick="chkK()">확인</button></div><div class="fb" id="fbK"></div>
+      <p class="prompt" style="margin-top:12px">결론 4에서 여러 후보가 어떻게 하나로 좁혀졌는지 설명해 보자.</p>
+      <textarea class="s" id="kr"></textarea>
+      <div class="acts"><button class="btn g" data-need="kr" data-model="mKr" onclick="reveal(this)">예시 답안과 비교</button></div>
+      <div class="model" id="mKr">결론 1은 '코로나19 또는 독감', 결론 2는 '코로나19 또는 독감, 비염 또는 감기', 결론 3은 '코로나19'이다. 세 결론을 <b>모두 만족하는 후보</b>는 코로나19뿐이므로 결론 4는 코로나19이다. 추론 엔진은 이렇게 <b>사실과 규칙에서 새로운 사실</b>을 이끌어 낸다.<span class="src">교과서 26쪽 코로나19 전문가 시스템의 구성 · 말풍선 ‘추론 엔진’</span></div>
+    </div>
+    <div class="part"><div class="part-h"><span class="part-n">3</span><div><b>순서도에 사용되는 기호</b><small>교과서 28쪽 · 알고리즘(처리 과정의 순서)을 기호와 그림으로 나타낸 것이 순서도</small></div></div>
+      <img class="wide" src="assets/lesson04/fig_symbols.png" alt="순서도 기호 다섯 가지: 시작 끝, 처리, 판단, 문서 출력, 흐름선">
+      <div class="row">경우를 나누어 판단 <input type="number" class="short" id="s1" data-min="1">번 &nbsp; 연산·처리 <input type="number" class="short" id="s2" data-min="1">번 &nbsp; 문서로 출력 <input type="number" class="short" id="s3" data-min="1">번 &nbsp; 시작과 끝 <input type="number" class="short" id="s4" data-min="1">번</div>
+      <div class="acts"><button class="btn p" onclick="chkS()">확인</button></div><div class="fb" id="fbS"></div>
+    </div>
+    <div class="part"><div class="part-h"><span class="part-n">4</span><div><b>보기 — 방정식 \(ax-b=0\)의 해를 구하는 순서도</b><small>교과서 28쪽</small></div></div>
+      <div class="fig">
+        <div><img src="assets/lesson04/fig_flow_linear.png" alt="방정식 ax-b=0의 해를 구하는 순서도"></div>
+        <div><div class="line">\(a=2,\ b=6\) → 출력: <input class="blank-in" id="o1" style="width:130px" data-min="1"><br>
+          \(a=0,\ b=0\) → 출력: <input class="blank-in" id="o2" style="width:130px" data-min="2"><br>
+          \(a=0,\ b=3\) → 출력: <input class="blank-in" id="o3" style="width:130px" data-min="2"></div>
+          <div class="acts"><button class="btn p" onclick="chkO()">확인</button></div><div class="fb" id="fbO"></div>
+          <p class="prompt" style="margin-top:10px">맨 처음 \(a=0\)인지부터 판단하는 까닭은?</p>
+          <textarea class="s" id="ow"></textarea>
+          <div class="acts"><button class="btn g" data-need="ow" data-model="mOw" onclick="reveal(this)">예시 답안과 비교</button></div>
+          <div class="model" id="mOw">\(a\neq 0\)이면 \(x=\dfrac{b}{a}\)로 해를 구할 수 있지만, \(a=0\)이면 <b>\(0\)으로 나눌 수 없으므로</b> 이 식을 쓸 수 없다. 그래서 \(a=0\)인 경우를 먼저 나누고, 그때는 \(b\)의 값에 따라 해가 무수히 많거나 없다고 판단한다.<span class="src">교과서 28쪽 보기</span></div></div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<!-- ③ -->
+<article class="screen" data-step="3" data-stitle="교과서 활동 ➋" data-time="10분" data-title="교과서 27쪽 탐구 활동 · 직접 해 보기" data-need="ps,pd,dog,dogr,flow">
+  <div class="sh"><div class="kicker">③ 교과서 활동 ➋ <span class="time">10분</span></div>
+    <h2>전문가 시스템으로 나에게 맞는 강아지 찾기</h2><div class="ref">교과서 27쪽 탐구 활동 → 나에게 맞는 강아지 찾기(QR) → 규칙 하나를 순서도로</div></div>
+  <div class="sb">
+    <div class="part"><div class="part-h"><span class="part-n">1</span><div><b>문제 상황과 문제 정의</b><small>교과서 27쪽 탐구 활동 2</small></div></div>
+      <div class="fig">
+        <div><img src="assets/lesson04/fig_dog.jpg" alt="학생이 휴대폰으로 질문에 답하고 강아지 품종을 추천받는 삽화"></div>
+        <div><p style="margin:0 0 8px">반려견의 특성과 소유자의 상황을 고려해 개인에게 알맞은 반려견을 안내하는 <b>분양 안내 시스템</b>이 필요해졌다.</p>
+          <p class="prompt">문제 상황</p><textarea class="s" id="ps"></textarea>
+          <p class="prompt">문제 정의</p><textarea class="s" id="pd"></textarea>
+          <div class="acts"><button class="btn g" data-need="ps,pd" data-model="mPs" onclick="reveal(this)">예시 답안과 비교</button></div>
+          <div class="model" id="mPs"><b>문제 상황</b>: 사용자가 자신의 생활 양식, 주거 환경, 선호도에 맞는 강아지 품종을 찾고자 하는데, 이에 대한 정보를 얻기가 어렵다.<br><b>문제 정의</b>: 사용자의 특성과 생활 방식에 대한 정보(주거 공간, 활동 수준, 가족 구성원, 알레르기 여부 등)를 수집하고 그에 적합한 견종을 추천하는 전문가 시스템을 만드는 것이다.<span class="src">지도서 탐구 활동 예시 답안</span></div></div>
+      </div>
+    </div>
+    <div class="part"><div class="part-h"><span class="part-n">2</span><div><b>▶ 직접 해 보기 — 나에게 맞는 강아지 찾기</b><small>한국일보 인터랙티브 · 교과서 27쪽 QR과 같은 곳</small></div></div>
+      <div class="qr">
+        <img src="assets/lesson04/qr_dog.png" alt="나에게 맞는 강아지 찾기 QR 코드">
+        <div><p style="margin:0 0 8px">QR로 접속해 <b>질문 9개</b>에 답하고 추천 결과를 확인하자.</p>
+          <a class="go" href="https://interactive.hankookilbo.com/v/e4fe0c1ef9294bdbb8e34c3b326ec2ed/" target="_blank" rel="noopener">강아지 찾기 열기 ↗</a></div>
+      </div>
+      <div class="line" style="margin-top:12px">추천받은 강아지: <input class="blank-in" id="dog" style="width:150px" data-min="1"></div>
+      <p class="prompt">추천에 영향을 준 내 답변과, 시스템이 쓴 것으로 보이는 규칙을 써 보자.</p>
+      <textarea class="s" id="dogr" placeholder="예: '털이 빠지면 곤란하다'고 답함 → 털이 적게 빠지는 견종을 추천"></textarea>
+      <p class="prompt">그 규칙 하나를 순서도로 나타내 보자. (판단 기호는 ◇, 결과는 문서 기호로)</p>
+      <textarea id="flow" placeholder="시작 → [질문 입력] → ◇ 털 빠짐이 곤란한가? → 예: … / 아니요: … → 끝"></textarea>
+      <div class="acts"><button class="btn g" data-need="dogr,flow" data-model="mFlow" onclick="reveal(this)">예시 답안과 비교</button></div>
+      <div class="model" id="mFlow">시작 → 답변 입력 → <b>◇ 털 빠짐이 곤란한가?</b> → 예: <b>◇ 아파트에 사는가?</b> → 예: '털이 적게 빠지는 소형견' 출력 / 아니요: '털이 적게 빠지는 중·대형견' 출력 → 아니요(털 빠짐 괜찮음): 다른 질문으로 → 끝. 전문가 시스템의 규칙 “IF 조건 THEN 결론”은 순서도의 <b>판단 기호</b>로 나타낼 수 있다.<span class="src">교사 보충 예시(교과서 28쪽 순서도 기호 활용)</span></div>
+    </div>
+  </div>
+</article>
+
+<!-- ④ -->
+<article class="screen" data-step="4" data-stitle="핵심 질문" data-time="10분" data-title="전문가 시스템의 장점과 한계" data-need="core">
+  <div class="sh"><div class="kicker">④ 핵심 질문 <span class="time">10분</span></div>
+    <h2>전문가 시스템은 어떤 장점과 한계가 있을까?</h2><div class="ref">교과서 27쪽 탐구 활동 3 · ①에서 쓴 내 생각과 비교해 보자</div></div>
+  <div class="sb">
+    <div class="ba"><div class="bab"><h4>수업 전 내 생각 (①)</h4><div id="beforeCopy" style="font-size:14px;min-height:60px;white-space:pre-wrap"></div></div>
+      <div class="bab"><h4>장점과 한계</h4><textarea id="core" style="min-height:110px" placeholder="장점: … / 한계: …"></textarea></div></div>
+    <div class="acts"><button class="btn g" data-need="core" data-model="mQ" onclick="reveal(this)">예시 답안과 비교</button></div>
+    <div class="model" id="mQ"><b>장점</b>: 특정 분야에 오랜 경험을 쌓은 전문가의 지식을 쉽게 전달할 수 있고, 반복되는 문제에 일관된 답을 준다. <b>한계</b>: 고정된 규칙과 지식으로 작동하여 새로운 상황에 유연하게 대처하지 못하고, 처음 넣은 전문가 지식에 의존하며, 사람의 직관과 복잡한 판단이 필요한 문제에는 한계가 있다. 핵심 낱말: <span class="kw" data-w="전달|지식">전문가 지식 전달</span><span class="kw" data-w="일관|반복">일관된 답</span><span class="kw" data-w="유연|새로운|예외">새로운 상황</span><span class="kw" data-w="의존|처음|초기">지식에 의존</span><span class="kw" data-w="직관|복잡">직관</span><span class="src">지도서 95쪽 탐구 활동 ‘활동 3’ · 교과서 27쪽</span></div>
+  </div>
+</article>
+
+<!-- ⑤ -->
+<article class="screen" data-step="5" data-stitle="형성 평가·자기 점검" data-time="10분" data-title="기초 · 기본 · 발전 · 자기 점검" data-need="">
+  <div class="sh"><div class="kicker">⑤ 수준별 형성 평가 <span class="time">10분</span></div>
+    <h2>수준별 형성 평가 / 자기 점검</h2><div class="ref">기초 교과서 29쪽 개념 정리하기 ➎·➓ · 기본 교과서 29쪽 확인하기 6 · 발전 교과서 29쪽 확인하기 6 변형</div></div>
+  <div class="sb">
+    <p class="prompt"><span class="tag lv1">기초</span>개념 정리하기</p>
+    <div class="line">전문적 지식과 정보로 지식 베이스를 구축하고 추론을 통해 응답하는 시스템: <input class="blank-in" id="e1" style="width:130px"><br>
+      어떤 문제를 해결하는 처리 과정의 순서 <input class="blank-in" id="e2" style="width:90px">을(를) 기호와 그림으로 나타낸 것: <input class="blank-in" id="e3" style="width:90px"></div>
+    <p class="prompt"><span class="tag lv2">기본</span>방정식 \(ax^2+bx+c=0\)의 해를 구하는 순서도에서 (가)~(마)에 알맞은 것은? (단, \(a,\ b,\ c\)는 실수)</p>
+    <div class="fig">
+      <div><img src="assets/lesson04/fig_flow_quad.png" alt="방정식 ax^2+bx+c=0의 해를 구하는 순서도, 가~마가 빈칸"></div>
+      <div><div class="line">(가) <input class="blank-in" id="g1" style="width:110px"><br>(나) <input class="blank-in" id="g2" style="width:110px"><br>(다) <input class="blank-in" id="g3" style="width:200px" placeholder="x = …"><br>(라) <input class="blank-in" id="g4" style="width:150px"><br>(마) <input class="blank-in" id="g5" style="width:150px"></div></div>
+    </div>
+    <div class="acts"><button class="btn p" onclick="chkE()">기초·기본 확인</button></div><div class="fb" id="fbE"></div>
+    <p class="prompt"><span class="tag lv3">발전</span>\(a=1,\ b=-2,\ c=5\)를 입력하면 어느 칸을 거쳐 무엇을 출력할까? 실근만 구하도록 하려면 순서도를 어떻게 고치면 될까?</p>
+    <textarea id="dev"></textarea>
+    <div class="acts"><button class="btn g" data-need="dev" data-model="mDev" onclick="reveal(this)">예시 답안과 비교</button></div>
+    <div class="model" id="mDev">\(a=1\neq 0\)이므로 (다)로 가서 \(x=\dfrac{2\pm\sqrt{4-20}}{2}=1\pm 2i\)를 출력한다(허근). 실근만 구하려면 (다) 앞에 판단 기호 \(b^2-4ac\ge 0\,?\)을 넣어 ‘예’이면 근의 공식으로 해를 출력하고, ‘아니요’이면 “실근이 없다.”를 출력하도록 고친다.<span class="src">교과서 29쪽 확인하기 6 · 공통수학1 판별식</span></div>
+    <table class="selfchk" style="margin-top:14px"><tr><th class="l">자기 점검</th><th style="width:170px">○ / △ / ×</th></tr>
+      <tr><td class="l">전문가 시스템의 구성(사용자 인터페이스·추론 엔진·지식 베이스)을 설명할 수 있다.</td><td><label><input type="radio" name="sc1" value="3">○</label><label><input type="radio" name="sc1" value="2">△</label><label><input type="radio" name="sc1" value="1">×</label></td></tr>
+      <tr><td class="l">사실과 규칙으로 추론하는 과정을 따라가 결론을 낼 수 있다.</td><td><label><input type="radio" name="sc2" value="3">○</label><label><input type="radio" name="sc2" value="2">△</label><label><input type="radio" name="sc2" value="1">×</label></td></tr>
+      <tr><td class="l">순서도의 기호를 알고 순서도를 따라가거나 완성할 수 있다.</td><td><label><input type="radio" name="sc3" value="3">○</label><label><input type="radio" name="sc3" value="2">△</label><label><input type="radio" name="sc3" value="1">×</label></td></tr></table>
+    <details class="teacher"><summary>🔑 교사용 — 정답과 지도 포인트 (지도서 근거)</summary><div class="ans">
+      <b>정답</b> ① 배타적 논리합(XOR), \(x=3\), 무수히 많다 ② 지식 베이스, 추론 / 추론 엔진, 지식 베이스 / 결론 1: 코로나19이거나 독감이다, 결론 3·4: 코로나19이다 / 기호: 판단 ③, 처리 ②, 문서 ④, 시작·끝 ① / 보기: \(x=3\), 해가 무수히 많다, 해가 없다 ⑤ 전문가 시스템, 알고리즘, 순서도 / (가) \(b=0\,?\) (나) \(c=0\,?\) (다) \(x=\dfrac{-b\pm\sqrt{b^2-4ac}}{2a}\) (라) 해가 무수히 많다(\(x\)는 모든 실수) (마) 해가 없다.<br>
+      <b>지도상의 유의점</b> 실생활 예제를 활용하여 전문가 시스템의 규칙 기반 표현 방법과 추론 과정을 설명할 수 있도록 안내한다. 탐구 활동을 통해 전문가 시스템의 장단점 및 한계점을 학생들이 스스로 인지하고 해결 방안을 논의하도록 지도한다. 순서도에서 사용되는 기호를 명확히 이해하도록 한다.<br>
+      <b>참고</b> 교과서 26쪽 구성도의 ‘사용자 인터페이스’와 ‘지식 베이스’ 설명은 인쇄본에서 서로 바뀐 것으로 보여, 이 활동지는 같은 쪽 말풍선과 코로나19 예시에 맞춘 뜻을 사용하였다.
+    </div></details>
+  </div>
+</article>
+
+<!-- ⑥ -->
+<article class="screen" data-step="6" data-stitle="활동 관련 자료 링크" data-time="" data-title="탐구 과제가 있는 자료" data-need="">
+  <div class="sh"><div class="kicker">⑥ 활동 관련 자료 링크</div>
+    <h2>보고 나서 답할 질문이 있는 자료</h2><div class="ref">📘 교과서 · 🧪 조작 활동 · 🎬 영상 · 📘 지도서 자료 · 🐙 AI_MATH(대전대신고 하진수) — 자료마다 <u>탐구 과제</u>가 붙어 있습니다.</div></div>
+  <div class="sb">
+    <div class="links">
+      <a class="link" href="textbook.html?p=26" target="_blank" rel="noopener"><div class="th"><img src="assets/thumbs/L04_tb26.jpg" alt="교과서 26쪽"></div><div class="bd"><span class="k s">교과서</span><span class="src">씨마스 교과서 26~29쪽</span><b>전문가 시스템은 어떻게 발전하였을까?</b><p>교과서 26쪽이 바로 열립니다. 쪽 넘기기로 29쪽까지 볼 수 있어요.</p><div class="task">과제: 코로나19 예시처럼 ‘사실–규칙–결론’ 표를 우리 생활 문제로 하나 만들기</div></div></a>
+      <a class="link" href="https://interactive.hankookilbo.com/v/e4fe0c1ef9294bdbb8e34c3b326ec2ed/" target="_blank" rel="noopener"><div class="th"><img src="assets/thumbs/L04_01.jpg" alt=""></div><div class="bd"><span class="k t">조작 활동 · QR</span><span class="src">한국일보 인터랙티브 · 교과서 27쪽</span><b>나에게 맞는 강아지 찾기</b><p>질문 9개에 답하면 전문가 시스템이 견종을 추천한다.</p><div class="task">과제: 같은 답변을 한 친구와 결과가 같은지 비교하고, 그 까닭을 ‘규칙’으로 설명하기</div></div></a>
+      <a class="link" href="https://www.youtube.com/watch?v=WHCo4m2VOws" target="_blank" rel="noopener"><div class="th"><img src="assets/thumbs/L04_02.jpg" alt=""></div><div class="bd"><span class="k v">영상</span><span class="src">지도서 보충 자료 · Crash Course</span><b>Symbolic AI (Crash Course AI #10)</b><p>규칙과 기호로 생각하는 인공지능, 전문가 시스템의 원리. (자막 설정 가능)</p><div class="task">과제: 영상 속 규칙 하나를 ‘IF 조건 THEN 결론’으로 옮겨 적기</div></div></a>
+      <a class="link" href="https://app.diagrams.net/" target="_blank" rel="noopener"><div class="th"><img src="assets/thumbs/L04_03.jpg" alt=""></div><div class="bd"><span class="k t">도구</span><span class="src">지도서 순서도 작성 프로그램</span><b>draw.io (diagrams.net)</b><p>설치 없이 온라인에서 쓰는 무료 순서도 작성 도구.</p><div class="task">과제: 28쪽 보기 순서도를 직접 그리고, 29쪽 확인하기 6으로 넓혀 보기</div></div></a>
+      <a class="link" href="https://dshskr.notion.site/3227f8928da38143acccd346415e3921" target="_blank" rel="noopener"><div class="th"><img src="assets/thumbs/L04_04.jpg" alt=""></div><div class="bd"><span class="k g">교실 활동</span><span class="src">노션 자료실 · 대전대신고 하진수</span><b>순서도와 컴퓨팅 사고 · 주제 100선</b><p>생활 속 문제를 알고리즘과 순서도로 나타내는 주제 모음.</p><div class="task">과제: 주제 하나를 골라 판단 기호가 두 개 이상 들어간 순서도 만들기</div></div></a>
+      <a class="link" href="https://hajinsu9951.github.io/AI_MATH/" target="_blank" rel="noopener"><div class="th"><img src="assets/thumbs/L03_03.jpg" alt=""></div><div class="bd"><span class="k g">웹 교재</span><span class="src">AI_MATH · 대전대신고 하진수</span><b>3차시 「규칙으로 생각하는 AI」 — 전문가 시스템·순서도</b><p>IF-THEN 규칙과 추론 엔진이 후보를 좁히는 과정. (차시 목록 → 3차시)</p><div class="task">과제: 규칙끼리 충돌하면 어떤 일이 생기는지 예를 들어 설명하기</div></div></a>
+    </div>
+  </div>
+</article>
+
+</div></div>
+
+<!-- 차시 이동 시작 -->
+<nav aria-label="차시 이동" style="max-width:1100px;margin:18px auto 0;padding:0 16px;display:flex;gap:10px;flex-wrap:wrap"><a href="lesson03_t.html" style="display:flex;flex-direction:column;gap:2px;padding:10px 14px;border:1px solid var(--line,#dde3ee);border-radius:10px;background:var(--card,#fff);text-decoration:none;color:inherit;min-width:0;flex:1"><small style="color:var(--muted,#667)">◀ 이전 차시</small><b>3차시 · 퍼셉트론과 논리 연산</b></a><a href="teacher.html" style="display:flex;flex-direction:column;gap:2px;padding:10px 14px;border:1px solid var(--line,#dde3ee);border-radius:10px;background:var(--card,#fff);text-decoration:none;color:inherit;min-width:0;flex:1;flex:0 0 auto;align-items:center;justify-content:center"><b>☰ 전체 차시</b></a><a href="lesson05_t.html" style="display:flex;flex-direction:column;gap:2px;padding:10px 14px;border:1px solid var(--line,#dde3ee);border-radius:10px;background:var(--card,#fff);text-decoration:none;color:inherit;min-width:0;flex:1;text-align:right"><small style="color:var(--muted,#667)">다음 차시 ▶</small><b>5차시 · 빅데이터와 인공지능</b></a></nav>
+<!-- 차시 이동 끝 -->
+<!-- 자료 출처 시작 -->
+<section style="max-width:1100px;margin:18px auto 0;padding:0 16px"><details style="border:1px solid var(--line,#dde3ee);border-radius:10px;padding:10px 14px;background:var(--card,#fff)"><summary style="cursor:pointer;font-weight:700">📎 자료 출처</summary><ul style="margin:8px 0 2px;padding-left:20px;font-size:13px;line-height:1.7"><li><b>활동 내용·문제</b>: 씨마스 『인공지능 수학』(2022 개정) 교과서 26~29쪽 · 교사용 지도서 Ⅰ-1-2. 각 활동 앞의 [교과서 ○쪽], [지도서 ○쪽] 표시가 그 활동의 출처예요. ‘변형’은 교과서 문제의 수나 조건을 바꾼 것, ‘교사 보충’은 교과서·지도서 밖에서 교사가 더한 자료예요.</li><li>photo_history.jpg (합성) / · 왼쪽: IBM Watson w Jeopardy (Watson stage replica in Jeopardy! contest), Atomic Taco — CC BY-SA 2.0 / · 오른쪽: Dr. Edward A. Feigenbaum (27th Chief Scientist of the USAF), United States Air Force — 퍼블릭 도메인 — <a href="https://commons.wikimedia.org/wiki/File:IBM_Watson_w_Jeopardy.jpg" target="_blank" rel="noopener">위키미디어 공용</a>, <a href="https://commons.wikimedia.org/wiki/File:27._Dr._Edward_A._Feigenbaum_1994-1997.jpg" target="_blank" rel="noopener">위키미디어 공용</a></li><li>fig_expert.jpg, fig_dog.jpg: 생성형 AI(Higgsfield) 삽화</li><li>fig_symbols.png, fig_flow_linear.png, fig_flow_quad.png: 교과서 28·29쪽 그림을 matplotlib로 다시 그림</li><li>qr_dog.png: https://interactive.hankookilbo.com/v/e4fe0c1ef9294bdbb8e34c3b326ec2ed/ (한국일보 「나에게 맞는 강아지 찾기」, 교과서 27쪽 QR과 같은 곳)</li><li>⑥ 활동 관련 자료: 각 카드에 적힌 기관·제작자의 자료이며, 카드의 썸네일은 자료 내용을 알아보기 쉽도록 생성형 AI(Higgsfield)로 만든 그림이에요.</li></ul></details></section>
+<!-- 자료 출처 끝 -->
+<footer class="site-foot">『인공지능 수학』(씨마스, 2022 개정) · 차시별 학습 활동지<br><b>제작: 대전대신고 교사 하진수</b></footer>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+function fb(id,ok,msg){const e=$('#'+id);e.className='fb '+(ok===true?'ok':ok===false?'bad':'info');e.textContent=msg;mathAll(e);}
+function radio(n){const r=document.querySelector(`input[name="${n}"]:checked`);return r?r.value:null;}
+function num(id){const v=$('#'+id).value.trim();return v===''?null:Number(v);}
+function norm(s){return (s||'').replace(/\s/g,'');}
+const minOf=id=>Number(($('#'+id).dataset.min)||8);
+const filled=id=>($('#'+id).value||'').trim().length>=minOf(id);
+const screens=$$('.screen');let cur=0;
+const stepMeta={};screens.forEach((s,i)=>{const st=s.dataset.step;if(!stepMeta[st])stepMeta[st]={title:s.dataset.stitle,time:s.dataset.time,idx:[]};stepMeta[st].idx.push(i);});
+function isDone(i){const need=(screens[i].dataset.need||'').split(',').filter(Boolean);return need.length>0&&need.every(filled);}
+function buildNav(){const nav=$('#stepNav');nav.innerHTML='';Object.keys(stepMeta).forEach(st=>{const m=stepMeta[st];const d=document.createElement('div');d.className='st';d.dataset.step=st;d.innerHTML=`<div class="n">${st}</div><div class="t">${m.title}<small>${m.idx.length>1?m.idx.length+'개 활동':''}${m.idx.length>1&&m.time?' · ':''}${m.time||''}</small></div>`;d.onclick=()=>go(m.idx[0]);nav.appendChild(d);const sub=document.createElement('div');sub.className='sub';m.idx.forEach(i=>{const b=document.createElement('button');b.dataset.i=i;b.innerHTML=`<i></i>${screens[i].dataset.title}`;b.onclick=e=>{e.stopPropagation();go(i);};sub.appendChild(b);});nav.appendChild(sub);});}
+function stats(){const st=screens[cur].dataset.step;$$('#stepNav .st').forEach(d=>{const m=stepMeta[d.dataset.step];d.classList.toggle('cur',d.dataset.step===st);d.classList.toggle('done',m.idx.every(i=>isDone(i)||!screens[i].dataset.need));});$$('#stepNav .sub button').forEach(b=>{const i=Number(b.dataset.i);b.classList.toggle('cur',i===cur);b.classList.toggle('done',isDone(i));});const doneN=screens.filter((s,i)=>isDone(i)).length,needN=screens.filter(s=>s.dataset.need).length;$('#barFill').style.width=(needN?doneN/needN*100:0)+'%';$('#progTxt').textContent=`${doneN} / ${needN} 활동 완료`;const f=screens[cur].querySelector('.foot .st-txt');if(f)f.innerHTML=`${cur+1} / ${screens.length} ${screens[cur].dataset.need?(isDone(cur)?'<b>✔ 이 활동을 마쳤습니다</b>':'· 빈칸과 생각을 채우면 완료로 표시됩니다'):''}`;}
+function render(){screens.forEach((s,i)=>{s.classList.toggle('cur',i===cur);if(!s.querySelector('.foot')){const f=document.createElement('div');f.className='foot';f.innerHTML=`<div class="st-txt"></div><div class="nav"><button class="btn line" onclick="go(${i-1})" ${i===0?'disabled':''}>← 이전</button><button class="btn p" onclick="go(${i+1})" ${i===screens.length-1?'disabled':''}>다음 활동 →</button></div>`;s.appendChild(f);}});stats();window.scrollTo({top:0,behavior:'smooth'});syncBefore();try{localStorage.setItem('aimath_l04_cur',cur);}catch(e){}}
+function go(i){if(i<0||i>=screens.length)return;cur=i;render();}
+document.addEventListener('keydown',e=>{if(['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName))return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1);});
+function reveal(btn){const need=(btn.dataset.need||'').split(',').filter(Boolean);const empty=need.filter(id=>!filled(id));if(empty.length){alert('먼저 자신의 생각을 쓴 뒤 예시 답안을 볼 수 있어요.');$('#'+empty[0]).focus();return;}const m=$('#'+btn.dataset.model);m.classList.add('show');btn.textContent='예시 답안 보는 중';m.querySelectorAll('.kw').forEach(k=>{const re=new RegExp(k.dataset.w);const txt=need.map(id=>$('#'+id).value).join(' ');k.classList.toggle('hit',re.test(txt));});}
+function refreshGates(){$$('button[data-need]').forEach(b=>{const ok=b.dataset.need.split(',').every(filled);b.disabled=!ok;b.title=ok?'':'자신의 생각을 먼저 쓰면 열립니다';});}
+let t;document.addEventListener('input',()=>{refreshGates();clearTimeout(t);t=setTimeout(stats,250);});
+let teacher=false;function toggleTeacher(){teacher=!teacher;$$('.model').forEach(m=>m.classList.toggle('show',teacher));$$('details.teacher').forEach(d=>d.open=teacher);$('#tBtn').classList.toggle('on',teacher);$('#tBtn').textContent=teacher?'🔒 교사용 닫기':'🔑 교사용';}
+const has=(id,re)=>re.test(norm($('#'+id).value));
+function chk1(){const ok1=has('r1',/배타|XOR|xor/),ok2=num('r2')===3,ok3=radio('r3')==='무수히 많다';fb('fb1',ok1&&ok2&&ok3,(ok1?'복습 ✔ ':'복습: 3차시 교과서 25쪽 — 직선 하나로 나눌 수 없던 연산은? ')+(ok2?'\\(x=3\\) ✔ ':'\\(2x=6\\)의 해는? ')+(ok3?'\\(0\\times x=0\\)은 모든 \\(x\\)에서 성립 ✔':'\\(0\\times x=0\\)을 만족하는 \\(x\\)는 몇 개일까요?'));}
+function chkD(){const r=[has('d1',/지식베이스/),has('d2',/추론/),has('c1',/추론엔진/),has('c2',/지식베이스/)];fb('fbD',r.every(Boolean),r.every(Boolean)?'정답! 지식 베이스에 규칙을 모아 두고, 추론 엔진이 사실과 규칙으로 결론을 이끌어 내요.':'교과서 26쪽 본문과 말풍선(추론 엔진)을 다시 보세요. 다시 볼 칸 '+r.filter(x=>!x).length+'개');}
+function chkK(){const ok=has('k1',/코로나.*독감|독감.*코로나/)&&has('k3',/코로나/)&&!has('k3',/독감|비염|감기/)&&has('k4',/코로나/)&&!has('k4',/독감|비염|감기/);fb('fbK',ok,ok?'정답! 결론 1: 코로나19이거나 독감, 결론 3·4: 코로나19':'사실(증상)과 규칙 번호를 짝지어 결론을 내 보세요. 결론 3은 규칙 ③만 봅니다.');}
+function chkS(){const ok=num('s1')===3&&num('s2')===2&&num('s3')===4&&num('s4')===1;fb('fbS',ok,ok?'정답! 판단 ◇(③), 처리 □(②), 문서 출력(④), 시작·끝(①), 흐름선(⑤)':'교과서 28쪽 순서도에 사용되는 기호 표를 보세요.');}
+function chkO(){const ok=has('o1',/3/)&&has('o2',/무수/)&&has('o3',/없/);fb('fbO',ok,ok?'정답! \\(x=\\dfrac{6}{2}=3\\) / \\(a=0,\\ b=0\\): 해가 무수히 많다 / \\(a=0,\\ b\\neq 0\\): 해가 없다':'순서도를 위에서부터 한 칸씩 따라가 보세요. \\(a=0?\\)에서 먼저 갈라집니다.');}
+function chkE(){const ok1=has('e1',/전문가시스템/)&&has('e2',/알고리즘/)&&has('e3',/순서도/);
+  const g=[has('g1',/b=0/),has('g2',/c=0/),has('g3',/루트|√|sqrt|근의공식|b\^?2-4ac|b²-4ac|±/),has('g4',/무수/),has('g5',/없/)];
+  fb('fbE',ok1&&g.every(Boolean),(ok1?'기초 ✔ ':'기초: 교과서 29쪽 개념 정리하기 ➎·➓. ')+(g.every(Boolean)?'기본 ✔ (다)는 근의 공식 \\(x=\\dfrac{-b\\pm\\sqrt{b^2-4ac}}{2a}\\)':'기본: \\(a=0\\)이면 \\(bx+c=0\\) — 28쪽 보기와 같은 구조예요. 다시 볼 칸 '+g.filter(x=>!x).length+'개'));}
+function syncBefore(){const b=$('#beforeCopy');if(b)b.textContent=$('#before').value||'(①에서 쓴 내 생각이 여기에 보여요)';}
+$('#before').addEventListener('input',syncBefore);
+const FIELDS=()=>$$('input[type=text],input[type=number],input.blank-in,select,textarea');
+function saveAll(){const o={};FIELDS().forEach(e=>{if(e.id)o[e.id]=e.value;});$$('input[type=radio]:checked').forEach(r=>o['r:'+r.name]=r.value);try{localStorage.setItem('aimath_l04',JSON.stringify(o));alert('저장했습니다. 같은 브라우저에서 다시 열면 복원됩니다.');}catch(e){alert('이 환경에서는 브라우저 저장을 사용할 수 없습니다.');}}
+function loadAll(){try{const o=JSON.parse(localStorage.getItem('aimath_l04')||'null');if(!o)return;FIELDS().forEach(e=>{if(e.id&&o[e.id]!=null)e.value=o[e.id];});Object.keys(o).filter(k=>k.startsWith('r:')).forEach(k=>{const r=document.querySelector(`input[name="${k.slice(2)}"][value="${o[k]}"]`);if(r)r.checked=true;});}catch(e){}}
+function clearAll(){if(!confirm('모든 답안을 지울까요?'))return;try{localStorage.removeItem('aimath_l04');localStorage.removeItem('aimath_l04_cur');}catch(e){}location.reload();}
+document.querySelectorAll('.sb table').forEach(t=>{if(t.parentElement.classList.contains('tscroll'))return;const w=document.createElement('div');w.className='tscroll';t.parentNode.insertBefore(w,t);w.appendChild(t);});loadAll();buildNav();refreshGates();try{const c=Number(localStorage.getItem('aimath_l04_cur'));if(c>=0&&c<screens.length)cur=c;}catch(e){}render();
+function toggleRail(force){const off=force!==undefined?force:!document.body.classList.contains('rail-off');document.body.classList.toggle('rail-off',off);$('#railBtn').textContent=off?'▶ 왼쪽 메뉴 펼치기':'◀ 왼쪽 메뉴 접기';try{localStorage.setItem('aimath_rail_off',off?'1':'0');}catch(e){}}
+try{if(localStorage.getItem('aimath_rail_off')==='1')toggleRail(true);}catch(e){}
+</script>
+<!-- 자동 저장·답안 내려받기 시작 -->
+<script>
+/* 자동 저장 + 답안 내려받기 (2026-09-26 사용자 요청)
+   - 입력할 때마다 같은 브라우저에 자동 저장(기존 저장 키 그대로 사용 → 예전에 저장한 답도 이어서 복원)
+   - '💾 저장' 버튼 → '📄 답안 내려받기': 입력한 답을 A4 답안지로 정리해 새 창에 열고, 인쇄 창에서 'PDF로 저장'
+   add_credits.py가 각 차시 페이지 맨 끝에 넣는다. */
+(function () {
+  if (typeof FIELDS !== 'function') return;
+  var KEY = null;
+  try { KEY = (String(window.saveAll).match(/setItem\('([^']+)'/) || [])[1]; } catch (e) {}
+  if (!KEY) return;
+  var STU = 'aimath_student';
+
+  function silentSave() {
+    var o = {};
+    FIELDS().forEach(function (e) { if (e.id) o[e.id] = e.value; });
+    document.querySelectorAll('input[type=radio]:checked').forEach(function (r) { o['r:' + r.name] = r.value; });
+    try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {}
+  }
+  var t = null;
+  function later() { clearTimeout(t); t = setTimeout(silentSave, 400); }
+  document.addEventListener('input', later, true);
+  document.addEventListener('change', later, true);
+  window.addEventListener('pagehide', silentSave);
+  window.addEventListener('beforeunload', silentSave);
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  function fieldsOf(root) { return root.querySelectorAll('input, select, textarea'); }
+
+  function buildScreen(sc) {
+    var orig = fieldsOf(sc);
+    var has = Array.prototype.some.call(orig, function (e) { return e.type !== 'button' && e.type !== 'range' && e.type !== 'hidden'; });
+    if (!has) return '';
+    var cl = sc.cloneNode(true);
+    var cf = fieldsOf(cl);
+    for (var i = 0; i < orig.length; i++) {
+      var o = orig[i], c = cf[i];
+      if (!c) continue;
+      var tag = o.tagName.toLowerCase(), type = (o.type || '').toLowerCase();
+      if (type === 'radio' || type === 'checkbox') {
+        var lab = c.closest('label');
+        if (lab) { lab.classList.add(o.checked ? 'pick' : 'nopick'); if (o.checked) lab.insertAdjacentHTML('afterbegin', '✔ '); }
+        c.remove();
+      } else if (type === 'range' || type === 'button' || type === 'hidden' || type === 'file') {
+        c.remove();
+      } else if (tag === 'textarea') {
+        var d = document.createElement('div'); d.className = 'box';
+        d.textContent = o.value.trim() ? o.value : '(쓰지 않음)'; if (!o.value.trim()) d.classList.add('empty');
+        c.replaceWith(d);
+      } else if (tag === 'select') {
+        var s = document.createElement('span'); s.className = 'ans';
+        s.textContent = o.selectedIndex >= 0 && o.value ? o.options[o.selectedIndex].text : '(선택 안 함)';
+        c.replaceWith(s);
+      } else {
+        var sp = document.createElement('span'); sp.className = 'ans' + (o.value.trim() ? '' : ' empty');
+        sp.textContent = o.value.trim() ? o.value : '　　';
+        c.replaceWith(sp);
+      }
+    }
+    cl.querySelectorAll('details, .model, .acts, .fb, button, script, style, img, canvas, video, iframe, .links, .cvbar, .fq, .cap, .kicker .time').forEach(function (e) { e.remove(); });
+    cl.querySelectorAll('svg').forEach(function (e) { if (!e.closest('.katex')) e.remove(); });
+    var kick = cl.querySelector('.kicker'); var h2 = cl.querySelector('h2');
+    var head = '<div class="sh2"><b>' + esc(kick ? kick.textContent.trim() : '') + '</b> ' + esc(h2 ? h2.textContent.trim() : '') + '</div>';
+    var sh = cl.querySelector('.sh'); if (sh) sh.remove();
+    return '<section>' + head + cl.innerHTML + '</section>';
+  }
+
+  window.exportAnswers = function () {
+    silentSave();
+    var title = (document.querySelector('h1') || {}).textContent || document.title;
+    var stu = {}; try { stu = JSON.parse(localStorage.getItem(STU) || '{}'); } catch (e) {}
+    var body = Array.prototype.map.call(document.querySelectorAll('article.screen'), buildScreen).join('');
+    var now = new Date(); var date = now.getFullYear() + '. ' + (now.getMonth() + 1) + '. ' + now.getDate() + '.';
+    var css = 'body{font-family:Pretendard,"Noto Sans KR","Malgun Gothic",sans-serif;color:#1c2437;margin:0;padding:18px 22px;font-size:12.5px;line-height:1.55}'
+      + '.top{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 18px;border-bottom:2px solid #1c2b5a;padding-bottom:8px;margin-bottom:10px}'
+      + '.top h1{font-size:17px;margin:0;flex:1 1 100%}.top label{font-size:12.5px}.top input{font:inherit;border:0;border-bottom:1px solid #889;width:110px;padding:1px 4px}'
+      + '.bar{margin:0 0 12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.bar button{font:inherit;font-weight:700;padding:7px 14px;border-radius:8px;border:1px solid #3453d8;background:#3453d8;color:#fff;cursor:pointer}.bar small{color:#667}'
+      + 'section{border:1px solid #d8deea;border-radius:8px;padding:8px 12px;margin:0 0 10px;break-inside:avoid-page}.sh2{font-size:13.5px;color:#1c2b5a;margin:0 0 6px;border-bottom:1px dashed #cfd6e4;padding-bottom:4px}'
+      + '.ref,.src{display:none}.ans{display:inline-block;min-width:34px;padding:0 5px;margin:0 2px;border-bottom:1.5px solid #3453d8;color:#1d3fbf;font-weight:700}.ans.empty{border-bottom-color:#b8bfcc}'
+      + '.box{border:1px solid #c9d2e3;border-radius:6px;padding:6px 8px;margin:4px 0 8px;white-space:pre-wrap;min-height:24px;color:#1d3fbf}.box.empty{color:#99a}'
+      + 'label.nopick{color:#9aa3b5}label.pick{font-weight:700;color:#1d3fbf}table{border-collapse:collapse;margin:4px 0}td,th{border:1px solid #cfd6e4;padding:2px 6px}'
+      + 'p{margin:3px 0}.line{margin:4px 0}.tag,.tb-lab,.part-n{font-weight:700;margin-right:4px}.part-h small{display:none}.foot{color:#667;font-size:11px;margin-top:8px}'
+      + '@media print{.bar{display:none}body{padding:0}@page{size:A4;margin:12mm}}';
+    var html = '<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>' + esc(title) + ' 답안</title>'
+      + '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"><style>' + css + '</style></head><body>'
+      + '<div class="top"><h1>' + esc(title) + ' · 답안</h1><label>학번 <input id="sid" value="' + esc(stu.id || '') + '"></label><label>이름 <input id="snm" value="' + esc(stu.name || '') + '"></label><span>' + date + '</span></div>'
+      + '<div class="bar"><button onclick="window.print()">🖨 PDF로 저장 / 인쇄</button><small>인쇄 창의 ‘대상’에서 <b>PDF로 저장</b>을 고르면 파일로 받을 수 있어요. 학번·이름을 먼저 적어 주세요.</small></div>'
+      + body + '<div class="foot">『인공지능 수학』(씨마스) 차시별 학습 활동지 · 웹 활동지에서 내려받은 답안</div>'
+      + '<script>["sid","snm"].forEach(function(id){document.getElementById(id).addEventListener("input",function(){try{localStorage.setItem("' + STU + '",JSON.stringify({id:document.getElementById("sid").value,name:document.getElementById("snm").value}));}catch(e){}});});<\/script>'
+      + '</body></html>';
+    var w = window.open('', '_blank');
+    if (w) { w.document.open(); w.document.write(html); w.document.close(); return; }
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
+    a.download = title.replace(/[\\/:*?"<>|]/g, '').replace(/\s+/g, '_') + '_답안.html';
+    document.body.appendChild(a); a.click(); a.remove();
+  };
+  window.saveAll = window.exportAnswers;
+  document.querySelectorAll('[onclick="saveAll()"]').forEach(function (b) {
+    b.textContent = '📄 답안 내려받기';
+    b.title = '입력한 답은 자동 저장됩니다. 누르면 답안을 한 장으로 정리해 PDF로 저장할 수 있어요.';
+  });
+})();
+</script>
+<!-- 자동 저장·답안 내려받기 끝 -->
+</body>
+</html>

@@ -1,0 +1,8 @@
+26차시 이미지 출처
+- photo_history.jpg: Joseph Roger Boscovich 초상 판화 — 퍼블릭 도메인(일부 잘라 씀)
+  https://commons.wikimedia.org/wiki/File:Joseph_Roger_Boscovich,_8B6291098.jpg
+- fig_ball.jpg, fig_dust.jpg, fig_plastic.jpg: Higgsfield(gpt_image_2_5) 생성 삽화(1~9차시와 같은 평면 삽화 양식)
+- fig_err.jpg, fig_war.jpg, fig_overfit.jpg: 교과서 145~147쪽 내용을 matplotlib로 다시 그림
+- qr_kosis.png: KOSIS 국가통계포털 주소
+
+- card.jpg(메인 화면 차시 카드 그림): Higgsfield(gpt_image_2_5) 생성 삽화(1~9차시와 같은 평면 삽화 양식)

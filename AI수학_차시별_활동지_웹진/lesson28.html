@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>28차시 손실함수와 최적인 추세선 | 인공지능 수학 차시별 학습 활동지</title>
+<meta name="description" content="씨마스 『인공지능 수학』 Ⅳ-2-1 손실함수와 최적인 추세선(교과서 156~161쪽) 28차시 학습 활동지 — L(a) 구하기, 함께 하기 1·2, 최적화, 급식 데이터 스프레드시트 탐구">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{
+    --ink:#16181d; --ink2:#3c4150; --muted:#7a8194; --line:#e6e8ee; --line2:#d3d7e0;
+    --bg:#f3f4f8; --card:#fff; --navy:#1c2b5a; --p:#3453d8; --p-soft:#eef1fd; --p-line:#c7d0f7;
+    --acc:#ff6b2c; --acc-soft:#fff2ea; --ok:#178a4c; --ok-soft:#e7f6ee; --bad:#d13c3c; --bad-soft:#fdeeee;
+    --sup:#3453d8; --unsup:#7c3aed; --rl:#e0621b; --r:16px; --shadow:0 1px 2px rgba(20,25,50,.04),0 8px 24px -12px rgba(20,25,50,.18);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Pretendard,"Noto Sans KR","Malgun Gothic",sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;font-size:15.5px;-webkit-font-smoothing:antialiased}
+  a{color:var(--p)} button{font-family:inherit}
+  .topbar{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+  .topbar .in{max-width:1180px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:14px}
+  .brand{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+  .brand a{font-size:11.5px;color:var(--muted);text-decoration:none}
+  .brand strong{font-size:16px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .prog{flex:1;display:flex;align-items:center;gap:10px;min-width:120px}
+  .bar{flex:1;height:6px;background:var(--line);border-radius:999px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--p),#6d8cff);border-radius:999px;transition:width .35s}
+  .prog small{font-size:12px;color:var(--muted);white-space:nowrap}
+  .tools{display:flex;gap:6px;flex-wrap:wrap}
+  .ib{border:1px solid var(--line2);background:#fff;border-radius:10px;padding:7px 11px;font-size:12.5px;font-weight:600;color:var(--ink2);cursor:pointer;white-space:nowrap;text-decoration:none}
+  .ib:hover{border-color:var(--p);color:var(--p)} .ib.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .layout{max-width:1180px;margin:0 auto;padding:22px 20px 60px;display:grid;grid-template-columns:270px 1fr;gap:22px}
+  @media(max-width:900px){.layout{grid-template-columns:1fr;padding:14px 14px 40px}}
+  aside{position:sticky;top:66px;align-self:start;min-width:0} @media(max-width:900px){aside{position:static}}
+  @media(max-width:900px){.topbar .in{flex-wrap:wrap;padding:8px 14px}.prog{order:3;flex-basis:100%}.brand{flex:1}}
+  html,body{overflow-x:hidden}
+  .lesson{background:var(--navy);color:#fff;border-radius:var(--r);padding:18px 18px 16px;box-shadow:var(--shadow);background-image:radial-gradient(120% 90% at 100% 0%,rgba(109,140,255,.35),transparent 60%)}
+  .lesson .no{font-size:12px;letter-spacing:.12em;opacity:.8;font-weight:700}
+  .lesson h1{margin:4px 0 6px;font-size:21px;font-weight:800;line-height:1.3}
+  .lesson p{margin:0;font-size:12.5px;opacity:.85}
+  .goalbox{margin-top:10px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.55}
+  .goalbox b{color:#ffd48a}
+  .dl{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+  .dl a{flex:1;text-align:center;background:#fff;color:var(--navy);text-decoration:none;font-size:12px;font-weight:700;border-radius:9px;padding:7px 8px}
+  .steps{margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:8px;box-shadow:var(--shadow)}
+  .st{border-radius:12px;padding:8px 10px;cursor:pointer;display:flex;gap:10px;align-items:flex-start}
+  .st:hover{background:#f6f7fb}
+  .st .n{width:24px;height:24px;border-radius:8px;background:#eef0f5;color:var(--muted);font-weight:800;font-size:12px;display:grid;place-items:center;flex:none;margin-top:2px}
+  .st .t{font-size:13.5px;font-weight:700;color:var(--ink2);display:flex;flex-direction:column}
+  .st .t small{font-weight:500;color:var(--muted);font-size:11.5px}
+  .st.cur{background:var(--p-soft)} .st.cur .n{background:var(--p);color:#fff} .st.done .n{background:var(--ok-soft);color:var(--ok)}
+  .sub{display:none;flex-direction:column;gap:2px;margin:0 0 6px 42px} .st.cur + .sub{display:flex}
+  .sub button{border:0;background:none;text-align:left;font-size:12.5px;color:var(--muted);padding:3px 8px;border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:6px}
+  .sub button:hover{background:#fff;color:var(--p)} .sub button.cur{color:var(--p);font-weight:700;background:#fff}
+  .sub button i{width:6px;height:6px;border-radius:50%;background:var(--line2);flex:none} .sub button.done i{background:var(--ok)}
+  @media(max-width:900px){.steps{display:flex;overflow-x:auto;gap:4px;padding:6px}.st{flex:none;padding:6px 10px}.st .t small{display:none}.sub{display:none!important}.lesson .goalbox{display:none}}
+  .stage{min-width:0}
+  .screen{display:none;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);animation:in .28s ease}
+  .screen.cur{display:block} @keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .sh{padding:20px 26px 14px;border-bottom:1px solid var(--line);display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+  .sh .kicker{font-size:12px;font-weight:700;color:var(--p);letter-spacing:.04em;display:flex;gap:8px;align-items:center}
+  .sh .kicker .time{color:var(--acc);background:var(--acc-soft);border-radius:999px;padding:1px 9px;font-size:11.5px}
+  .sh h2{margin:4px 0 0;font-size:20px;font-weight:800;line-height:1.35;flex:1 1 100%}
+  .sh .ref{font-size:12.5px;color:var(--muted);flex:1 1 100%}
+  .sb{padding:18px 26px 22px} @media(max-width:600px){.sh,.sb{padding-left:16px;padding-right:16px}}
+  .why{font-size:13px;color:var(--ink2);background:#f7f8fc;border:1px solid var(--line);border-left:3px solid var(--p);border-radius:10px;padding:8px 12px;margin:0 0 14px}
+  .prompt{font-weight:700;margin:14px 0 6px;font-size:15px} .prompt:first-child{margin-top:0}
+  /* 교과서 읽기 */
+  .tb{background:#fffdf7;border:1px solid #f0e2bd;border-radius:12px;padding:12px 16px;margin:6px 0 12px;font-size:14.5px;line-height:1.8}
+  .tb .lab{display:inline-block;font-size:11px;font-weight:800;color:#fff;background:#b45309;border-radius:6px;padding:1px 8px;margin-right:6px;vertical-align:2px;letter-spacing:.04em}
+  .tb b{color:#8a4b06}
+  .tb .fig{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+  @media(max-width:700px){.tb .fig{grid-template-columns:1fr}}
+  .tb .fig div{background:#fff;border:1px solid #f0e2bd;border-radius:10px;padding:8px 10px;font-size:13px}
+  .tb .fig .arrow{font-family:ui-monospace,Consolas,monospace;background:#f7f2e4;border-radius:8px;padding:5px 8px;text-align:center;font-size:13px;margin-top:4px}
+  .tag{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:var(--ink2);border-radius:6px;padding:1px 7px;margin-right:6px;vertical-align:2px;white-space:nowrap}
+  .tag.tb{background:#111}.tag.lv1{background:var(--ok)}.tag.lv2{background:var(--acc)}.tag.lv3{background:var(--unsup)}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0}
+  input[type=text],input[type=number],select,textarea{font-family:inherit;font-size:14.5px;border:1.5px solid var(--line2);border-radius:10px;padding:9px 11px;background:#fff;color:var(--ink);transition:.15s}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--p);box-shadow:0 0 0 3px var(--p-soft)}
+  input.short{width:86px;text-align:center}
+  textarea{width:100%;min-height:86px;resize:vertical;line-height:1.6} textarea.s{min-height:58px}
+  .opt{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line2);border-radius:999px;padding:6px 14px;cursor:pointer;font-size:14px;background:#fff}
+  .opt:hover{border-color:var(--p)} .opt input{accent-color:var(--p)}
+  table{border-collapse:separate;border-spacing:0;width:100%;margin:8px 0;font-size:14.5px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:9px 10px;text-align:center;vertical-align:middle}
+  th:last-child,td:last-child{border-right:0} tr:last-child td{border-bottom:0}
+  th{background:#f6f7fb;font-weight:700;color:var(--ink2);font-size:13.5px}
+  td.l,th.l{text-align:left} td textarea{min-height:44px;font-size:13.5px} td input[type=text]{width:100%}
+  .pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;color:#fff}
+  .pill.sup{background:var(--sup)}.pill.unsup{background:var(--unsup)}.pill.rl{background:var(--rl)}
+  .ba{display:grid;grid-template-columns:1fr 1fr;gap:10px} @media(max-width:700px){.ba{grid-template-columns:1fr}}
+  .bab{border:1.5px dashed var(--line2);border-radius:12px;padding:10px 12px;background:#fcfcfe} .bab h4{margin:0 0 6px;font-size:13px;color:var(--muted)}
+  .hint{font-size:12.5px;color:var(--muted);margin-top:6px}
+  .btn{border:0;border-radius:10px;padding:9px 15px;font-weight:700;cursor:pointer;font-size:13.5px;transition:.15s;display:inline-flex;align-items:center;gap:6px}
+  .btn.p{background:var(--p);color:#fff} .btn.g{background:#eef0f5;color:var(--ink2)} .btn.line{background:#fff;border:1.5px solid var(--line2);color:var(--ink2)}
+  .btn:disabled{opacity:.45;cursor:not-allowed} .btn:not(:disabled):hover{filter:brightness(1.05);transform:translateY(-1px)}
+  .acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+  .fb{font-size:13.5px;margin-top:10px;padding:9px 12px;border-radius:10px;display:none}
+  .fb.ok{display:block;background:var(--ok-soft);color:var(--ok)} .fb.bad{display:block;background:var(--bad-soft);color:var(--bad)} .fb.info{display:block;background:var(--p-soft);color:var(--p)}
+  .model{display:none;background:#fffaf1;border:1px solid #ffe3b3;border-radius:12px;padding:12px 16px;font-size:14px;margin-top:12px;line-height:1.7}
+  .model.show{display:block} .model b{color:#b45309} .model .src{display:block;font-size:12px;color:#8a6d3b;margin-top:6px}
+  .kw{display:inline-block;background:#eef1fd;border:1px solid var(--p-line);border-radius:6px;padding:0 6px;font-size:12.5px;margin:2px} .kw.hit{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+  .selfchk td label{margin:0 6px;cursor:pointer}
+  .foot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 26px;border-top:1px solid var(--line);background:#fafbfd;border-radius:0 0 var(--r) var(--r)}
+  .foot .st-txt{font-size:12.5px;color:var(--muted)} .foot .st-txt b{color:var(--ok)} .nav{display:flex;gap:8px}
+  /* 링크 카드 */
+  .links{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+  .link{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;transition:.15s}
+  .link:hover{border-color:var(--p);box-shadow:0 10px 24px -12px rgba(52,83,216,.4);transform:translateY(-2px)}
+  .link .th{aspect-ratio:3/2;background:#eef0f5;overflow:hidden} .link .th img{width:100%;height:100%;object-fit:cover;display:block}
+  .link .bd{padding:10px 12px 12px}
+  .link .k{font-size:10.5px;font-weight:700;color:#fff;background:var(--muted);border-radius:6px;padding:1px 7px;margin-right:5px}
+  .link .k.v{background:#d13c3c}.link .k.t{background:var(--ok)}.link .k.s{background:var(--p)}.link .k.g{background:#111}.link .k.n{background:var(--acc)}.link .k.d{background:#6b4f2a}
+  .link .src{font-size:10.5px;color:var(--muted)}
+  .link b{display:block;font-size:14.5px;margin-top:4px;line-height:1.35}
+  .link p{margin:4px 0 0;font-size:12.5px;color:var(--muted);line-height:1.5}
+  .link .task{margin-top:7px;font-size:12.5px;color:var(--ink2);background:#f6f7fb;border-radius:8px;padding:6px 8px;line-height:1.5}
+  details.teacher{margin-top:14px} details.teacher summary{cursor:pointer;font-weight:700;color:#b45309;font-size:13.5px}
+  .ans{background:#fffaf1;border:1px solid #ffe3b3;border-radius:12px;padding:10px 14px;font-size:14px;margin-top:6px;line-height:1.7} .ans b{color:#b45309}
+  /* 반응형 보강 */
+  .topbar .in,.layout{max-width:1440px}
+  .fig>*,.part-h>div,.ba>*,.lab-b>*{min-width:0}
+  .tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0}
+  .tscroll>table{margin:0;min-width:100%}
+  img{max-width:100%;height:auto}
+  @media(max-width:1024px) and (min-width:901px){.layout{grid-template-columns:230px 1fr}}
+  @media(max-width:900px){.tools .ib{padding:6px 9px;font-size:12px}}
+  @media(max-width:600px){
+    body{font-size:15px}
+    .sh h2{font-size:19px;line-height:1.4}
+    input[type=text],input[type=number],select,textarea{font-size:16px}  /* iOS 확대 방지 */
+    input.short{width:60px;padding:8px 6px}
+    .blank-in{max-width:100%}
+    .tscroll>table{width:max-content;min-width:100%}
+    .tscroll td,.tscroll th{white-space:nowrap}
+    .tscroll td.l{white-space:normal;min-width:180px}
+    .opt{padding:8px 14px}
+    .row,.line{line-height:2.1}
+    .foot{position:sticky;bottom:0;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);z-index:5}
+    .foot .nav .btn{padding:12px 14px}
+    .links{grid-template-columns:1fr 1fr;gap:10px}
+    .tools .ib{flex:1 1 auto;text-align:center}
+  }
+  @media(max-width:420px){.links{grid-template-columns:1fr}}
+  .site-foot{max-width:1440px;margin:0 auto;padding:6px 20px 28px;text-align:center;color:var(--muted);font-size:12.5px;line-height:1.8}
+  .site-foot b{color:var(--ink2);font-size:13.5px}
+</style>
+<style>
+  .fig{display:grid;grid-template-columns:minmax(0,46%) 1fr;gap:18px;align-items:center;margin:4px 0 8px}
+  @media(max-width:760px){.fig{grid-template-columns:1fr}}
+  .fig img{width:100%;border-radius:14px;border:1px solid var(--line);display:block;background:#fff}
+  .wide{width:100%;border-radius:14px;border:1px solid var(--line);display:block;margin:2px 0 10px}
+  .cap{font-size:12px;color:var(--muted);margin-top:4px;text-align:center}
+  .blank-in{width:108px;text-align:center;border:0;border-bottom:2px solid var(--p);border-radius:0;padding:4px 2px;font-weight:700;color:var(--p);background:transparent}
+  .blank-in:focus{box-shadow:none;border-bottom-color:var(--acc)}
+  .line{font-size:15px;line-height:2.1}
+  .tb-lab{display:inline-block;font-size:11px;font-weight:800;color:#fff;background:#b45309;border-radius:6px;padding:1px 8px;margin-right:6px;vertical-align:2px}
+  .qr{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:center;background:#eef3fb;border:1px solid #cdd9f2;border-radius:16px;padding:16px}
+  @media(max-width:600px){.qr{grid-template-columns:1fr;text-align:center}}
+  .qr img{width:140px;height:140px;image-rendering:pixelated;background:#fff;border-radius:10px;padding:6px}
+  .go{display:inline-flex;gap:6px;align-items:center;background:var(--p);color:#fff;text-decoration:none;font-weight:700;border-radius:10px;padding:9px 14px;font-size:14px}
+  .three{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px}
+  @media(max-width:760px){.three{grid-template-columns:1fr}}
+  .three div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fbfbfe;font-size:14.5px;line-height:1.9}
+  .three b{display:block;margin-bottom:2px}
+
+  .part{padding:4px 0 22px;margin-bottom:18px;border-bottom:1px dashed var(--line2)}
+  .part:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+  .part-h{display:flex;gap:10px;align-items:center;margin:4px 0 12px}
+  .part-n{width:26px;height:26px;border-radius:50%;background:var(--p);color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center;flex:none}
+  .part-h b{display:block;font-size:16px}
+  .part-h small{display:block;font-size:12px;color:var(--muted)}
+
+  /* 왼쪽 박스 접기/펼치기 */
+  .rail-toggle{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:40;border:1px solid var(--line2);border-left:0;background:#fff;color:var(--ink2);
+    border-radius:0 12px 12px 0;padding:14px 7px;cursor:pointer;font-weight:700;font-size:12.5px;writing-mode:vertical-rl;letter-spacing:.08em;box-shadow:var(--shadow)}
+  .rail-toggle:hover{color:var(--p);border-color:var(--p)}
+  body.rail-off aside{display:none}
+  body.rail-off .layout{grid-template-columns:1fr}
+  @media(max-width:900px){.rail-toggle{display:none}}
+
+  .home{display:inline-flex;align-items:center;gap:6px;flex:none;text-decoration:none;background:var(--navy);color:#fff;border-radius:12px;padding:8px 12px 8px 10px;font-weight:700;font-size:13px;box-shadow:0 4px 12px -6px rgba(28,43,90,.6);transition:.15s}
+  .home:hover{background:var(--p);transform:translateY(-1px)}
+  @media(max-width:600px){.home span{display:none}.home{padding:8px}}
+  .lab{margin-top:14px;border:1px solid #cdd9f2;background:#f6f9ff;border-radius:16px;padding:14px 16px}
+  .lab-h{font-weight:800;color:var(--navy);margin-bottom:10px}.lab-h small{font-weight:400;color:var(--muted);margin-left:8px}
+  .lab-b{display:grid;grid-template-columns:260px 1fr;gap:18px;align-items:center}
+  @media(max-width:600px){.lab-b{grid-template-columns:1fr}}
+  #labSvg{width:100%;max-width:260px;background:#fff;border-radius:12px;border:1px solid var(--line)}
+  .lab-c{display:flex;flex-direction:column;gap:10px;font-size:14.5px}.lab-c label{display:flex;align-items:center;gap:10px}
+  .lab-c input[type=range]{flex:1;accent-color:var(--p)}.lab-c b{min-width:34px;text-align:right}
+  .lab-c select{font:inherit;padding:4px 8px;border-radius:8px;border:1px solid var(--line2)}
+  .lab-msg{background:#fff;border:1px dashed var(--line2);border-radius:10px;padding:8px 12px;font-size:14px}.lab-msg.ok{border-color:#1f9d6a;color:#137a52;background:#eefaf3}
+  .lab-note{font-size:12.5px;color:var(--muted);margin:8px 0 0}
+  table.tt td,table.tt th{padding:6px 4px}
+  .cv3{display:grid;grid-template-columns:1fr 1.25fr 1.25fr;gap:26px;margin:6px 0 4px;position:relative}
+  .cvb{border-radius:14px;padding:12px 14px;font-size:13.5px;line-height:1.6;position:relative}
+  .cvb h5{margin:-24px auto 8px;width:max-content;background:#fff;border:1.5px solid currentColor;border-radius:999px;padding:2px 16px;font-size:13.5px}
+  .cvb p{margin:0 0 6px}
+  .cvb.f{background:#f1f7e4;color:#4a6b1e}.cvb.k{background:#e7f3fb;color:#1f5f8b}.cvb.r{background:#fbeaf1;color:#9a2d5b}
+  .cvb p{color:var(--ink)}
+  .cvb:not(:last-child)::after{content:"➜";position:absolute;right:-21px;top:45%;color:#6cc4c9;font-size:18px}
+  @media(max-width:760px){.cv3{grid-template-columns:1fr;gap:30px}.cvb:not(:last-child)::after{content:"⬇";right:auto;left:50%;top:auto;bottom:-26px}}
+  /* 28차시 */
+  .tt td,.tt th{padding:4px 7px;text-align:center}
+  .cellin{width:64px;text-align:center;font:italic 15px 'Times New Roman',serif;padding:2px 0}
+  .dual{display:flex;gap:10px;flex-wrap:wrap}
+  .dual canvas{width:300px;max-width:100%;border:1px solid #ccd;border-radius:10px;background:#fff}
+  .cvbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 8px}
+  .cvexp{color:#1c2b5a;min-height:22px;margin:6px 0;overflow-x:auto}
+  .sel{font-size:14px;padding:3px 4px}
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="mathAll()"></script>
+<script>function mathAll(el){if(window.renderMathInElement)renderMathInElement(el||document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false});}</script>
+<style>.katex{font-size:1.08em}</style>
+<!-- 넓은 화면 시작 -->
+<style>
+  @media(min-width:1500px){.topbar .in,.layout,.site-foot{max-width:1720px}.links{grid-template-columns:repeat(auto-fill,minmax(max(200px,calc((100% - 48px)/5)),1fr))}}
+  @media(max-width:1100px){.topnav{display:none!important}}
+  /* 노트북·넓은 화면에서 글씨가 작다는 요청(2026-09-26): 페이지 전체를 약 3단계 확대 */
+  @media(min-width:1024px){body{zoom:1.25}}
+  @media(min-width:1440px){body{zoom:1.35}}
+  @media(min-width:1900px){body{zoom:1.5}}
+</style>
+<!-- 넓은 화면 끝 -->
+</head>
+
+<body>
+
+<div class="topbar"><div class="in">
+  <a class="home" href="index.html" title="메인으로" aria-label="메인으로"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg><span>메인</span></a>
+  <div class="brand"><a href="index.html">인공지능 수학 · 차시별 학습 활동지</a><strong>28차시 손실함수와 최적인 추세선</strong></div>
+<!-- 위 차시 이동 시작 --><span class="topnav" style="display:flex;gap:6px"><a href="lesson27.html" title="27차시 손실함수의 뜻" style="padding:4px 9px;border:1px solid var(--line,#dde3ee);border-radius:8px;text-decoration:none;color:inherit;font-size:13px;white-space:nowrap">◀ 27차시</a><a href="lesson29.html" title="29차시 경사하강법과 함수의 극한" style="padding:4px 9px;border:1px solid var(--line,#dde3ee);border-radius:8px;text-decoration:none;color:inherit;font-size:13px;white-space:nowrap">29차시 ▶</a></span><!-- 위 차시 이동 끝 -->
+  <div class="prog"><div class="bar"><i id="barFill"></i></div><small id="progTxt">0 / 0</small></div>
+  <div class="tools">
+    <a class="ib" href="../28차시_손실함수와_최적인_추세선_학생활동지.pdf" target="_blank">🖨 학생 활동지 PDF(A4 2쪽)</a>
+    <a class="ib" href="../28차시_손실함수와_최적인_추세선_학생활동지.hwpx" download>📄 한글 파일(HWPX)</a>
+    <button class="ib" onclick="saveAll()">💾 저장</button>
+    <button class="ib" onclick="clearAll()" title="모든 답안 지우기">↺</button>
+  </div>
+</div></div>
+
+<button class="rail-toggle" id="railBtn" onclick="toggleRail()" title="왼쪽 박스 접기/펼치기">◀ 왼쪽 메뉴 접기</button>
+<div class="layout">
+<aside>
+  <div class="lesson" onclick="if(!event.target.closest('a'))toggleRail()" style="cursor:pointer" title="누르면 왼쪽 박스를 접습니다">
+    <div class="no">Ⅳ. 예측과 최적화 › 2. 최적화 › 1. 손실함수</div>
+    <h1>28차시 · 손실함수와 최적인 추세선</h1>
+    <p>씨마스 교과서 156~161쪽 · 지도서 Ⅳ-2-1 · 성취기준 [12인수04-03]</p>
+    <div class="goalbox"><b>활동 목표</b> 손실함수를 구하고, 손실함수의 값이 최소일 때의 최적인 추세선을 찾을 수 있다. <span style="opacity:.75">(지도서 지도 목표 재구성)</span></div>
+    <div class="dl"><a href="../28차시_손실함수와_최적인_추세선_학생활동지.pdf" target="_blank">활동지 PDF</a><a href="../28차시_손실함수와_최적인_추세선_학생활동지.hwpx" download>한글 HWPX</a></div>
+  </div>
+  <nav class="steps" id="stepNav"></nav>
+</aside>
+
+<div class="stage" id="stage">
+
+<!-- ① -->
+<article class="screen" data-step="1" data-stitle="마중 퀴즈" data-time="5분" data-title="복습 · 선수 학습 · 생각 열기" data-need="before">
+  <div class="sh"><div class="kicker">① 마중 퀴즈 <span class="time">5분</span></div>
+    <h2>가장 좋은 \(a\)는 어떻게 찾을까?</h2><div class="ref">27차시 복습(교과서 155쪽) · 152쪽 알고 있는 내용 · 교과서 158쪽</div></div>
+  <div class="sb">
+    <div class="line"><b>[27차시 복습]</b> 추세선 \(f(x)=ax\)의 오차의 제곱의 평균으로 정의한 함수: <input class="blank-in" id="r1" style="width:70px" data-min="2">, 기호 <input class="blank-in" id="r2" style="width:50px" data-min="1"></div>
+    <div class="line"><b>[152쪽 알고 있는 내용]</b> 이차함수 \(y=2x^2-4x+3\)의 꼭짓점의 좌표 <input class="blank-in" id="r3" style="width:70px" data-min="3">, 최솟값 <input class="blank-in" id="r4" style="width:40px" data-min="1"></div>
+    <div class="acts"><button class="btn p" onclick="chk1()">확인</button></div><div class="fb" id="fb1"></div>
+    <div class="fig" style="margin-top:14px">
+      <div><img src="assets/lesson28/photo_history.jpg" alt="르장드르 캐리커처" style="max-width:200px;margin:0 auto">
+        <div class="cap">▲ 르장드르(1752~1833)<br><span style="font-size:11px">J.-L. Boilly 그림, <a href="https://commons.wikimedia.org/wiki/File:Legendre.jpg" target="_blank" rel="noopener">위키미디어 공용</a>(퍼블릭 도메인)</span></div></div>
+      <div><p class="prompt"><span class="tb-lab">교과서 158쪽</span>손실함수가 최소가 되는 추세선이 데이터의 특징을 가장 잘 반영해요.</p>
+        <p style="margin:0 0 8px">(교사 보충) 1805년 르장드르는 혜성의 궤도를 계산하며 ‘오차의 제곱의 합을 가장 작게 하는 방법(최소제곱법)’을 처음 책으로 발표했어요.</p>
+        <p class="prompt">손실함수 \(L(a)\)가 이차함수라면, 가장 좋은 \(a\)는 어떻게 찾을 수 있을까? <small style="font-weight:400;color:var(--muted)">(내 생각 — ④에서 다시 봅니다)</small></p>
+        <textarea id="before" placeholder="지금 아는 만큼 써 보자."></textarea></div>
+    </div>
+  </div>
+</article>
+
+<!-- ② -->
+<article class="screen" data-step="2" data-stitle="교과서 활동 ➊" data-time="15분" data-title="교과서 156~158쪽" data-need="p3,p4,p5,p6,o3,o4,o5,o6,k1,k2,k3,k4,b1,b2,b3,think,m1,m2,m3,m4">
+  <div class="sh"><div class="kicker">② 교과서 활동 ➊ <span class="time">15분</span></div>
+    <h2>손실함수와 최적인 추세선</h2><div class="ref">교과서 156쪽 손실함수 구하기 → 157쪽 함께 하기 1·생각해 보기 → 158쪽 최적인 추세선 · 웹 손실함수 탐색기</div></div>
+  <div class="sb">
+    <div class="part"><div class="part-h"><span class="part-n">1</span><div><b>154쪽 데이터의 손실함수</b><small>교과서 156쪽</small></div></div>
+      <div style="overflow-x:auto"><table class="tt"><tr><th>\(x\)</th><td>\(2\)</td><td>\(3\)</td><td>\(3\)</td><td>\(4\)</td><td>\(5\)</td><td>\(5\)</td></tr>
+        <tr><th>\(y\)</th><td>\(3\)</td><td>\(4\)</td><td>\(8\)</td><td>\(7\)</td><td>\(9\)</td><td>\(10\)</td></tr>
+        <tr><th>\(f(x)\)</th><td>\(2a\)</td><td>\(3a\)</td><td><input class="cellin" id="p3" data-min="2"></td><td><input class="cellin" id="p4" data-min="2"></td><td><input class="cellin" id="p5" data-min="2"></td><td><input class="cellin" id="p6" data-min="2"></td></tr>
+        <tr><th>\(y-f(x)\)</th><td>\(3-2a\)</td><td>\(4-3a\)</td><td><input class="cellin" id="o3" data-min="3"></td><td><input class="cellin" id="o4" data-min="3"></td><td><input class="cellin" id="o5" data-min="3"></td><td><input class="cellin" id="o6" data-min="3"></td></tr></table></div>
+      <p style="margin:6px 0;overflow-x:auto">\(L(a)=\frac{(3-2a)^2+(4-3a)^2+\cdots+(10-5a)^2}{6}=\frac{88a^2-330a+319}{6}\)</p>
+      <div class="line">→ \(L(a)\)는 \(a\)에 대한 <input class="blank-in" id="k1" style="width:50px" data-min="2">함수이고, 손실함수의 값이 <input class="blank-in" id="k2" style="width:40px" data-min="1">수록 예측값과 실제 측정값의 차이가 전체적으로 작다.</div>
+      <div class="line"><span class="tb-lab">156쪽 지식 Plus</span>손실을 비용으로 해석하여 <input class="blank-in" id="k3" style="width:40px" data-min="2">함수, 최소화해야 할 목적이라는 뜻으로 <input class="blank-in" id="k4" style="width:40px" data-min="2">함수라고도 한다.</div>
+    </div>
+    <div class="part"><div class="part-h"><span class="part-n">2</span><div><b>전기 버스의 충전 용량과 주행 거리</b><small>교과서 157쪽 함께 하기 1</small></div></div>
+      <div class="fig">
+        <div><img src="assets/lesson28/fig_bus.jpg" alt="충전 중인 전기 버스"></div>
+        <div><table class="tt"><tr><th>\(x\)(kWh)</th><td>\(10\)</td><td>\(20\)</td><td>\(30\)</td><td>\(40\)</td></tr><tr><th>\(y\)(km)</th><td>\(10\)</td><td>\(30\)</td><td>\(40\)</td><td>\(60\)</td></tr></table>
+          <p style="margin:6px 0;overflow-x:auto">(1) \(L(a)=\frac{(10-10a)^2+(30-20a)^2+(40-30a)^2+(60-40a)^2}{4}=50(\)<input class="blank-in" id="b1" style="width:120px" data-min="5">\()\)</p>
+          <div class="line">(2) \(L(1)=\) <input class="blank-in" id="b2" style="width:50px" data-min="1">, \(L(2)=\) <input class="blank-in" id="b3" style="width:50px" data-min="1"> → 더 잘 반영하는 추세선 <label class="opt"><input type="radio" name="bb" value="1">\(f_1(x)=x\)</label><label class="opt"><input type="radio" name="bb" value="2">\(f_2(x)=2x\)</label></div></div>
+      </div>
+      <p class="prompt" style="margin-top:10px"><span class="tb-lab">157쪽 생각해 보기</span>① 인공지능의 학습에서 손실함수를 활용하는 이유는? ② 손실함수와 추세선이 자료의 특징을 잘 반영하는 정도에는 어떠한 관계가 있을까?</p>
+      <textarea class="s" id="think"></textarea>
+      <div class="acts"><button class="btn g" data-need="think" data-model="mTh" onclick="reveal(this)">예시 답안과 비교</button></div>
+      <div class="model" id="mTh">① 손실함수의 값은 예측값과 실제 측정값 사이의 차이인 오차들을 하나로 나타낸 지표이므로, 이 값으로 예측 모델의 성능을 평가하고 개선해 나가는 과정 전반을 인공지능의 빠르고 정확한 계산으로 진행할 수 있다. ② 손실함수의 값이 작을수록 추세선이 데이터의 특징과 경향성을 더욱 잘 반영한다고 판단할 수 있다.<span class="src">지도서 231쪽 생각해 보기 예시 답안</span></div>
+    </div>
+    <div class="part"><div class="part-h"><span class="part-n">3</span><div><b>최적인 추세선</b><small>교과서 158~159쪽</small></div></div>
+      <img src="assets/lesson28/fig_loss.jpg" alt="손실함수 L(a)의 그래프와 추세선 y=ax의 그래프" style="max-width:560px;width:100%">
+      <p style="margin:6px 0">\(L(a)=\frac{44}{3}\left(a-\frac{15}{8}\right)^2+\frac{77}{48}\)</p>
+      <div class="line">\(L(a)\)는 \(a=\) <input class="blank-in" id="m1" style="width:50px" data-min="1">일 때 최소, 최솟값 <input class="blank-in" id="m2" style="width:50px" data-min="1">, 최적인 추세선 \(f(x)=\) <input class="blank-in" id="m3" style="width:70px" data-min="2"></div>
+      <div class="line">손실함수 \(L\)이 최소가 되도록 \(a\)의 값을 조절해 나가는 과정을 <input class="blank-in" id="m4" style="width:50px" data-min="2">라 한다.</div>
+      <div class="acts"><button class="btn p" onclick="chkA()">확인</button></div><div class="fb" id="fbA"></div>
+    </div>
+    <div class="part"><div class="part-h"><span class="part-n">4</span><div><b>웹 손실함수 탐색기 — \(a\)를 움직여 \(L(a)\)가 가장 작은 곳 찾기</b><small>지도서 232쪽 지도 TIP: \(a\)를 조절하며 \(L(a)\)의 값과 추세선을 함께 관찰</small></div></div>
+      <div class="cvbar"><select class="sel" id="ldD" onchange="ldLoad()"><option value="0">154쪽 교차로</option><option value="1">157쪽 전기 버스</option><option value="2">159쪽 걷기</option><option value="3">160쪽 급식</option></select>
+        \(a\) <input type="range" id="ldA" oninput="ldDraw()"> <b id="ldAv"></b> <button class="btn" onclick="ldBest()">최소 찾기</button></div>
+      <div class="dual"><canvas id="ldS" width="300" height="240"></canvas><canvas id="ldL" width="300" height="240"></canvas></div>
+      <div id="ldOut" class="cvexp" style="font-size:14px"></div>
+    </div>
+  </div>
+</article>
+
+<!-- ③ -->
+<article class="screen" data-step="3" data-stitle="교과서 활동 ➋" data-time="10분" data-title="교과서 159~161쪽 · 직접 해 보기" data-need="w1,w2,w3,g1,g2,g3,qr1">
+  <div class="sh"><div class="kicker">③ 교과서 활동 ➋ <span class="time">10분</span></div>
+    <h2>최적인 추세선 구하기와 탐구 활동</h2><div class="ref">교과서 159쪽 함께 하기 2 → 160~161쪽 탐구 활동(급식 데이터의 손실함수) → 직접 해 보기(QR)</div></div>
+  <div class="sb">
+    <div class="part"><div class="part-h"><span class="part-n">1</span><div><b>걸어서 이동한 거리</b><small>교과서 159쪽 함께 하기 2</small></div></div>
+      <div class="fig">
+        <div><img src="assets/lesson28/fig_walk.jpg" alt="스마트워치로 걸은 거리를 재는 학생들"></div>
+        <div><table class="tt"><tr><th>\(x\)(초)</th><td>\(1\)</td><td>\(1\)</td><td>\(2\)</td></tr><tr><th>\(y\)(m)</th><td>\(1\)</td><td>\(2\)</td><td>\(3\)</td></tr></table>
+          <p style="margin:6px 0">\(L(a)=\frac{(1-a)^2+(2-a)^2+(3-2a)^2}{3}=2a^2-6a+\frac{14}{3}\)</p>
+          <div class="line">\(L(a)=2\left(a-\right.\)<input class="blank-in" id="w1" style="width:40px" data-min="1">\(\left.\right)^2+\)<input class="blank-in" id="w2" style="width:40px" data-min="1"> → 최적인 추세선의 기울기 \(a=\) <input class="blank-in" id="w3" style="width:40px" data-min="1"></div></div>
+      </div>
+    </div>
+    <div class="part"><div class="part-h"><span class="part-n">2</span><div><b>급식 참여 인원수와 잔반량</b><small>교과서 160~161쪽 탐구 활동 — 위 탐색기에서 ‘160쪽 급식’을 골라 확인해 보세요</small></div></div>
+      <div class="fig">
+        <div><img src="assets/lesson28/fig_meal.jpg" alt="급식실에서 잔반의 무게를 재는 학생들"></div>
+        <div><p style="margin:0 0 6px">어느 고등학교 2학년 학생의 급식 참여 인원수 \(X\)명과 잔반량 \(Y\)kg 데이터 15개로 \(a=0.05,\ 0.06,\ \cdots,\ 0.19\)에 대한 손실함수의 값을 스프레드시트로 구했어요.</p>
+          <img src="assets/lesson28/fig_meal_loss.jpg" alt="a에 따른 급식 데이터의 손실함수 L(a) 그래프" style="max-width:360px">
+          <div class="line">\(a=\) <input class="blank-in" id="g1" style="width:50px" data-min="1">일 때 \(L(a)\approx1.55\)로 최소 → 최적의 추세선 \(f(x)=\) <input class="blank-in" id="g2" style="width:70px" data-min="2"></div>
+          <div class="line">0.13 근처의 값(0.120, 0.121, …)을 더 촘촘히 넣으면 <input class="blank-in" id="g3" style="width:220px" data-min="5"></div>
+          <div class="acts"><button class="btn p" onclick="chkB()">확인</button></div><div class="fb" id="fbB"></div></div>
+      </div>
+    </div>
+    <div class="part"><div class="part-h"><span class="part-n">3</span><div><b>▶ 직접 해 보기 — 스프레드시트로 급식 데이터의 손실함수 구하기</b><small>구글 스프레드시트 · 교과서 160~161쪽 따라 하기</small></div></div>
+      <div class="qr">
+        <img src="assets/lesson28/qr_sheets.png" alt="구글 스프레드시트 새 시트 QR 코드">
+        <div><p style="margin:0 0 8px">QR로 새 시트를 열어(구글 계정 로그인) A~D열에 \(X\), \(Y\), \(a\), \(L(a)\)를 입력하고 D2 셀에 아래 식을 붙여 넣은 뒤 D16까지 복사하고 차트를 그려 보자.</p>
+          <p style="margin:0 0 8px;font-family:monospace;font-size:12.5px;background:#f6f7fb;padding:6px 8px;border-radius:8px;overflow-x:auto">=ARRAYFORMULA(AVERAGE(($B$2:$B$16-$C2*$A$2:$A$16)^2))</p>
+          <a class="go" href="https://sheets.new" target="_blank" rel="noopener">새 스프레드시트 열기 ↗</a></div>
+      </div>
+      <p class="prompt" style="margin-top:12px">내 스프레드시트에서 \(L(a)\)가 가장 작은 \(a\)는? 스스로 하기처럼 내 데이터로 해 본다면 어떤 두 변량을 고를까?</p>
+      <textarea class="s" id="qr1"></textarea>
+      <div class="acts"><button class="btn g" data-need="qr1" data-model="mQr" onclick="reveal(this)">예시 답안과 비교</button></div>
+      <div class="model" id="mQr">\(a=0.13\)일 때 \(L(0.13)\approx1.55\)로 가장 작았다. \(0.120,\ 0.121,\ \cdots,\ 0.134\)처럼 더 촘촘히 넣으면 \(a\approx0.129\) 근처에서 최소가 되어 더 정확한 최적의 \(a\)를 알 수 있다. 내 데이터로는 ‘하루 공부 시간과 수학 점수’처럼 한 변량이 늘면 다른 변량도 비례해 늘 것 같은 두 변량을 고르겠다.(교사 보충 예시)<span class="src">교과서 161쪽 · 지도서 234쪽 지도상의 유의점</span></div>
+    </div>
+  </div>
+</article>
+
+<!-- ④ -->
+<article class="screen" data-step="4" data-stitle="핵심 질문" data-time="10분" data-title="왜 최소일 때 최적일까?" data-need="core">
+  <div class="sh"><div class="kicker">④ 핵심 질문 <span class="time">10분</span></div>
+    <h2>손실함수 \(L(a)\)가 최소일 때의 추세선이 왜 최적인 추세선일까?</h2><div class="ref">교과서 156~159쪽 · 인공지능이 손실함수로 학습하는 과정과 연결하여 설명하고 ①의 내 생각과 비교해 보자</div></div>
+  <div class="sb">
+    <div class="ba"><div class="bab"><h4>수업 전 내 생각 (①)</h4><div id="beforeCopy" style="font-size:14px;min-height:60px;white-space:pre-wrap"></div></div>
+      <div class="bab"><h4>손실함수와 학습으로</h4><textarea id="core" style="min-height:110px"></textarea></div></div>
+    <div class="acts"><button class="btn g" data-need="core" data-model="mQ" onclick="reveal(this)">예시 답안과 비교</button></div>
+    <div class="model" id="mQ">손실함수 \(L(a)\)는 추세선 \(f(x)=ax\)로 구한 오차의 제곱의 평균이므로 그 값이 작을수록 예측값과 실제 측정값의 차이가 전체적으로 작다. 따라서 \(L(a)\)가 최소가 되는 \(a\)에서 추세선이 데이터의 특징을 가장 잘 반영한다. \(L(a)\)는 \(a\)에 대한 이차함수이므로 완전제곱식으로 고쳐 꼭짓점에서 최솟값을 찾을 수 있다(154쪽 데이터에서 \(a=\frac{15}{8}\)). 인공지능은 추세선과 손실함수를 정의한 뒤 손실함수가 최소가 되도록 \(a\)의 값을 조절해 나가는데, 이 과정이 최적화이다. 핵심 낱말: <span class="kw" data-w="오차|차이">오차가 가장 작음</span><span class="kw" data-w="이차함수|꼭짓점|완전제곱">이차함수의 최솟값</span><span class="kw" data-w="조절|바꾸|변화">\(a\)의 값을 조절</span><span class="kw" data-w="최적화">최적화</span><span class="src">교과서 156·158~159쪽 · 지도서 232쪽 Q&amp;A</span></div>
+  </div>
+</article>
+
+<!-- ⑤ -->
+<article class="screen" data-step="5" data-stitle="형성 평가·자기 점검" data-time="10분" data-title="기초 · 기본 · 발전 · 자기 점검" data-need="">
+  <div class="sh"><div class="kicker">⑤ 수준별 형성 평가 <span class="time">10분</span></div>
+    <h2>수준별 형성 평가 / 자기 점검</h2><div class="ref">기초 교과서 159쪽 변형 · 기본 157쪽 확인하기 1 · 발전 159쪽 확인하기 2</div></div>
+  <div class="sb">
+    <p class="prompt"><span class="tag lv1">기초</span>\(L(a)=3(a-2)^2+5\)일 때 최적인 추세선과 손실함수의 최솟값은?</p>
+    <div class="line">\(f(x)=\) <input class="blank-in" id="f1" style="width:60px" data-min="2">, 최솟값 <input class="blank-in" id="f2" style="width:40px" data-min="1"></div>
+    <p class="prompt"><span class="tag lv2">기본</span>[157쪽 확인하기 1] 세 점 \((1,\ 3),\ (2,\ 5),\ (3,\ 10)\)과 두 추세선 \(f_1(x)=2x,\ f_2(x)=\frac{5}{2}x\)</p>
+    <div class="line">\(L(2)=\) <input class="blank-in" id="g1b" style="width:50px" data-min="1">, \(L\left(\frac{5}{2}\right)=\) <input class="blank-in" id="g2b" style="width:50px" data-min="1"> → 더 잘 반영하는 추세선 <label class="opt"><input type="radio" name="g3b" value="1">\(f_1\)</label><label class="opt"><input type="radio" name="g3b" value="2">\(f_2\)</label></div>
+    <p class="prompt"><span class="tag lv3">발전</span>[159쪽 확인하기 2] 추세선 \(f(x)=ax\)에 대한 손실함수가 \(L(a)=a^2+pa+q\)이고 최적인 추세선이 \(f(x)=3x\)일 때, \(L(1)-L(-1)\)의 값은? (\(p,\ q\)는 상수)</p>
+    <div class="line"><input type="number" class="short" id="h1" data-min="1"></div>
+    <div class="acts"><button class="btn p" onclick="chkF()">확인</button></div><div class="fb" id="fbF"></div>
+    <table class="selfchk" style="margin-top:14px"><tr><th class="l">자기 점검</th><th style="width:170px">○ / △ / ×</th></tr>
+      <tr><td class="l">데이터로 손실함수 \(L(a)\)를 구할 수 있다.</td><td><label><input type="radio" name="sc1" value="3">○</label><label><input type="radio" name="sc1" value="2">△</label><label><input type="radio" name="sc1" value="1">×</label></td></tr>
+      <tr><td class="l">손실함수의 값을 비교하여 더 좋은 추세선을 판정할 수 있다.</td><td><label><input type="radio" name="sc2" value="3">○</label><label><input type="radio" name="sc2" value="2">△</label><label><input type="radio" name="sc2" value="1">×</label></td></tr>
+      <tr><td class="l">손실함수가 최소일 때의 최적인 추세선을 구할 수 있다.</td><td><label><input type="radio" name="sc3" value="3">○</label><label><input type="radio" name="sc3" value="2">△</label><label><input type="radio" name="sc3" value="1">×</label></td></tr></table>
+  </div>
+</article>
+
+<!-- ⑥ -->
+<article class="screen" data-step="6" data-stitle="활동 관련 자료 링크" data-time="" data-title="탐구 과제가 있는 자료" data-need="">
+  <div class="sh"><div class="kicker">⑥ 활동 관련 자료 링크</div>
+    <h2>보고 나서 답할 질문이 있는 자료</h2><div class="ref">📘 교과서 · 🧪 조작 활동 · 📘 읽기 자료 · 🐙 AI_MATH(대전대신고 하진수) — 자료마다 <u>탐구 과제</u>가 붙어 있습니다.</div></div>
+  <div class="sb">
+    <div class="links">
+      <a class="link" href="textbook.html?p=156" target="_blank" rel="noopener"><div class="th"><img src="assets/thumbs/L28_tb156.jpg" alt="교과서 156쪽"></div><div class="bd"><span class="k s">교과서</span><span class="src">씨마스 교과서 156~161쪽</span><b>손실함수와 최적인 추세선, 탐구 활동</b><p>교과서 156쪽이 바로 열립니다. 아래로 스크롤하면 161쪽 스스로 하기까지 이어져요.</p><div class="task">과제: 158쪽 QR의 지오지브라 화면에서 \(a\)를 바꾸며 \(L(a)\)가 가장 작은 \(a\) 찾기</div></div></a>
+      <a class="link" href="https://sheets.new" target="_blank" rel="noopener"><div class="th"><img src="assets/thumbs/L28_01.jpg" alt=""></div><div class="bd"><span class="k t">조작 활동 · QR</span><span class="src">구글 스프레드시트 (구글 계정 로그인)</span><b>새 스프레드시트</b><p>교과서 160쪽 함수식으로 \(a\)에 따른 \(L(a)\)를 계산하고 차트를 그린다.</p><div class="task">과제: \(a\)를 \(0.120\)부터 \(0.001\)씩 늘려 가장 작은 \(L(a)\)를 찾기</div></div></a>
+      <a class="link" href="https://hajinsu9951.github.io/AI_MATH/#optim" target="_blank" rel="noopener"><div class="th"><img src="assets/thumbs/L28_02.jpg" alt=""></div><div class="bd"><span class="k g">웹 교재</span><span class="src">AI_MATH · 대전대신고 하진수</span><b>「손실함수 \(L(a)\)로 최적 추세선 찾기」</b><p>\(L(a)\)의 최솟값을 구해 가장 잘 맞는 직선을 찾는다.</p><div class="task">과제: \(L(a)\)를 완전제곱식으로 고쳐 최적인 \(a\)를 구하는 과정 쓰기</div></div></a>
+      <a class="link" href="https://developers.google.com/machine-learning/crash-course/linear-regression/loss?hl=ko" target="_blank" rel="noopener"><div class="th"><img src="assets/thumbs/L28_03.jpg" alt=""></div><div class="bd"><span class="k d">읽기 자료</span><span class="src">Google 머신러닝 단기집중과정</span><b>선형 회귀: 손실</b><p>손실의 뜻과 평균 제곱 오차(MSE) 같은 손실함수의 종류.</p><div class="task">과제: MSE와 MAE(평균 절대 오차)가 어떻게 다른지 한 문장으로 쓰기</div></div></a>
+      <a class="link" href="https://gwondalhyeon.github.io/math-webapps/artificial-intelligence-math/%EA%B2%BD%EC%82%AC%ED%95%98%EA%B0%95%EB%B2%95(y=ax).html" target="_blank" rel="noopener"><div class="th"><img src="assets/thumbs/L28_11.jpg" alt=""></div><div class="bd"><span class="k t">조작 활동</span><span class="src">패들렛 공유 · 인공지능수학 웹앱 (권달현)</span><b>경사하강법 시각화 — y = ax</b><p>자료점을 입력하면 추세선 y = ax, 손실함수 L(a)의 그래프, 현재 a의 위치를 한 화면에서 함께 보여 줍니다.</p><div class="task">과제: 교과서 157~159쪽의 자료를 입력해 L(a)의 그래프를 보고, L(a)가 최소가 되는 a의 값과 그때의 추세선이 최적인 추세선인 까닭을 설명해 보자.</div></div></a>
+    </div>
+  </div>
+</article>
+
+</div></div>
+
+<!-- 차시 이동 시작 -->
+<nav aria-label="차시 이동" style="max-width:1100px;margin:18px auto 0;padding:0 16px;display:flex;gap:10px;flex-wrap:wrap"><a href="lesson27.html" style="display:flex;flex-direction:column;gap:2px;padding:10px 14px;border:1px solid var(--line,#dde3ee);border-radius:10px;background:var(--card,#fff);text-decoration:none;color:inherit;min-width:0;flex:1"><small style="color:var(--muted,#667)">◀ 이전 차시</small><b>27차시 · 손실함수의 뜻</b></a><a href="index.html" style="display:flex;flex-direction:column;gap:2px;padding:10px 14px;border:1px solid var(--line,#dde3ee);border-radius:10px;background:var(--card,#fff);text-decoration:none;color:inherit;min-width:0;flex:1;flex:0 0 auto;align-items:center;justify-content:center"><b>☰ 전체 차시</b></a><a href="lesson29.html" style="display:flex;flex-direction:column;gap:2px;padding:10px 14px;border:1px solid var(--line,#dde3ee);border-radius:10px;background:var(--card,#fff);text-decoration:none;color:inherit;min-width:0;flex:1;text-align:right"><small style="color:var(--muted,#667)">다음 차시 ▶</small><b>29차시 · 경사하강법과 함수의 극한</b></a></nav>
+<!-- 차시 이동 끝 -->
+<!-- 자료 출처 시작 -->
+<section style="max-width:1100px;margin:18px auto 0;padding:0 16px"><details style="border:1px solid var(--line,#dde3ee);border-radius:10px;padding:10px 14px;background:var(--card,#fff)"><summary style="cursor:pointer;font-weight:700">📎 자료 출처</summary><ul style="margin:8px 0 2px;padding-left:20px;font-size:13px;line-height:1.7"><li><b>활동 내용·문제</b>: 씨마스 『인공지능 수학』(2022 개정) 교과서 156~161쪽 · 교사용 지도서 Ⅳ-2-1. 각 활동 앞의 [교과서 ○쪽], [지도서 ○쪽] 표시가 그 활동의 출처예요. ‘변형’은 교과서 문제의 수나 조건을 바꾼 것, ‘교사 보충’은 교과서·지도서 밖에서 교사가 더한 자료예요.</li><li>photo_history.jpg: Adrien-Marie Legendre, Julien-Léopold Boilly 캐리커처(1820) — 퍼블릭 도메인 — <a href="https://commons.wikimedia.org/wiki/File:Legendre.jpg" target="_blank" rel="noopener">위키미디어 공용</a></li><li>fig_bus.jpg, fig_meal.jpg, fig_walk.jpg: 생성형 AI(Higgsfield) 삽화(1~9차시와 같은 평면 삽화 양식)</li><li>fig_loss.jpg, fig_meal_loss.jpg: 교과서 158·160~161쪽 데이터로 matplotlib 작성</li><li>qr_sheets.png: 구글 스프레드시트 새 시트(sheets.new) 주소</li><li>card.jpg(메인 화면 차시 카드 그림): 생성형 AI(Higgsfield) 삽화(1~9차시와 같은 평면 삽화 양식)</li><li>⑥ 활동 관련 자료: 각 카드에 적힌 기관·제작자의 자료이며, 카드의 썸네일은 자료 내용을 알아보기 쉽도록 생성형 AI(Higgsfield)로 만든 그림이에요.</li></ul></details></section>
+<!-- 자료 출처 끝 -->
+<footer class="site-foot">『인공지능 수학』(씨마스, 2022 개정) · 차시별 학습 활동지<br><b>제작: 대전대신고 교사 하진수</b></footer>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+function fb(id,ok,msg){const e=$('#'+id);e.className='fb '+(ok===true?'ok':ok===false?'bad':'info');e.textContent=msg;mathAll(e);}
+function radio(n){const r=document.querySelector(`input[name="${n}"]:checked`);return r?r.value:null;}
+function num(id){const v=$('#'+id).value.trim();return v===''?null:Number(v);}
+function norm(s){return (s||'').replace(/\s/g,'');}
+const minOf=id=>Number(($('#'+id).dataset.min)||8);
+const filled=id=>($('#'+id).value||'').trim().length>=minOf(id);
+const screens=$$('.screen');let cur=0;
+const stepMeta={};screens.forEach((s,i)=>{const st=s.dataset.step;if(!stepMeta[st])stepMeta[st]={title:s.dataset.stitle,time:s.dataset.time,idx:[]};stepMeta[st].idx.push(i);});
+function isDone(i){const need=(screens[i].dataset.need||'').split(',').filter(Boolean);return need.length>0&&need.every(filled);}
+function buildNav(){const nav=$('#stepNav');nav.innerHTML='';Object.keys(stepMeta).forEach(st=>{const m=stepMeta[st];const d=document.createElement('div');d.className='st';d.dataset.step=st;d.innerHTML=`<div class="n">${st}</div><div class="t">${m.title}<small>${m.idx.length>1?m.idx.length+'개 활동':''}${m.idx.length>1&&m.time?' · ':''}${m.time||''}</small></div>`;d.onclick=()=>go(m.idx[0]);nav.appendChild(d);const sub=document.createElement('div');sub.className='sub';m.idx.forEach(i=>{const b=document.createElement('button');b.dataset.i=i;b.innerHTML=`<i></i>${screens[i].dataset.title}`;b.onclick=e=>{e.stopPropagation();go(i);};sub.appendChild(b);});nav.appendChild(sub);});}
+function stats(){const st=screens[cur].dataset.step;$$('#stepNav .st').forEach(d=>{const m=stepMeta[d.dataset.step];d.classList.toggle('cur',d.dataset.step===st);d.classList.toggle('done',m.idx.every(i=>isDone(i)||!screens[i].dataset.need));});$$('#stepNav .sub button').forEach(b=>{const i=Number(b.dataset.i);b.classList.toggle('cur',i===cur);b.classList.toggle('done',isDone(i));});const doneN=screens.filter((s,i)=>isDone(i)).length,needN=screens.filter(s=>s.dataset.need).length;$('#barFill').style.width=(needN?doneN/needN*100:0)+'%';$('#progTxt').textContent=`${doneN} / ${needN} 활동 완료`;const f=screens[cur].querySelector('.foot .st-txt');if(f)f.innerHTML=`${cur+1} / ${screens.length} ${screens[cur].dataset.need?(isDone(cur)?'<b>✔ 이 활동을 마쳤습니다</b>':'· 빈칸과 생각을 채우면 완료로 표시됩니다'):''}`;}
+function render(){screens.forEach((s,i)=>{s.classList.toggle('cur',i===cur);if(!s.querySelector('.foot')){const f=document.createElement('div');f.className='foot';f.innerHTML=`<div class="st-txt"></div><div class="nav"><button class="btn line" onclick="go(${i-1})" ${i===0?'disabled':''}>← 이전</button><button class="btn p" onclick="go(${i+1})" ${i===screens.length-1?'disabled':''}>다음 활동 →</button></div>`;s.appendChild(f);}});stats();window.scrollTo({top:0,behavior:'smooth'});syncBefore();try{localStorage.setItem('aimath_l28_cur',cur);}catch(e){}}
+function go(i){if(i<0||i>=screens.length)return;cur=i;render();}
+document.addEventListener('keydown',e=>{if(['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName))return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1);});
+function reveal(btn){const need=(btn.dataset.need||'').split(',').filter(Boolean);const empty=need.filter(id=>!filled(id));if(empty.length){alert('먼저 자신의 생각을 쓴 뒤 예시 답안을 볼 수 있어요.');$('#'+empty[0]).focus();return;}const m=$('#'+btn.dataset.model);m.classList.add('show');btn.textContent='예시 답안 보는 중';m.querySelectorAll('.kw').forEach(k=>{const re=new RegExp(k.dataset.w);const txt=need.map(id=>$('#'+id).value).join(' ');k.classList.toggle('hit',re.test(txt));});}
+function refreshGates(){$$('button[data-need]').forEach(b=>{const ok=b.dataset.need.split(',').every(filled);b.disabled=!ok;b.title=ok?'':'자신의 생각을 먼저 쓰면 열립니다';});}
+let t;document.addEventListener('input',()=>{refreshGates();clearTimeout(t);t=setTimeout(stats,250);});
+let teacher=false;function toggleTeacher(){teacher=!teacher;$$('.model').forEach(m=>m.classList.toggle('show',teacher));$$('details.teacher').forEach(d=>d.open=teacher);$('#tBtn').classList.toggle('on',teacher);$('#tBtn').textContent=teacher?'🔒 교사용 닫기':'🔑 교사용';}
+const has=(id,re)=>re.test(norm($('#'+id).value));
+// ── 차시 채점 시작
+function fr(id){const s=norm($('#'+id).value).replace(/[−–]/g,'-');let m;if((m=s.match(/^(-?\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/)))return +m[1]/+m[2];return s===''?NaN:+s;}
+const near=(id,v,e)=>Math.abs(fr(id)-v)<(e||1e-6);
+const ex=(id,re)=>re.test(norm($('#'+id).value).replace(/[−–]/g,'-').replace(/[\*×]/g,'').replace(/²/g,'^2'));
+function axes(c,x0,x1,y0,y1,L,B){const W=c.width,H=c.height,R=10,T=10;return {X:x=>L+(W-L-R)*(x-x0)/(x1-x0),Y:y=>H-B-(H-B-T)*(y-y0)/(y1-y0),W,H};}
+// ── 손실함수 탐색기 (교과서 154·157·159·160쪽 데이터)
+const LD=[{n:'154쪽 교차로',x:[2,3,3,4,5,5],y:[3,4,8,7,9,10],a:[0.5,3.2,0.01]},
+  {n:'157쪽 전기 버스',x:[10,20,30,40],y:[10,30,40,60],a:[0.5,2.5,0.01]},
+  {n:'159쪽 걷기',x:[1,1,2],y:[1,2,3],a:[0,3,0.01]},
+  {n:'160쪽 급식',x:[198,195,196,198,191,196,195,193,189,197,195,195,195,196,192],y:[25.1,24.9,24.7,26.3,22.5,27.5,26.6,24.5,24.1,25.0,24.6,27.5,24.9,25.1,22.9],a:[0.05,0.19,0.001]}];
+const Lf=(D,a)=>D.x.reduce((s,x,i)=>s+(D.y[i]-a*x)**2,0)/D.x.length;
+function ldLoad(){const D=LD[+$('#ldD').value],r=$('#ldA');r.min=D.a[0];r.max=D.a[1];r.step=D.a[2];r.value=(D.a[0]+D.a[1])/2;ldDraw();}
+function ldBest(){const D=LD[+$('#ldD').value],sxy=D.x.reduce((s,x,i)=>s+x*D.y[i],0),sxx=D.x.reduce((s,x)=>s+x*x,0);$('#ldA').value=sxy/sxx;ldDraw(sxy/sxx);}
+function ldDraw(exact){const D=LD[+$('#ldD').value],a=exact!==undefined?exact:+$('#ldA').value;$('#ldAv').textContent=a.toFixed(D.a[2]<0.01?3:2);
+  const c=$('#ldS'),g=c.getContext('2d'),xmax=Math.max(...D.x)*1.15,ymax=Math.max(...D.y)*1.25,xmin=D.n.includes('급식')?185:0,ymin=D.n.includes('급식')?20:0,A=axes(c,xmin,xmax,ymin,ymax,30,20);
+  g.clearRect(0,0,A.W,A.H);g.strokeStyle='#ccd';g.strokeRect(A.X(xmin),A.Y(ymax),A.X(xmax)-A.X(xmin),A.Y(ymin)-A.Y(ymax));
+  g.strokeStyle='#d62728';g.lineWidth=1.8;g.beginPath();g.moveTo(A.X(xmin),A.Y(a*xmin));g.lineTo(A.X(xmax),A.Y(a*xmax));g.stroke();g.lineWidth=1;
+  g.strokeStyle='#e0621b';g.setLineDash([3,3]);D.x.forEach((x,i)=>{g.beginPath();g.moveTo(A.X(x),A.Y(D.y[i]));g.lineTo(A.X(x),A.Y(a*x));g.stroke();});g.setLineDash([]);
+  g.fillStyle='#111';D.x.forEach((x,i)=>{g.beginPath();g.arc(A.X(x),A.Y(D.y[i]),3.5,0,7);g.fill();});g.font='12px serif';g.fillStyle='#d62728';g.fillText('y = '+a.toFixed(3)+'x',A.X(xmin)+6,16);
+  const c2=$('#ldL'),h=c2.getContext('2d'),N=120,as=Array.from({length:N+1},(_,k)=>D.a[0]+(D.a[1]-D.a[0])*k/N),ls=as.map(v=>Lf(D,v)),lm=Math.max(...ls),B=axes(c2,D.a[0],D.a[1],0,lm*1.05,30,20);
+  h.clearRect(0,0,B.W,B.H);h.strokeStyle='#ccd';h.strokeRect(B.X(D.a[0]),B.Y(lm*1.05),B.X(D.a[1])-B.X(D.a[0]),B.Y(0)-B.Y(lm*1.05));
+  h.strokeStyle='#1c2b5a';h.lineWidth=1.6;h.beginPath();as.forEach((v,k)=>{k?h.lineTo(B.X(v),B.Y(ls[k])):h.moveTo(B.X(v),B.Y(ls[k]));});h.stroke();h.lineWidth=1;
+  const L=Lf(D,a);h.fillStyle='#d62728';h.beginPath();h.arc(B.X(a),B.Y(L),5,0,7);h.fill();h.font='12px serif';h.fillText('L(a)',B.X(D.a[0])+6,16);
+  $('#ldOut').innerHTML=D.n+' · \\(a='+a.toFixed(D.a[2]<0.01?3:2)+'\\)일 때 \\(L(a)\\approx'+L.toFixed(4)+'\\)'+(exact!==undefined?' — <b>이때가 최소</b>(\\(a=\\frac{\\sum xy}{\\sum x^2}\\) 로 계산)':' (왼쪽: 추세선과 오차, 오른쪽: 손실함수의 그래프)');mathAll($('#ldOut'));}
+ldLoad();
+function chk1(){const ok=has('r1',/손실/)&&ex('r2',/^L\(a\)$/i)&&ex('r3',/^\(?1,1\)?$/)&&near('r4',1);fb('fb1',ok,ok?'정답! 이차함수는 꼭짓점에서 최솟값을 가져요 — \\(y=2(x-1)^2+1\\)':'\\(y=2x^2-4x+3=2(x-1)^2+1\\)로 고쳐 보세요.');}
+function chkA(){const ok1=ex('p3',/^3a$/)&&ex('p4',/^4a$/)&&ex('p5',/^5a$/)&&ex('p6',/^5a$/)&&ex('o3',/^8-3a$/)&&ex('o4',/^7-4a$/)&&ex('o5',/^9-5a$/)&&ex('o6',/^10-5a$/),
+  ok2=has('k1',/이차/)&&has('k2',/작/)&&has('k3',/비용/)&&has('k4',/목적/),ok3=ex('b1',/^15a\^?2-43a\+31$/)&&near('b2',150)&&near('b3',250)&&radio('bb')==='1',
+  ok4=near('m1',15/8)&&near('m2',77/48)&&ex('m3',/^(15\/8|1\.875)x$/)&&has('m4',/최적화/);
+  fb('fbA',ok1&&ok2&&ok3&&ok4,(ok1?'표 ✔ ':'표: 예측값은 \\(ax\\), 오차는 \\(y-ax\\)예요. ')+(ok2?'✔ 이차함수·비용함수·목적함수 ':'교과서 156쪽 본문과 지식 Plus를 확인해요. ')+(ok3?'함께 하기 1 ✔ \\(L(1)=150\\lt L(2)=250\\) ':'함께 하기 1: \\(100\\{(1-a)^2+(3-2a)^2+(4-3a)^2+(6-4a)^2\\}\\div4\\)를 정리해요(\\(15a^2-43a+31\\) 꼴). ')+(ok4?'최적 추세선 ✔ \\(y=\\frac{15}{8}x\\)':'158쪽: 꼭짓점 \\(\\left(\\frac{15}{8},\\ \\frac{77}{48}\\right)\\)을 읽어요.'));}
+function chkB(){const ok1=near('w1',1.5)&&near('w2',1/6)&&near('w3',1.5),ok2=near('g1',0.13)&&ex('g2',/^0\.13x$/)&&has('g3',/정확|정밀|자세|0\.12/);
+  fb('fbB',ok1&&ok2,(ok1?'함께 하기 2 ✔ \\(L(a)=2\\left(a-\\frac{3}{2}\\right)^2+\\frac{1}{6}\\), \\(a=\\frac{3}{2}\\) ':'함께 하기 2: \\(2a^2-6a+\\frac{14}{3}=2\\left(a-\\frac{3}{2}\\right)^2+\\cdots\\) ')+(ok2?'탐구 ✔ \\(f(x)=0.13x\\), 촘촘히 넣으면 더 정확한 \\(a\\)(약 \\(0.129\\))':'탐구: 그래프의 가장 낮은 점의 \\(a\\)예요. 촘촘히 넣으면 더 정확한 \\(a\\)를 알 수 있어요.'));}
+function chkF(){const ok1=ex('f1',/^2x$/)&&near('f2',5),ok2=near('g1b',6)&&near('g2b',13/6)&&radio('g3b')==='2',ok3=num('h1')===-12;
+  fb('fbF',ok1&&ok2&&ok3,(ok1?'기초 ✔ ':'기초: \\(a=2\\)일 때 최소, 최솟값 \\(5\\). ')+(ok2?'기본 ✔ \\(\\frac{13}{6}<6\\) → \\(f_2\\) ':'기본: \\(L(2)=\\frac{1^2+1^2+4^2}{3}\\), \\(L\\left(\\frac{5}{2}\\right)=\\frac{0.5^2+0^2+2.5^2}{3}\\). ')+(ok3?'발전 ✔ \\(a=3\\)에서 최소이므로 \\(p=-6\\), \\(L(1)-L(-1)=2p=-12\\)':'발전: \\(L(a)=a^2+pa+q\\)가 \\(a=3\\)에서 최소 → \\(-\\frac{p}{2}=3\\).'));}
+// ── 차시 채점 끝
+function syncBefore(){const b=$('#beforeCopy');if(b)b.textContent=$('#before').value||'(①에서 쓴 내 생각이 여기에 보여요)';}
+$('#before').addEventListener('input',syncBefore);
+const FIELDS=()=>$$('input[type=text],input[type=number],input.blank-in,select,textarea');
+function saveAll(){const o={};FIELDS().forEach(e=>{if(e.id)o[e.id]=e.value;});$$('input[type=radio]:checked').forEach(r=>o['r:'+r.name]=r.value);try{localStorage.setItem('aimath_l28',JSON.stringify(o));alert('저장했습니다. 같은 브라우저에서 다시 열면 복원됩니다.');}catch(e){alert('이 환경에서는 브라우저 저장을 사용할 수 없습니다.');}}
+function loadAll(){try{const o=JSON.parse(localStorage.getItem('aimath_l28')||'null');if(!o)return;FIELDS().forEach(e=>{if(e.id&&o[e.id]!=null)e.value=o[e.id];});Object.keys(o).filter(k=>k.startsWith('r:')).forEach(k=>{const r=document.querySelector(`input[name="${k.slice(2)}"][value="${o[k]}"]`);if(r)r.checked=true;});}catch(e){}}
+function clearAll(){if(!confirm('모든 답안을 지울까요?'))return;try{localStorage.removeItem('aimath_l28');localStorage.removeItem('aimath_l28_cur');}catch(e){}location.reload();}
+document.querySelectorAll('.sb table').forEach(t=>{if(t.parentElement.classList.contains('tscroll'))return;const w=document.createElement('div');w.className='tscroll';t.parentNode.insertBefore(w,t);w.appendChild(t);});loadAll();buildNav();refreshGates();try{const c=Number(localStorage.getItem('aimath_l28_cur'));if(c>=0&&c<screens.length)cur=c;}catch(e){}render();
+function toggleRail(force){const off=force!==undefined?force:!document.body.classList.contains('rail-off');document.body.classList.toggle('rail-off',off);$('#railBtn').textContent=off?'▶ 왼쪽 메뉴 펼치기':'◀ 왼쪽 메뉴 접기';try{localStorage.setItem('aimath_rail_off',off?'1':'0');}catch(e){}}
+try{if(localStorage.getItem('aimath_rail_off')==='1')toggleRail(true);}catch(e){}
+</script>
+<!-- 자동 저장·답안 내려받기 시작 -->
+<script>
+/* 자동 저장 + 답안 내려받기 (2026-09-26 사용자 요청)
+   - 입력할 때마다 같은 브라우저에 자동 저장(기존 저장 키 그대로 사용 → 예전에 저장한 답도 이어서 복원)
+   - '💾 저장' 버튼 → '📄 답안 내려받기': 입력한 답을 A4 답안지로 정리해 새 창에 열고, 인쇄 창에서 'PDF로 저장'
+   add_credits.py가 각 차시 페이지 맨 끝에 넣는다. */
+(function () {
+  if (typeof FIELDS !== 'function') return;
+  var KEY = null;
+  try { KEY = (String(window.saveAll).match(/setItem\('([^']+)'/) || [])[1]; } catch (e) {}
+  if (!KEY) return;
+  var STU = 'aimath_student';
+
+  function silentSave() {
+    var o = {};
+    FIELDS().forEach(function (e) { if (e.id) o[e.id] = e.value; });
+    document.querySelectorAll('input[type=radio]:checked').forEach(function (r) { o['r:' + r.name] = r.value; });
+    try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {}
+  }
+  var t = null;
+  function later() { clearTimeout(t); t = setTimeout(silentSave, 400); }
+  document.addEventListener('input', later, true);
+  document.addEventListener('change', later, true);
+  window.addEventListener('pagehide', silentSave);
+  window.addEventListener('beforeunload', silentSave);
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  function fieldsOf(root) { return root.querySelectorAll('input, select, textarea'); }
+
+  function buildScreen(sc) {
+    var orig = fieldsOf(sc);
+    var has = Array.prototype.some.call(orig, function (e) { return e.type !== 'button' && e.type !== 'range' && e.type !== 'hidden'; });
+    if (!has) return '';
+    var cl = sc.cloneNode(true);
+    var cf = fieldsOf(cl);
+    for (var i = 0; i < orig.length; i++) {
+      var o = orig[i], c = cf[i];
+      if (!c) continue;
+      var tag = o.tagName.toLowerCase(), type = (o.type || '').toLowerCase();
+      if (type === 'radio' || type === 'checkbox') {
+        var lab = c.closest('label');
+        if (lab) { lab.classList.add(o.checked ? 'pick' : 'nopick'); if (o.checked) lab.insertAdjacentHTML('afterbegin', '✔ '); }
+        c.remove();
+      } else if (type === 'range' || type === 'button' || type === 'hidden' || type === 'file') {
+        c.remove();
+      } else if (tag === 'textarea') {
+        var d = document.createElement('div'); d.className = 'box';
+        d.textContent = o.value.trim() ? o.value : '(쓰지 않음)'; if (!o.value.trim()) d.classList.add('empty');
+        c.replaceWith(d);
+      } else if (tag === 'select') {
+        var s = document.createElement('span'); s.className = 'ans';
+        s.textContent = o.selectedIndex >= 0 && o.value ? o.options[o.selectedIndex].text : '(선택 안 함)';
+        c.replaceWith(s);
+      } else {
+        var sp = document.createElement('span'); sp.className = 'ans' + (o.value.trim() ? '' : ' empty');
+        sp.textContent = o.value.trim() ? o.value : '　　';
+        c.replaceWith(sp);
+      }
+    }
+    cl.querySelectorAll('details, .model, .acts, .fb, button, script, style, img, canvas, video, iframe, .links, .cvbar, .fq, .cap, .kicker .time').forEach(function (e) { e.remove(); });
+    cl.querySelectorAll('svg').forEach(function (e) { if (!e.closest('.katex')) e.remove(); });
+    var kick = cl.querySelector('.kicker'); var h2 = cl.querySelector('h2');
+    var head = '<div class="sh2"><b>' + esc(kick ? kick.textContent.trim() : '') + '</b> ' + esc(h2 ? h2.textContent.trim() : '') + '</div>';
+    var sh = cl.querySelector('.sh'); if (sh) sh.remove();
+    return '<section>' + head + cl.innerHTML + '</section>';
+  }
+
+  window.exportAnswers = function () {
+    silentSave();
+    var title = (document.querySelector('h1') || {}).textContent || document.title;
+    var stu = {}; try { stu = JSON.parse(localStorage.getItem(STU) || '{}'); } catch (e) {}
+    var body = Array.prototype.map.call(document.querySelectorAll('article.screen'), buildScreen).join('');
+    var now = new Date(); var date = now.getFullYear() + '. ' + (now.getMonth() + 1) + '. ' + now.getDate() + '.';
+    var css = 'body{font-family:Pretendard,"Noto Sans KR","Malgun Gothic",sans-serif;color:#1c2437;margin:0;padding:18px 22px;font-size:12.5px;line-height:1.55}'
+      + '.top{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 18px;border-bottom:2px solid #1c2b5a;padding-bottom:8px;margin-bottom:10px}'
+      + '.top h1{font-size:17px;margin:0;flex:1 1 100%}.top label{font-size:12.5px}.top input{font:inherit;border:0;border-bottom:1px solid #889;width:110px;padding:1px 4px}'
+      + '.bar{margin:0 0 12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.bar button{font:inherit;font-weight:700;padding:7px 14px;border-radius:8px;border:1px solid #3453d8;background:#3453d8;color:#fff;cursor:pointer}.bar small{color:#667}'
+      + 'section{border:1px solid #d8deea;border-radius:8px;padding:8px 12px;margin:0 0 10px;break-inside:avoid-page}.sh2{font-size:13.5px;color:#1c2b5a;margin:0 0 6px;border-bottom:1px dashed #cfd6e4;padding-bottom:4px}'
+      + '.ref,.src{display:none}.ans{display:inline-block;min-width:34px;padding:0 5px;margin:0 2px;border-bottom:1.5px solid #3453d8;color:#1d3fbf;font-weight:700}.ans.empty{border-bottom-color:#b8bfcc}'
+      + '.box{border:1px solid #c9d2e3;border-radius:6px;padding:6px 8px;margin:4px 0 8px;white-space:pre-wrap;min-height:24px;color:#1d3fbf}.box.empty{color:#99a}'
+      + 'label.nopick{color:#9aa3b5}label.pick{font-weight:700;color:#1d3fbf}table{border-collapse:collapse;margin:4px 0}td,th{border:1px solid #cfd6e4;padding:2px 6px}'
+      + 'p{margin:3px 0}.line{margin:4px 0}.tag,.tb-lab,.part-n{font-weight:700;margin-right:4px}.part-h small{display:none}.foot{color:#667;font-size:11px;margin-top:8px}'
+      + '@media print{.bar{display:none}body{padding:0}@page{size:A4;margin:12mm}}';
+    var html = '<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>' + esc(title) + ' 답안</title>'
+      + '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"><style>' + css + '</style></head><body>'
+      + '<div class="top"><h1>' + esc(title) + ' · 답안</h1><label>학번 <input id="sid" value="' + esc(stu.id || '') + '"></label><label>이름 <input id="snm" value="' + esc(stu.name || '') + '"></label><span>' + date + '</span></div>'
+      + '<div class="bar"><button onclick="window.print()">🖨 PDF로 저장 / 인쇄</button><small>인쇄 창의 ‘대상’에서 <b>PDF로 저장</b>을 고르면 파일로 받을 수 있어요. 학번·이름을 먼저 적어 주세요.</small></div>'
+      + body + '<div class="foot">『인공지능 수학』(씨마스) 차시별 학습 활동지 · 웹 활동지에서 내려받은 답안</div>'
+      + '<script>["sid","snm"].forEach(function(id){document.getElementById(id).addEventListener("input",function(){try{localStorage.setItem("' + STU + '",JSON.stringify({id:document.getElementById("sid").value,name:document.getElementById("snm").value}));}catch(e){}});});<\/script>'
+      + '</body></html>';
+    var w = window.open('', '_blank');
+    if (w) { w.document.open(); w.document.write(html); w.document.close(); return; }
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
+    a.download = title.replace(/[\\/:*?"<>|]/g, '').replace(/\s+/g, '_') + '_답안.html';
+    document.body.appendChild(a); a.click(); a.remove();
+  };
+  window.saveAll = window.exportAnswers;
+  document.querySelectorAll('[onclick="saveAll()"]').forEach(function (b) {
+    b.textContent = '📄 답안 내려받기';
+    b.title = '입력한 답은 자동 저장됩니다. 누르면 답안을 한 장으로 정리해 PDF로 저장할 수 있어요.';
+  });
+})();
+</script>
+<!-- 자동 저장·답안 내려받기 끝 -->
+</body>
+</html>

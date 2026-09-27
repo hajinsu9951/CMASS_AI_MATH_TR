@@ -1,0 +1,6 @@
+12차시 이미지 출처
+- fig_friends.jpg: Higgsfield(gpt_image_2_5) 생성 삽화 (지도서 147쪽 보충 자료 '토끼·강아지·여우' 장면)
+- fig_cos.jpg: 교과서 75쪽 그림을 matplotlib로 다시 그림
+- qr_review.png: AI_MATH 13차시 「실생활 프로젝트 — 리뷰 분석과 추천」(대전대신고 하진수) 주소
+
+- card.jpg(메인 화면 차시 카드 그림): Higgsfield(gpt_image_2_5) 생성 삽화(1~9차시와 같은 평면 삽화 양식)

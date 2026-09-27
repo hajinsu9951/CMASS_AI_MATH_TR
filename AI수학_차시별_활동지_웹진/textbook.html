@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>교과서 쪽 보기 | 인공지능 수학 차시별 학습 활동지</title>
+<meta name="description" content="씨마스 『인공지능 수학』 교과서의 해당 쪽을 휴대폰·패드·컴퓨터에서 바로 봅니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{--ink:#16181d;--muted:#7a8194;--line:#e6e8ee;--bg:#eef0f5;--navy:#1c2b5a;--p:#3453d8}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Pretendard,"Noto Sans KR","Malgun Gothic",sans-serif;color:var(--ink);background:var(--bg)}
+  .bar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .bar .in{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:8px 14px;flex-wrap:wrap}
+  .home,.b{display:inline-flex;align-items:center;gap:6px;text-decoration:none;border-radius:12px;font-weight:700;font-size:14px;padding:8px 12px;border:0;cursor:pointer;font-family:inherit}
+  .home{background:var(--navy);color:#fff}
+  .b{background:#fff;border:1.5px solid var(--line);color:var(--ink)}
+  .b:hover{border-color:var(--p);color:var(--p)} .b:disabled{opacity:.4;cursor:default}
+  .t{flex:1;min-width:140px;font-weight:800;color:var(--navy)} .t small{display:block;font-weight:500;color:var(--muted);font-size:12px}
+  .pg{display:flex;align-items:center;gap:6px}
+  .pg select{font:inherit;font-size:15px;padding:6px 8px;border-radius:10px;border:1.5px solid var(--line)}
+  main{max-width:1100px;margin:0 auto;padding:14px 10px 40px}
+  .page{background:#fff;border-radius:10px;box-shadow:0 10px 30px -16px rgba(20,25,50,.35);overflow:hidden;aspect-ratio:1270/1654;margin:0 0 14px;position:relative;scroll-margin-top:64px}
+  .page img{display:block;width:100%;height:auto}
+  .page .pn{position:absolute;right:10px;bottom:8px;background:rgba(28,43,90,.8);color:#fff;font-size:12px;font-weight:700;border-radius:8px;padding:3px 8px}
+  .z1 main{max-width:1100px} .z2 main{max-width:1600px} .z0 main{max-width:720px}
+  .note{color:var(--muted);font-size:12.5px;text-align:center;margin-top:12px}
+  .note a{color:var(--p)}
+  .miss{padding:40px 20px;text-align:center;color:var(--muted)}
+  @media(max-width:600px){.home span,.zoom{display:none}.b{padding:8px 10px}main{padding:10px 6px 30px}}
+</style>
+<script src="assets/textbook/pages.js"></script>
+</head>
+<body class="z1">
+<div class="bar"><div class="in">
+  <a class="home" href="index.html" title="메인으로"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg><span>메인</span></a>
+  <button class="b" onclick="if(history.length>1)history.back();else if(document.referrer)location.href=document.referrer;else location.href='index.html'" title="활동지로 돌아가기">← 활동지</button>
+  <div class="t">씨마스 『인공지능 수학』 교과서<small id="sub"></small></div>
+  <div class="pg"><button class="b" id="prev" onclick="go(-1)" aria-label="이전 쪽">‹</button>
+    <select id="sel" onchange="show(+this.value,true)" aria-label="쪽 고르기"></select>
+    <button class="b" id="next" onclick="go(1)" aria-label="다음 쪽">›</button></div>
+  <div class="pg zoom"><button class="b" onclick="zoom(-1)" aria-label="작게">－</button><button class="b" onclick="zoom(1)" aria-label="크게">＋</button></div>
+</div></div>
+<main>
+  <div id="pages"></div>
+  <p class="note">휴대폰·패드에서는 두 손가락으로 벌려 확대하세요. 아래로 스크롤하면 다음 쪽이 이어서 나옵니다. ← → 키로도 쪽을 넘길 수 있습니다.<br>
+    전체 교과서 PDF(45MB)는 <a href="../%28%EC%9B%B9%EC%A0%84%EC%8B%9C%EB%B3%B8%29%20%EC%9D%B8%EA%B3%B5%EC%A7%80%EB%8A%A5%20%EC%88%98%ED%95%99_%EC%9B%90%EB%AC%B8.pdf">여기</a>에서 받을 수 있습니다.<br><b style="color:#3c4150">제작: 대전대신고 교사 하진수</b></p>
+</main>
+<script>
+const P=window.TB_PAGES||[];let cur=0,z=1,lock=0;
+const q=new URLSearchParams(location.search);
+const box=document.getElementById('pages'),f3=p=>String(p).padStart(3,'0');
+// 모든 쪽을 세로로 이어 붙임 — 화면 가까이 온 쪽만 이미지를 불러온다(아래로 스크롤하면 다음 쪽)
+box.innerHTML=P.length?P.map(p=>`<div class="page" id="p${p}" data-p="${p}"><span class="pn">${p}쪽</span></div>`).join(''):'<div class="miss">교과서 쪽 이미지가 없습니다.</div>';
+const load=el=>{if(!el||el.dataset.ok)return;el.dataset.ok=1;el.insertAdjacentHTML('afterbegin',`<img src="assets/textbook/p${f3(el.dataset.p)}.jpg" alt="교과서 ${el.dataset.p}쪽">`);};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){load(e.target);load(e.target.nextElementSibling);}}),{rootMargin:'800px 0px'});
+box.querySelectorAll('.page').forEach(el=>io.observe(el));
+function mark(i){if(i<0||i===cur&&document.getElementById('sel').value==P[i])return;cur=i;const p=P[cur];
+  document.getElementById('sel').value=p;document.getElementById('sub').textContent=p+'쪽';document.title='교과서 '+p+'쪽 | 인공지능 수학';
+  document.getElementById('prev').disabled=cur<=0;document.getElementById('next').disabled=cur>=P.length-1;
+  history.replaceState(null,'','?p='+p);}
+function show(n,smooth){const i=Math.max(0,P.indexOf(n));const el=document.getElementById('p'+P[i]);if(!el)return;
+  load(el);load(el.nextElementSibling);lock=Date.now();mark(i);el.scrollIntoView({behavior:smooth?'smooth':'auto',block:'start'});}
+function go(d){if(P[cur+d]!==undefined)show(P[cur+d],true);}
+function zoom(d){const p=P[cur];z=Math.max(0,Math.min(2,z+d));document.body.className='z'+z;show(p);}
+// 스크롤 위치로 지금 보는 쪽을 찾음(화면 위에서 1/3 지점에 걸친 쪽)
+let tk=0;window.addEventListener('scroll',()=>{if(tk)return;tk=requestAnimationFrame(()=>{tk=0;if(Date.now()-lock<700)return;
+  const y=innerHeight/3;const els=box.children;let lo=0,hi=els.length-1;
+  while(lo<hi){const m=(lo+hi+1)>>1;if(els[m].getBoundingClientRect().top<=y)lo=m;else hi=m-1;}mark(lo);});},{passive:true});
+document.getElementById('sel').innerHTML=P.map(p=>`<option value="${p}">${p}쪽</option>`).join('');
+document.addEventListener('keydown',e=>{if(e.target.tagName==='SELECT')return;if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1);});
+// 휴대폰에서 좌우로 밀어 넘기기
+let sx=null,sy=null;document.addEventListener('touchstart',e=>{if(e.touches.length===1){sx=e.touches[0].clientX;sy=e.touches[0].clientY;}else sx=null;},{passive:true});
+document.addEventListener('touchend',e=>{if(sx===null||window.visualViewport&&visualViewport.scale>1.05)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5)go(dx<0?1:-1);sx=null;},{passive:true});
+cur=-1;show(+q.get('p')||P[0]);
+</script>
+</body>
+</html>

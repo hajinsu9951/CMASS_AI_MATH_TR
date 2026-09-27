@@ -1,0 +1,7 @@
+11차시 이미지 출처
+- photo_history.jpg: Paul Jaccard (1933), Franz Schmelhaus, ETH-Bibliothek Zürich — CC BY-SA 4.0
+  https://commons.wikimedia.org/wiki/File:ETH-BIB-Jaccard,_Paul_(1868-1944)-Portr_00152.tif
+- fig_venn.jpg, fig_euclid.jpg: 교과서 71쪽·73쪽 그림을 matplotlib로 다시 그림
+- qr_sim.png: AI_MATH 11차시 「얼마나 비슷한가」(대전대신고 하진수) 주소
+
+- card.jpg(메인 화면 차시 카드 그림): Higgsfield(gpt_image_2_5) 생성 삽화(1~9차시와 같은 평면 삽화 양식)

@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>30차시 이차함수의 미분계수 | 인공지능 수학 차시별 학습 활동지</title>
+<meta name="description" content="씨마스 『인공지능 수학』 Ⅳ-2-2 이차함수의 미분계수(교과서 165~166쪽) 30차시 학습 활동지 — 접선의 기울기, 함께 하기 2, f′(t)=2at+b, 손실함수의 미분계수">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{
+    --ink:#16181d; --ink2:#3c4150; --muted:#7a8194; --line:#e6e8ee; --line2:#d3d7e0;
+    --bg:#f3f4f8; --card:#fff; --navy:#1c2b5a; --p:#3453d8; --p-soft:#eef1fd; --p-line:#c7d0f7;
+    --acc:#ff6b2c; --acc-soft:#fff2ea; --ok:#178a4c; --ok-soft:#e7f6ee; --bad:#d13c3c; --bad-soft:#fdeeee;
+    --sup:#3453d8; --unsup:#7c3aed; --rl:#e0621b; --r:16px; --shadow:0 1px 2px rgba(20,25,50,.04),0 8px 24px -12px rgba(20,25,50,.18);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Pretendard,"Noto Sans KR","Malgun Gothic",sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;font-size:15.5px;-webkit-font-smoothing:antialiased}
+  a{color:var(--p)} button{font-family:inherit}
+  .topbar{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+  .topbar .in{max-width:1180px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:14px}
+  .brand{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+  .brand a{font-size:11.5px;color:var(--muted);text-decoration:none}
+  .brand strong{font-size:16px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .prog{flex:1;display:flex;align-items:center;gap:10px;min-width:120px}
+  .bar{flex:1;height:6px;background:var(--line);border-radius:999px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--p),#6d8cff);border-radius:999px;transition:width .35s}
+  .prog small{font-size:12px;color:var(--muted);white-space:nowrap}
+  .tools{display:flex;gap:6px;flex-wrap:wrap}
+  .ib{border:1px solid var(--line2);background:#fff;border-radius:10px;padding:7px 11px;font-size:12.5px;font-weight:600;color:var(--ink2);cursor:pointer;white-space:nowrap;text-decoration:none}
+  .ib:hover{border-color:var(--p);color:var(--p)} .ib.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .layout{max-width:1180px;margin:0 auto;padding:22px 20px 60px;display:grid;grid-template-columns:270px 1fr;gap:22px}
+  @media(max-width:900px){.layout{grid-template-columns:1fr;padding:14px 14px 40px}}
+  aside{position:sticky;top:66px;align-self:start;min-width:0} @media(max-width:900px){aside{position:static}}
+  @media(max-width:900px){.topbar .in{flex-wrap:wrap;padding:8px 14px}.prog{order:3;flex-basis:100%}.brand{flex:1}}
+  html,body{overflow-x:hidden}
+  .lesson{background:var(--navy);color:#fff;border-radius:var(--r);padding:18px 18px 16px;box-shadow:var(--shadow);background-image:radial-gradient(120% 90% at 100% 0%,rgba(109,140,255,.35),transparent 60%)}
+  .lesson .no{font-size:12px;letter-spacing:.12em;opacity:.8;font-weight:700}
+  .lesson h1{margin:4px 0 6px;font-size:21px;font-weight:800;line-height:1.3}
+  .lesson p{margin:0;font-size:12.5px;opacity:.85}
+  .goalbox{margin-top:10px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.55}
+  .goalbox b{color:#ffd48a}
+  .dl{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+  .dl a{flex:1;text-align:center;background:#fff;color:var(--navy);text-decoration:none;font-size:12px;font-weight:700;border-radius:9px;padding:7px 8px}
+  .steps{margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:8px;box-shadow:var(--shadow)}
+  .st{border-radius:12px;padding:8px 10px;cursor:pointer;display:flex;gap:10px;align-items:flex-start}
+  .st:hover{background:#f6f7fb}
+  .st .n{width:24px;height:24px;border-radius:8px;background:#eef0f5;color:var(--muted);font-weight:800;font-size:12px;display:grid;place-items:center;flex:none;margin-top:2px}
+  .st .t{font-size:13.5px;font-weight:700;color:var(--ink2);display:flex;flex-direction:column}
+  .st .t small{font-weight:500;color:var(--muted);font-size:11.5px}
+  .st.cur{background:var(--p-soft)} .st.cur .n{background:var(--p);color:#fff} .st.done .n{background:var(--ok-soft);color:var(--ok)}
+  .sub{display:none;flex-direction:column;gap:2px;margin:0 0 6px 42px} .st.cur + .sub{display:flex}
+  .sub button{border:0;background:none;text-align:left;font-size:12.5px;color:var(--muted);padding:3px 8px;border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:6px}
+  .sub button:hover{background:#fff;color:var(--p)} .sub button.cur{color:var(--p);font-weight:700;background:#fff}
+  .sub button i{width:6px;height:6px;border-radius:50%;background:var(--line2);flex:none} .sub button.done i{background:var(--ok)}
+  @media(max-width:900px){.steps{display:flex;overflow-x:auto;gap:4px;padding:6px}.st{flex:none;padding:6px 10px}.st .t small{display:none}.sub{display:none!important}.lesson .goalbox{display:none}}
+  .stage{min-width:0}
+  .screen{display:none;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);animation:in .28s ease}
+  .screen.cur{display:block} @keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .sh{padding:20px 26px 14px;border-bottom:1px solid var(--line);display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+  .sh .kicker{font-size:12px;font-weight:700;color:var(--p);letter-spacing:.04em;display:flex;gap:8px;align-items:center}
+  .sh .kicker .time{color:var(--acc);background:var(--acc-soft);border-radius:999px;padding:1px 9px;font-size:11.5px}
+  .sh h2{margin:4px 0 0;font-size:20px;font-weight:800;line-height:1.35;flex:1 1 100%}
+  .sh .ref{font-size:12.5px;color:var(--muted);flex:1 1 100%}
+  .sb{padding:18px 26px 22px} @media(max-width:600px){.sh,.sb{padding-left:16px;padding-right:16px}}
+  .why{font-size:13px;color:var(--ink2);background:#f7f8fc;border:1px solid var(--line);border-left:3px solid var(--p);border-radius:10px;padding:8px 12px;margin:0 0 14px}
+  .prompt{font-weight:700;margin:14px 0 6px;font-size:15px} .prompt:first-child{margin-top:0}
+  /* 교과서 읽기 */
+  .tb{background:#fffdf7;border:1px solid #f0e2bd;border-radius:12px;padding:12px 16px;margin:6px 0 12px;font-size:14.5px;line-height:1.8}
+  .tb .lab{display:inline-block;font-size:11px;font-weight:800;color:#fff;background:#b45309;border-radius:6px;padding:1px 8px;margin-right:6px;vertical-align:2px;letter-spacing:.04em}
+  .tb b{color:#8a4b06}
+  .tb .fig{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+  @media(max-width:700px){.tb .fig{grid-template-columns:1fr}}
+  .tb .fig div{background:#fff;border:1px solid #f0e2bd;border-radius:10px;padding:8px 10px;font-size:13px}
+  .tb .fig .arrow{font-family:ui-monospace,Consolas,monospace;background:#f7f2e4;border-radius:8px;padding:5px 8px;text-align:center;font-size:13px;margin-top:4px}
+  .tag{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:var(--ink2);border-radius:6px;padding:1px 7px;margin-right:6px;vertical-align:2px;white-space:nowrap}
+  .tag.tb{background:#111}.tag.lv1{background:var(--ok)}.tag.lv2{background:var(--acc)}.tag.lv3{background:var(--unsup)}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0}
+  input[type=text],input[type=number],select,textarea{font-family:inherit;font-size:14.5px;border:1.5px solid var(--line2);border-radius:10px;padding:9px 11px;background:#fff;color:var(--ink);transition:.15s}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--p);box-shadow:0 0 0 3px var(--p-soft)}
+  input.short{width:86px;text-align:center}
+  textarea{width:100%;min-height:86px;resize:vertical;line-height:1.6} textarea.s{min-height:58px}
+  .opt{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line2);border-radius:999px;padding:6px 14px;cursor:pointer;font-size:14px;background:#fff}
+  .opt:hover{border-color:var(--p)} .opt input{accent-color:var(--p)}
+  table{border-collapse:separate;border-spacing:0;width:100%;margin:8px 0;font-size:14.5px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:9px 10px;text-align:center;vertical-align:middle}
+  th:last-child,td:last-child{border-right:0} tr:last-child td{border-bottom:0}
+  th{background:#f6f7fb;font-weight:700;color:var(--ink2);font-size:13.5px}
+  td.l,th.l{text-align:left} td textarea{min-height:44px;font-size:13.5px} td input[type=text]{width:100%}
+  .pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;color:#fff}
+  .pill.sup{background:var(--sup)}.pill.unsup{background:var(--unsup)}.pill.rl{background:var(--rl)}
+  .ba{display:grid;grid-template-columns:1fr 1fr;gap:10px} @media(max-width:700px){.ba{grid-template-columns:1fr}}
+  .bab{border:1.5px dashed var(--line2);border-radius:12px;padding:10px 12px;background:#fcfcfe} .bab h4{margin:0 0 6px;font-size:13px;color:var(--muted)}
+  .hint{font-size:12.5px;color:var(--muted);margin-top:6px}
+  .btn{border:0;border-radius:10px;padding:9px 15px;font-weight:700;cursor:pointer;font-size:13.5px;transition:.15s;display:inline-flex;align-items:center;gap:6px}
+  .btn.p{background:var(--p);color:#fff} .btn.g{background:#eef0f5;color:var(--ink2)} .btn.line{background:#fff;border:1.5px solid var(--line2);color:var(--ink2)}
+  .btn:disabled{opacity:.45;cursor:not-allowed} .btn:not(:disabled):hover{filter:brightness(1.05);transform:translateY(-1px)}
+  .acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+  .fb{font-size:13.5px;margin-top:10px;padding:9px 12px;border-radius:10px;display:none}
+  .fb.ok{display:block;background:var(--ok-soft);color:var(--ok)} .fb.bad{display:block;background:var(--bad-soft);color:var(--bad)} .fb.info{display:block;background:var(--p-soft);color:var(--p)}
+  .model{display:none;background:#fffaf1;border:1px solid #ffe3b3;border-radius:12px;padding:12px 16px;font-size:14px;margin-top:12px;line-height:1.7}
+  .model.show{display:block} .model b{color:#b45309} .model .src{display:block;font-size:12px;color:#8a6d3b;margin-top:6px}
+  .kw{display:inline-block;background:#eef1fd;border:1px solid var(--p-line);border-radius:6px;padding:0 6px;font-size:12.5px;margin:2px} .kw.hit{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+  .selfchk td label{margin:0 6px;cursor:pointer}
+  .foot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 26px;border-top:1px solid var(--line);background:#fafbfd;border-radius:0 0 var(--r) var(--r)}
+  .foot .st-txt{font-size:12.5px;color:var(--muted)} .foot .st-txt b{color:var(--ok)} .nav{display:flex;gap:8px}
+  /* 링크 카드 */
+  .links{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+  .link{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;transition:.15s}
+  .link:hover{border-color:var(--p);box-shadow:0 10px 24px -12px rgba(52,83,216,.4);transform:translateY(-2px)}
+  .link .th{aspect-ratio:3/2;background:#eef0f5;overflow:hidden} .link .th img{width:100%;height:100%;object-fit:cover;display:block}
+  .link .bd{padding:10px 12px 12px}
+  .link .k{font-size:10.5px;font-weight:700;color:#fff;background:var(--muted);border-radius:6px;padding:1px 7px;margin-right:5px}
+  .link .k.v{background:#d13c3c}.link .k.t{background:var(--ok)}.link .k.s{background:var(--p)}.link .k.g{background:#111}.link .k.n{background:var(--acc)}.link .k.d{background:#6b4f2a}
+  .link .src{font-size:10.5px;color:var(--muted)}
+  .link b{display:block;font-size:14.5px;margin-top:4px;line-height:1.35}
+  .link p{margin:4px 0 0;font-size:12.5px;color:var(--muted);line-height:1.5}
+  .link .task{margin-top:7px;font-size:12.5px;color:var(--ink2);background:#f6f7fb;border-radius:8px;padding:6px 8px;line-height:1.5}
+  details.teacher{margin-top:14px} details.teacher summary{cursor:pointer;font-weight:700;color:#b45309;font-size:13.5px}
+  .ans{background:#fffaf1;border:1px solid #ffe3b3;border-radius:12px;padding:10px 14px;font-size:14px;margin-top:6px;line-height:1.7} .ans b{color:#b45309}
+  /* 반응형 보강 */
+  .topbar .in,.layout{max-width:1440px}
+  .fig>*,.part-h>div,.ba>*,.lab-b>*{min-width:0}
+  .tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0}
+  .tscroll>table{margin:0;min-width:100%}
+  img{max-width:100%;height:auto}
+  @media(max-width:1024px) and (min-width:901px){.layout{grid-template-columns:230px 1fr}}
+  @media(max-width:900px){.tools .ib{padding:6px 9px;font-size:12px}}
+  @media(max-width:600px){
+    body{font-size:15px}
+    .sh h2{font-size:19px;line-height:1.4}
+    input[type=text],input[type=number],select,textarea{font-size:16px}  /* iOS 확대 방지 */
+    input.short{width:60px;padding:8px 6px}
+    .blank-in{max-width:100%}
+    .tscroll>table{width:max-content;min-width:100%}
+    .tscroll td,.tscroll th{white-space:nowrap}
+    .tscroll td.l{white-space:normal;min-width:180px}
+    .opt{padding:8px 14px}
+    .row,.line{line-height:2.1}
+    .foot{position:sticky;bottom:0;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);z-index:5}
+    .foot .nav .btn{padding:12px 14px}
+    .links{grid-template-columns:1fr 1fr;gap:10px}
+    .tools .ib{flex:1 1 auto;text-align:center}
+  }
+  @media(max-width:420px){.links{grid-template-columns:1fr}}
+  .site-foot{max-width:1440px;margin:0 auto;padding:6px 20px 28px;text-align:center;color:var(--muted);font-size:12.5px;line-height:1.8}
+  .site-foot b{color:var(--ink2);font-size:13.5px}
+</style>
+<style>
+  .fig{display:grid;grid-template-columns:minmax(0,46%) 1fr;gap:18px;align-items:center;margin:4px 0 8px}
+  @media(max-width:760px){.fig{grid-template-columns:1fr}}
+  .fig img{width:100%;border-radius:14px;border:1px solid var(--line);display:block;background:#fff}
+  .wide{width:100%;border-radius:14px;border:1px solid var(--line);display:block;margin:2px 0 10px}
+  .cap{font-size:12px;color:var(--muted);margin-top:4px;text-align:center}
+  .blank-in{width:108px;text-align:center;border:0;border-bottom:2px solid var(--p);border-radius:0;padding:4px 2px;font-weight:700;color:var(--p);background:transparent}
+  .blank-in:focus{box-shadow:none;border-bottom-color:var(--acc)}
+  .line{font-size:15px;line-height:2.1}
+  .tb-lab{display:inline-block;font-size:11px;font-weight:800;color:#fff;background:#b45309;border-radius:6px;padding:1px 8px;margin-right:6px;vertical-align:2px}
+  .qr{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:center;background:#eef3fb;border:1px solid #cdd9f2;border-radius:16px;padding:16px}
+  @media(max-width:600px){.qr{grid-template-columns:1fr;text-align:center}}
+  .qr img{width:140px;height:140px;image-rendering:pixelated;background:#fff;border-radius:10px;padding:6px}
+  .go{display:inline-flex;gap:6px;align-items:center;background:var(--p);color:#fff;text-decoration:none;font-weight:700;border-radius:10px;padding:9px 14px;font-size:14px}
+  .three{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px}
+  @media(max-width:760px){.three{grid-template-columns:1fr}}
+  .three div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fbfbfe;font-size:14.5px;line-height:1.9}
+  .three b{display:block;margin-bottom:2px}
+
+  .part{padding:4px 0 22px;margin-bottom:18px;border-bottom:1px dashed var(--line2)}
+  .part:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+  .part-h{display:flex;gap:10px;align-items:center;margin:4px 0 12px}
+  .part-n{width:26px;height:26px;border-radius:50%;background:var(--p);color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center;flex:none}
+  .part-h b{display:block;font-size:16px}
+  .part-h small{display:block;font-size:12px;color:var(--muted)}
+
+  /* 왼쪽 박스 접기/펼치기 */
+  .rail-toggle{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:40;border:1px solid var(--line2);border-left:0;background:#fff;color:var(--ink2);
+    border-radius:0 12px 12px 0;padding:14px 7px;cursor:pointer;font-weight:700;font-size:12.5px;writing-mode:vertical-rl;letter-spacing:.08em;box-shadow:var(--shadow)}
+  .rail-toggle:hover{color:var(--p);border-color:var(--p)}
+  body.rail-off aside{display:none}
+  body.rail-off .layout{grid-template-columns:1fr}
+  @media(max-width:900px){.rail-toggle{display:none}}
+
+  .home{display:inline-flex;align-items:center;gap:6px;flex:none;text-decoration:none;background:var(--navy);color:#fff;border-radius:12px;padding:8px 12px 8px 10px;font-weight:700;font-size:13px;box-shadow:0 4px 12px -6px rgba(28,43,90,.6);transition:.15s}
+  .home:hover{background:var(--p);transform:translateY(-1px)}
+  @media(max-width:600px){.home span{display:none}.home{padding:8px}}
+  .lab{margin-top:14px;border:1px solid #cdd9f2;background:#f6f9ff;border-radius:16px;padding:14px 16px}
+  .lab-h{font-weight:800;color:var(--navy);margin-bottom:10px}.lab-h small{font-weight:400;color:var(--muted);margin-left:8px}
+  .lab-b{display:grid;grid-template-columns:260px 1fr;gap:18px;align-items:center}
+  @media(max-width:600px){.lab-b{grid-template-columns:1fr}}
+  #labSvg{width:100%;max-width:260px;background:#fff;border-radius:12px;border:1px solid var(--line)}
+  .lab-c{display:flex;flex-direction:column;gap:10px;font-size:14.5px}.lab-c label{display:flex;align-items:center;gap:10px}
+  .lab-c input[type=range]{flex:1;accent-color:var(--p)}.lab-c b{min-width:34px;text-align:right}
+  .lab-c select{font:inherit;padding:4px 8px;border-radius:8px;border:1px solid var(--line2)}
+  .lab-msg{background:#fff;border:1px dashed var(--line2);border-radius:10px;padding:8px 12px;font-size:14px}.lab-msg.ok{border-color:#1f9d6a;color:#137a52;background:#eefaf3}
+  .lab-note{font-size:12.5px;color:var(--muted);margin:8px 0 0}
+  table.tt td,table.tt th{padding:6px 4px}
+  .cv3{display:grid;grid-template-columns:1fr 1.25fr 1.25fr;gap:26px;margin:6px 0 4px;position:relative}
+  .cvb{border-radius:14px;padding:12px 14px;font-size:13.5px;line-height:1.6;position:relative}
+  .cvb h5{margin:-24px auto 8px;width:max-content;background:#fff;border:1.5px solid currentColor;border-radius:999px;padding:2px 16px;font-size:13.5px}
+  .cvb p{margin:0 0 6px}
+  .cvb.f{background:#f1f7e4;color:#4a6b1e}.cvb.k{background:#e7f3fb;color:#1f5f8b}.cvb.r{background:#fbeaf1;color:#9a2d5b}
+  .cvb p{color:var(--ink)}
+  .cvb:not(:last-child)::after{content:"➜";position:absolute;right:-21px;top:45%;color:#6cc4c9;font-size:18px}
+  @media(max-width:760px){.cv3{grid-template-columns:1fr;gap:30px}.cvb:not(:last-child)::after{content:"⬇";right:auto;left:50%;top:auto;bottom:-26px}}
+  /* 30차시 */
+  .flab{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start}
+  .flab canvas{max-width:100%;border:1px solid #ccd;border-radius:10px;background:#fff}
+  .cvbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 8px}
+  .cvexp{color:#1c2b5a;min-height:22px;margin:6px 0;overflow-x:auto}
+  @media(max-width:640px){.flab{grid-template-columns:1fr}}
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="mathAll()"></script>
+<script>function mathAll(el){if(window.renderMathInElement)renderMathInElement(el||document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false});}</script>
+<style>.katex{font-size:1.08em}</style>
+<!-- 넓은 화면 시작 -->
+<style>
+  @media(min-width:1500px){.topbar .in,.layout,.site-foot{max-width:1720px}.links{grid-template-columns:repeat(auto-fill,minmax(max(200px,calc((100% - 48px)/5)),1fr))}}
+  @media(max-width:1100px){.topnav{display:none!important}}
+  /* 노트북·넓은 화면에서 글씨가 작다는 요청(2026-09-26): 페이지 전체를 약 3단계 확대 */
+  @media(min-width:1024px){body{zoom:1.25}}
+  @media(min-width:1440px){body{zoom:1.35}}
+  @media(min-width:1900px){body{zoom:1.5}}
+</style>
+<!-- 넓은 화면 끝 -->
+</head>
+
+<body>
+
+<div class="topbar"><div class="in">
+  <a class="home" href="index.html" title="메인으로" aria-label="메인으로"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg><span>메인</span></a>
+  <div class="brand"><a href="index.html">인공지능 수학 · 차시별 학습 활동지</a><strong>30차시 이차함수의 미분계수</strong></div>
+<!-- 위 차시 이동 시작 --><span class="topnav" style="display:flex;gap:6px"><a href="lesson29.html" title="29차시 경사하강법과 함수의 극한" style="padding:4px 9px;border:1px solid var(--line,#dde3ee);border-radius:8px;text-decoration:none;color:inherit;font-size:13px;white-space:nowrap">◀ 29차시</a><a href="lesson31.html" title="31차시 경사하강법의 진행" style="padding:4px 9px;border:1px solid var(--line,#dde3ee);border-radius:8px;text-decoration:none;color:inherit;font-size:13px;white-space:nowrap">31차시 ▶</a></span><!-- 위 차시 이동 끝 -->
+  <div class="prog"><div class="bar"><i id="barFill"></i></div><small id="progTxt">0 / 0</small></div>
+  <div class="tools">
+    <a class="ib" href="../30차시_이차함수의_미분계수_학생활동지.pdf" target="_blank">🖨 학생 활동지 PDF(A4 2쪽)</a>
+    <a class="ib" href="../30차시_이차함수의_미분계수_학생활동지.hwpx" download>📄 한글 파일(HWPX)</a>
+    <button class="ib" onclick="saveAll()">💾 저장</button>
+    <button class="ib" onclick="clearAll()" title="모든 답안 지우기">↺</button>
+  </div>
+</div></div>
+
+<button class="rail-toggle" id="railBtn" onclick="toggleRail()" title="왼쪽 박스 접기/펼치기">◀ 왼쪽 메뉴 접기</button>
+<div class="layout">
+<aside>
+  <div class="lesson" onclick="if(!event.target.closest('a'))toggleRail()" style="cursor:pointer" title="누르면 왼쪽 박스를 접습니다">
+    <div class="no">Ⅳ. 예측과 최적화 › 2. 최적화 › 2. 경사하강법</div>
+    <h1>30차시 · 이차함수의 미분계수</h1>
+    <p>씨마스 교과서 165~166쪽 · 지도서 Ⅳ-2-2 · 성취기준 [12인수04-04]</p>
+    <div class="goalbox"><b>활동 목표</b> 이차함수의 미분계수의 뜻을 알고, 이차함수의 미분계수를 구할 수 있다. <span style="opacity:.75">(지도서 지도 목표 재구성)</span></div>
+    <div class="dl"><a href="../30차시_이차함수의_미분계수_학생활동지.pdf" target="_blank">활동지 PDF</a><a href="../30차시_이차함수의_미분계수_학생활동지.hwpx" download>한글 HWPX</a></div>
+  </div>
+  <nav class="steps" id="stepNav"></nav>
+</aside>
+
+<div class="stage" id="stage">
+
+<!-- ① -->
+<article class="screen" data-step="1" data-stitle="마중 퀴즈" data-time="5분" data-title="복습 · 생각 열기" data-need="before">
+  <div class="sh"><div class="kicker">① 마중 퀴즈 <span class="time">5분</span></div>
+    <h2>접선의 기울기를 바로 계산할 수 있다면?</h2><div class="ref">29차시 복습(교과서 164쪽) · 교과서 165쪽</div></div>
+  <div class="sb">
+    <div class="line"><b>[29차시 복습]</b> \(f(x)=x^2\), \(P(1,\ 1),\ Q(1+h,\ (1+h)^2)\): 직선 \(PQ\)의 기울기 <input class="blank-in" id="r1" style="width:60px" data-min="2"> → \(h\to0\)이면 <input class="blank-in" id="r2" style="width:40px" data-min="1"></div>
+    <div class="acts"><button class="btn p" onclick="chk1()">확인</button></div><div class="fb" id="fb1"></div>
+    <div class="fig" style="margin-top:14px">
+      <div><img src="assets/lesson30/photo_history.jpg" alt="라이프니츠 초상" style="max-width:200px;margin:0 auto">
+        <div class="cap">▲ 라이프니츠(1646~1716)<br><span style="font-size:11px">C. B. Francke 그림, <a href="https://commons.wikimedia.org/wiki/File:Christoph_Bernhard_Francke_-_Bildnis_des_Philosophen_Leibniz_(ca._1695).jpg" target="_blank" rel="noopener">위키미디어 공용</a>(퍼블릭 도메인)</span></div></div>
+      <div><p class="prompt"><span class="tb-lab">교과서 165쪽</span>손실함수 \(L(a)\)에 경사하강법을 적용하려면 이차함수의 접선의 기울기를 구하는 방법이 필요해요.</p>
+        <p style="margin:0 0 8px">(교사 보충) 1684년 라이프니츠는 곡선의 접선을 구하는 계산법(미분)을 처음 논문으로 발표했고, 오늘날 쓰는 여러 미분 기호를 만들었어요.</p>
+        <p class="prompt">곡선 위 어느 점에서나 접선의 기울기를 바로 계산하는 공식이 있다면 경사하강법에서 무엇이 편해질까? <small style="font-weight:400;color:var(--muted)">(내 생각 — ④에서 다시 봅니다)</small></p>
+        <textarea id="before" placeholder="지금 아는 만큼 써 보자."></textarea></div>
+    </div>
+  </div>
+</article>
+
+<!-- ② -->
+<article class="screen" data-step="2" data-stitle="교과서 활동 ➊" data-time="15분" data-title="교과서 165쪽" data-need="m1,m2,m3,s1,s2,s3,o1,o2,o3,o4,k1,y1,y2,g1,g2,g3,mine,v1,v2,v3">
+  <div class="sh"><div class="kicker">② 교과서 활동 ➊ <span class="time">15분</span></div>
+    <h2>이차함수의 미분계수의 뜻</h2><div class="ref">교과서 165쪽 미분계수의 뜻 → 예 \(f(x)=(x-3)^2+1\) → 지식 Plus → 함께 하기 2 · 웹 미분계수 탐색기</div></div>
+  <div class="sb">
+    <div class="part"><div class="part-h"><span class="part-n">1</span><div><b>미분계수 = 접선의 기울기</b><small>교과서 165쪽</small></div></div>
+      <div class="line">이차함수 \(y=f(x)\)의 그래프 위의 점 \(P(t,\ f(t))\)에서 접하는 접선의 <input class="blank-in" id="m1" style="width:50px" data-min="2">를 \(x=t\)에서의 <input class="blank-in" id="m2" style="width:70px" data-min="3">라 하고 기호로 <input class="blank-in" id="m3" style="width:50px" data-min="4">와 같이 나타낸다(‘f prime t’라고 읽음).</div>
+      <div class="fig">
+        <div><img src="assets/lesson30/fig_tangents.jpg" alt="f(x)=(x-3)^2+1의 그래프 위의 점 A~E에서 그은 접선"></div>
+        <div><p style="margin:0 0 6px">[165쪽 예] \(f(x)=(x-3)^2+1\)의 그래프 위의 점 A~E(\(x=1,\ 2,\ 3,\ 4,\ 5\))에서 그은 접선이에요.</p>
+          <div class="line">접선의 기울기가 음수인 점 <input class="blank-in" id="s1" style="width:50px" data-min="1">, \(0\)인 점 <input class="blank-in" id="s2" style="width:30px" data-min="1">, 양수인 점 <input class="blank-in" id="s3" style="width:50px" data-min="1"></div>
+          <div class="line">\(f'(1)\) <input class="blank-in" id="o1" style="width:26px" data-min="1"> \(f'(2)\) <input class="blank-in" id="o2" style="width:26px" data-min="1"> \(f'(3)\) <input class="blank-in" id="o3" style="width:26px" data-min="1"> \(f'(4)\) <input class="blank-in" id="o4" style="width:26px" data-min="1"> \(f'(5)\) <small style="color:var(--muted)">(\(<,\ =,\ >\) 중에서)</small></div>
+          <div class="line"><span class="tb-lab">지식 Plus</span>\(f(x)=ax^2+bx+c\)에서 \(a>0\)이면 두 실수 \(t_1,\ t_2\)에 대하여 \(t_1\lt t_2\iff\) <input class="blank-in" id="k1" style="width:120px" data-min="5"></div></div>
+      </div>
+    </div>
+    <div class="part"><div class="part-h"><span class="part-n">2</span><div><b>그래프로 판단하기</b><small>교과서 165쪽 함께 하기 2</small></div></div>
+      <div class="line">(1) \(t<3\)이면 \(f'(t)<0\)이다. <label class="opt"><input type="radio" name="w1" value="o">○</label><label class="opt"><input type="radio" name="w1" value="x">×</label> (2) \(t>3\)이면 \(f'(t)>0\)이다. <label class="opt"><input type="radio" name="w2" value="o">○</label><label class="opt"><input type="radio" name="w2" value="x">×</label> (3) \(f'(1)+f'(5)=0\) <label class="opt"><input type="radio" name="w3" value="o">○</label><label class="opt"><input type="radio" name="w3" value="x">×</label></div>
+      <div class="line">(3)의 까닭: 곡선 \(y=f(x)\)는 직선 <input class="blank-in" id="y1" style="width:50px" data-min="3">에 대하여 <input class="blank-in" id="y2" style="width:40px" data-min="2">이므로 \(f'(5)=-f'(1)\)</div>
+      <div class="line">[그래프 읽기] \(f'(2)\)와 \(f'(4)\)는 절댓값이 <input class="blank-in" id="g1" style="width:30px" data-min="1">고 부호가 <input class="blank-in" id="g2" style="width:40px" data-min="2">다. → \(f'(2)+f'(4)=\) <input class="blank-in" id="g3" style="width:30px" data-min="1"></div>
+      <div class="fig" style="margin-top:8px">
+        <div><img src="assets/lesson30/fig_ramp.jpg" alt="U자 모양 경사로에서 스케이트보드를 타는 학생"></div>
+        <div><p class="prompt">[생각 넓히기 · 교사 보충] U자 모양 경사로를 떠올려 보자.</p>
+          <div class="line">가장 낮은 곳에서 경사(접선의 기울기)는 <input class="blank-in" id="v1" style="width:30px" data-min="1">이고, 가장 낮은 곳에서 멀어질수록 기울기의 절댓값은 <input class="blank-in" id="v2" style="width:40px" data-min="1">진다. 손실함수 \(L(a)\)가 최소인 점에서 \(L'(a)=\) <input class="blank-in" id="v3" style="width:30px" data-min="1"></div>
+          <p class="prompt" style="margin-top:8px">[나의 말로] 미분계수란?</p>
+          <textarea class="s" id="mine"></textarea></div>
+      </div>
+      <div class="acts"><button class="btn p" onclick="chkA()">확인</button></div><div class="fb" id="fbA"></div>
+    </div>
+    <div class="part"><div class="part-h"><span class="part-n">3</span><div><b>웹 미분계수 탐색기</b><small>\(t\)와 \(h\)를 움직여 직선 \(PQ\)의 기울기가 접선의 기울기에 가까워지는 모습을 보세요</small></div></div>
+      <div class="cvbar"><button class="btn" onclick="dvSet(1,-6,10)">\((x-3)^2+1\)</button><button class="btn" onclick="dvSet(1,-4,5)">\(x^2-4x+5\)</button><button class="btn" onclick="dvSet(-3,12,-11)">\(-3(x-2)^2+1\)</button><button class="btn" onclick="dvSet(2,3,-1)">\(2x^2+3x-1\)</button></div>
+      <div class="flab"><canvas id="dvC" width="340" height="280"></canvas>
+        <div><div class="line">\(t\) <input type="range" id="dvT" min="-1" max="6" step="0.1" value="1" oninput="dvDraw()"> <b id="dvTv"></b></div>
+          <div class="line">\(h\) <input type="range" id="dvH" min="-2" max="2" step="0.01" value="1.5" oninput="dvDraw()"> <b id="dvHv"></b></div>
+          <div id="dvOut" class="cvexp" style="font-size:14px"></div></div></div>
+    </div>
+  </div>
+</article>
+
+<!-- ③ -->
+<article class="screen" data-step="3" data-stitle="교과서 활동 ➋" data-time="10분" data-title="교과서 166쪽 · 직접 해 보기" data-need="c1,c2,c3,c4,b1,b2,b3,b4,l1,l2,qr1">
+  <div class="sh"><div class="kicker">③ 교과서 활동 ➋ <span class="time">10분</span></div>
+    <h2>이차함수의 미분계수의 계산</h2><div class="ref">교과서 166쪽 평균변화율·순간변화율 → \(f'(t)=2at+b\) → 보기 → 손실함수에 적용 → 직접 해 보기(QR)</div></div>
+  <div class="sb">
+    <div class="part"><div class="part-h"><span class="part-n">1</span><div><b>\(f'(t)=2at+b\) 이끌어 내기</b><small>교과서 166쪽</small></div></div>
+      <div class="fig">
+        <div><img src="assets/lesson30/fig_secant.jpg" alt="할선 PQ가 접선에 가까워지는 그림"></div>
+        <div><div class="line"><span class="tb-lab">지식 Plus</span>\(\frac{f(t+h)-f(t)}{h}\)는 직선 \(PQ\)의 기울기로 <input class="blank-in" id="c1" style="width:70px" data-min="3">, \(\displaystyle\lim_{h\to0}\frac{f(t+h)-f(t)}{h}\)는 접선의 기울기로 <input class="blank-in" id="c2" style="width:70px" data-min="3">이라고도 한다.</div>
+          <p style="margin:6px 0;overflow-x:auto">\(f(x)=ax^2+bx+c\)일 때 \(f'(t)=\displaystyle\lim_{h\to0}\frac{ah^2+(2at+b)h}{h}=\lim_{h\to0}(\)<input class="blank-in" id="c3" style="width:90px" data-min="5">\()=\) <input class="blank-in" id="c4" style="width:70px" data-min="4"></p></div>
+      </div>
+      <div class="line"><span class="tb-lab">166쪽 보기</span>\(f(x)=x^2-4x+5\): \(f'(t)=\) <input class="blank-in" id="b1" style="width:60px" data-min="3">, \(f'(1)=\) <input class="blank-in" id="b2" style="width:30px" data-min="1">, \(f'(2)=\) <input class="blank-in" id="b3" style="width:30px" data-min="1">, \(f'(3)=\) <input class="blank-in" id="b4" style="width:30px" data-min="1"></div>
+      <div class="line"><span class="tb-lab">손실함수에 적용</span>28차시의 \(L(a)=\frac{88a^2-330a+319}{6}\)에서 \(L'(a)=\) <input class="blank-in" id="l1" style="width:110px" data-min="4">, \(L'\left(\frac{15}{8}\right)=\) <input class="blank-in" id="l2" style="width:30px" data-min="1"></div>
+      <div class="acts"><button class="btn p" onclick="chkB()">확인</button></div><div class="fb" id="fbB"></div>
+    </div>
+    <div class="part"><div class="part-h"><span class="part-n">2</span><div><b>▶ 직접 해 보기 — 접선을 그려 미분계수 확인하기</b><small>데스모스 그래핑 계산기 · 한국어</small></div></div>
+      <div class="qr">
+        <img src="assets/lesson30/qr_desmos.png" alt="데스모스 계산기 QR 코드">
+        <div><p style="margin:0 0 8px">QR로 접속해 차례로 입력하자: <code>f(x)=x^2-4x+5</code>, <code>t=1</code>(슬라이더), <code>y=(2t-4)(x-t)+f(t)</code>. \(t\)를 움직이며 접선이 곡선에 한 점에서 닿는지 확인하자.</p>
+          <a class="go" href="https://www.desmos.com/calculator?lang=ko" target="_blank" rel="noopener">데스모스 계산기 열기 ↗</a></div>
+      </div>
+      <p class="prompt" style="margin-top:12px">\(t=1,\ 2,\ 3\)일 때 접선의 기울기는? 접선이 가로선(기울기 \(0\))이 되는 \(t\)에서 곡선은 어떤 점인가요?</p>
+      <textarea class="s" id="qr1"></textarea>
+      <div class="acts"><button class="btn g" data-need="qr1" data-model="mQr" onclick="reveal(this)">예시 답안과 비교</button></div>
+      <div class="model" id="mQr">\(t=1\)일 때 \(-2\), \(t=2\)일 때 \(0\), \(t=3\)일 때 \(2\)이다. 접선의 기울기가 \(0\)인 \(t=2\)에서 곡선은 꼭짓점, 즉 함숫값이 가장 작은 점이다. 그래서 손실함수에서도 미분계수가 \(0\)인 곳을 찾으면 손실이 가장 작은 곳을 찾을 수 있다.<span class="src">교사 보충 예시(교과서 166쪽 보기 · 지도서 239쪽 보충 자료 참고)</span></div>
+    </div>
+  </div>
+</article>
+
+<!-- ④ -->
+<article class="screen" data-step="4" data-stitle="핵심 질문" data-time="10분" data-title="미분계수의 부호와 크기" data-need="core">
+  <div class="sh"><div class="kicker">④ 핵심 질문 <span class="time">10분</span></div>
+    <h2>미분계수 \(f'(t)\)의 부호와 크기는 그래프에서 무엇을 뜻할까?</h2><div class="ref">교과서 165~166쪽 · 이 정보가 손실함수의 최솟값을 찾는 데 왜 쓸모 있는지 설명하고 ①의 내 생각과 비교해 보자</div></div>
+  <div class="sb">
+    <div class="ba"><div class="bab"><h4>수업 전 내 생각 (①)</h4><div id="beforeCopy" style="font-size:14px;min-height:60px;white-space:pre-wrap"></div></div>
+      <div class="bab"><h4>부호와 크기로</h4><textarea id="core" style="min-height:110px"></textarea></div></div>
+    <div class="acts"><button class="btn g" data-need="core" data-model="mQ" onclick="reveal(this)">예시 답안과 비교</button></div>
+    <div class="model" id="mQ">미분계수 \(f'(t)\)는 \(x=t\)인 점에서 그은 접선의 기울기로, 그 점에서 곡선의 경사를 뜻한다. 아래로 볼록한 이차함수에서 \(f'(t)<0\)이면 그 점은 가장 낮은 점의 왼쪽(내리막), \(f'(t)>0\)이면 오른쪽(오르막), \(f'(t)=0\)이면 가장 낮은 점이다. 또 \(|f'(t)|\)가 클수록 경사가 가팔라 가장 낮은 점에서 멀리 있다. 이차함수는 \(f'(t)=2at+b\)로 어느 점에서나 바로 계산할 수 있으므로, 손실함수 \(L(a)\)의 미분계수를 구하면 \(a\)를 어느 방향으로 얼마나 바꿔야 손실이 줄어드는지 알 수 있다. 핵심 낱말: <span class="kw" data-w="접선|기울기">접선의 기울기</span><span class="kw" data-w="음수|양수|부호|왼쪽|오른쪽">부호 → 방향</span><span class="kw" data-w="크|가파|절댓값">크기 → 거리</span><span class="kw" data-w="2at\+b|0">\(0\)인 곳이 최소</span><span class="src">교과서 165~166쪽 · 지도서 239쪽</span></div>
+  </div>
+</article>
+
+<!-- ⑤ -->
+<article class="screen" data-step="5" data-stitle="형성 평가·자기 점검" data-time="10분" data-title="기초 · 기본 · 발전 · 자기 점검" data-need="">
+  <div class="sh"><div class="kicker">⑤ 수준별 형성 평가 <span class="time">10분</span></div>
+    <h2>수준별 형성 평가 / 자기 점검</h2><div class="ref">기초 교과서 166쪽 변형 · 기본 166쪽 확인하기 3 · 발전 166쪽 확인하기 2</div></div>
+  <div class="sb">
+    <p class="prompt"><span class="tag lv1">기초</span>\(f(x)=2x^2+3x-1\)에서 \(f'(t)\)와 \(f'(1)\)은?</p>
+    <div class="line">\(f'(t)=\) <input class="blank-in" id="f1" style="width:70px" data-min="3">, \(f'(1)=\) <input type="number" class="short" id="f2" data-min="1"></div>
+    <p class="prompt"><span class="tag lv2">기본</span>[확인하기 3] 곡선 \(y=-3(x-2)^2+1\) 위의 점 \((3,\ -2)\)에서 그은 접선의 기울기는?</p>
+    <div class="line"><input type="number" class="short" id="g1" data-min="1"></div>
+    <p class="prompt"><span class="tag lv3">발전</span>[확인하기 2] \(f(x)=x^2+3\)의 그래프 위의 다섯 점의 \(x\)좌표가 \(a,\ -b,\ c,\ b,\ -a\)이고 \(f'(a)\lt f'(-b)\lt f'(c)=0\lt f'(b)\lt f'(-a)\)일 때, 옳은 것을 모두 고르시오.</p>
+    <div class="line"><label class="opt"><input type="checkbox" id="h1">ㄱ. \(c=0\)</label><label class="opt"><input type="checkbox" id="h2">ㄴ. \(b>0\)</label><label class="opt"><input type="checkbox" id="h3">ㄷ. \(a+b+c>0\)</label></div>
+    <div class="acts"><button class="btn p" onclick="chkF()">확인</button></div><div class="fb" id="fbF"></div>
+    <table class="selfchk" style="margin-top:14px"><tr><th class="l">자기 점검</th><th style="width:170px">○ / △ / ×</th></tr>
+      <tr><td class="l">미분계수가 접선의 기울기임을 말할 수 있다.</td><td><label><input type="radio" name="sc1" value="3">○</label><label><input type="radio" name="sc1" value="2">△</label><label><input type="radio" name="sc1" value="1">×</label></td></tr>
+      <tr><td class="l">그래프를 보고 미분계수의 부호와 대소를 비교할 수 있다.</td><td><label><input type="radio" name="sc2" value="3">○</label><label><input type="radio" name="sc2" value="2">△</label><label><input type="radio" name="sc2" value="1">×</label></td></tr>
+      <tr><td class="l">이차함수의 미분계수 \(f'(t)=2at+b\)로 값을 구할 수 있다.</td><td><label><input type="radio" name="sc3" value="3">○</label><label><input type="radio" name="sc3" value="2">△</label><label><input type="radio" name="sc3" value="1">×</label></td></tr></table>
+  </div>
+</article>
+
+<!-- ⑥ -->
+<article class="screen" data-step="6" data-stitle="활동 관련 자료 링크" data-time="" data-title="탐구 과제가 있는 자료" data-need="">
+  <div class="sh"><div class="kicker">⑥ 활동 관련 자료 링크</div>
+    <h2>보고 나서 답할 질문이 있는 자료</h2><div class="ref">📘 교과서 · 🧪 조작 활동 · 🐙 AI_MATH(대전대신고 하진수) · 🎬 영상 — 자료마다 <u>탐구 과제</u>가 붙어 있습니다.</div></div>
+  <div class="sb">
+    <div class="links">
+      <a class="link" href="textbook.html?p=165" target="_blank" rel="noopener"><div class="th"><img src="assets/thumbs/L30_tb165.jpg" alt="교과서 165쪽"></div><div class="bd"><span class="k s">교과서</span><span class="src">씨마스 교과서 165~166쪽</span><b>이차함수의 미분계수</b><p>교과서 165쪽이 바로 열립니다. 아래로 스크롤하면 166쪽 확인하기 3까지 이어져요.</p><div class="task">과제: 166쪽 그림에서 ‘직선의 기울기’와 ‘접선의 기울기’가 가리키는 것 구분하기</div></div></a>
+      <a class="link" href="https://www.desmos.com/calculator?lang=ko" target="_blank" rel="noopener"><div class="th"><img src="assets/thumbs/L30_01.jpg" alt=""></div><div class="bd"><span class="k t">조작 활동 · QR</span><span class="src">Desmos (한국어)</span><b>그래핑 계산기</b><p>곡선과 접선을 그리고 슬라이더로 접점을 움직인다.</p><div class="task">과제: \(f(x)=-x^2+2x\)의 접선의 기울기가 \(0\)이 되는 \(t\) 찾기</div></div></a>
+      <a class="link" href="https://hajinsu9951.github.io/AI_MATH/#optim" target="_blank" rel="noopener"><div class="th"><img src="assets/thumbs/L30_02.jpg" alt=""></div><div class="bd"><span class="k g">웹 교재</span><span class="src">AI_MATH · 대전대신고 하진수</span><b>「내려갈 방향 — 극한과 미분계수」</b><p>평균변화율에서 순간변화율로, 할선이 접선이 되는 과정.</p><div class="task">과제: 평균변화율과 순간변화율의 차이를 예를 들어 쓰기</div></div></a>
+      <a class="link" href="https://www.geogebra.org/m/UDaBznAG" target="_blank" rel="noopener"><div class="th"><img src="assets/thumbs/L30_11.jpg" alt=""></div><div class="bd"><span class="k t">조작 활동</span><span class="src">GeoGebra 공유 자료</span><b>미분계수의 기하학적 의미</b><p>점 P를 점 A에 가까이 옮기면 직선 AP가 접선에 가까워지고, 평균변화율이 접선의 기울기에 가까워지는 것을 봅니다.</p><div class="task">과제: 점 P를 점 A에 가까이 가져가며 직선 AP의 기울기 변화를 기록하고, 교과서 164쪽처럼 h → 0일 때의 극한이 접선의 기울기가 되는 까닭을 설명해 보자.</div></div></a>
+      <a class="link" href="https://www.youtube.com/watch?v=k_GRlO8kA0Y" target="_blank" rel="noopener"><div class="th"><img src="assets/thumbs/L30_12.jpg" alt=""></div><div class="bd"><span class="k v">영상</span><span class="src">3Blue1Brown 한국어</span><b>제2장: 도함수의 역설 | 미적분학의 본질</b><p>‘한 순간의 변화율’이라는 역설적인 생각을 아주 작은 변화로 풀어내는 과정을 애니메이션으로 설명합니다.</p><div class="task">과제: 영상의 ‘아주 작은 시간 간격’이 교과서 164~166쪽 미분계수 정의의 h와 어떻게 대응하는지 설명하고, 이차함수의 미분계수를 하나 계산해 보자.</div></div></a>
+    </div>
+  </div>
+</article>
+
+</div></div>
+
+<!-- 차시 이동 시작 -->
+<nav aria-label="차시 이동" style="max-width:1100px;margin:18px auto 0;padding:0 16px;display:flex;gap:10px;flex-wrap:wrap"><a href="lesson29.html" style="display:flex;flex-direction:column;gap:2px;padding:10px 14px;border:1px solid var(--line,#dde3ee);border-radius:10px;background:var(--card,#fff);text-decoration:none;color:inherit;min-width:0;flex:1"><small style="color:var(--muted,#667)">◀ 이전 차시</small><b>29차시 · 경사하강법과 함수의 극한</b></a><a href="index.html" style="display:flex;flex-direction:column;gap:2px;padding:10px 14px;border:1px solid var(--line,#dde3ee);border-radius:10px;background:var(--card,#fff);text-decoration:none;color:inherit;min-width:0;flex:1;flex:0 0 auto;align-items:center;justify-content:center"><b>☰ 전체 차시</b></a><a href="lesson31.html" style="display:flex;flex-direction:column;gap:2px;padding:10px 14px;border:1px solid var(--line,#dde3ee);border-radius:10px;background:var(--card,#fff);text-decoration:none;color:inherit;min-width:0;flex:1;text-align:right"><small style="color:var(--muted,#667)">다음 차시 ▶</small><b>31차시 · 경사하강법의 진행</b></a></nav>
+<!-- 차시 이동 끝 -->
+<!-- 자료 출처 시작 -->
+<section style="max-width:1100px;margin:18px auto 0;padding:0 16px"><details style="border:1px solid var(--line,#dde3ee);border-radius:10px;padding:10px 14px;background:var(--card,#fff)"><summary style="cursor:pointer;font-weight:700">📎 자료 출처</summary><ul style="margin:8px 0 2px;padding-left:20px;font-size:13px;line-height:1.7"><li><b>활동 내용·문제</b>: 씨마스 『인공지능 수학』(2022 개정) 교과서 165~166쪽 · 교사용 지도서 Ⅳ-2-2. 각 활동 앞의 [교과서 ○쪽], [지도서 ○쪽] 표시가 그 활동의 출처예요. ‘변형’은 교과서 문제의 수나 조건을 바꾼 것, ‘교사 보충’은 교과서·지도서 밖에서 교사가 더한 자료예요.</li><li>photo_history.jpg: Gottfried Wilhelm Leibniz, Christoph Bernhard Francke 그림(1695년경) — 퍼블릭 도메인 — <a href="https://commons.wikimedia.org/wiki/File:Christoph_Bernhard_Francke_-_Bildnis_des_Philosophen_Leibniz_(ca._1695).jpg" target="_blank" rel="noopener">위키미디어 공용</a></li><li>fig_ramp.jpg: 생성형 AI(Higgsfield) 삽화(1~9차시와 같은 평면 삽화 양식)</li><li>fig_tangents.jpg, fig_secant.jpg: 교과서 165~166쪽 그림을 matplotlib로 다시 그림</li><li>qr_desmos.png: 데스모스 그래핑 계산기(한국어) 주소</li><li>card.jpg(메인 화면 차시 카드 그림): 생성형 AI(Higgsfield) 삽화(1~9차시와 같은 평면 삽화 양식)</li><li>⑥ 활동 관련 자료: 각 카드에 적힌 기관·제작자의 자료이며, 카드의 썸네일은 자료 내용을 알아보기 쉽도록 생성형 AI(Higgsfield)로 만든 그림이에요.</li></ul></details></section>
+<!-- 자료 출처 끝 -->
+<footer class="site-foot">『인공지능 수학』(씨마스, 2022 개정) · 차시별 학습 활동지<br><b>제작: 대전대신고 교사 하진수</b></footer>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+function fb(id,ok,msg){const e=$('#'+id);e.className='fb '+(ok===true?'ok':ok===false?'bad':'info');e.textContent=msg;mathAll(e);}
+function radio(n){const r=document.querySelector(`input[name="${n}"]:checked`);return r?r.value:null;}
+function num(id){const v=$('#'+id).value.trim();return v===''?null:Number(v);}
+function norm(s){return (s||'').replace(/\s/g,'');}
+const minOf=id=>Number(($('#'+id).dataset.min)||8);
+const filled=id=>($('#'+id).value||'').trim().length>=minOf(id);
+const screens=$$('.screen');let cur=0;
+const stepMeta={};screens.forEach((s,i)=>{const st=s.dataset.step;if(!stepMeta[st])stepMeta[st]={title:s.dataset.stitle,time:s.dataset.time,idx:[]};stepMeta[st].idx.push(i);});
+function isDone(i){const need=(screens[i].dataset.need||'').split(',').filter(Boolean);return need.length>0&&need.every(filled);}
+function buildNav(){const nav=$('#stepNav');nav.innerHTML='';Object.keys(stepMeta).forEach(st=>{const m=stepMeta[st];const d=document.createElement('div');d.className='st';d.dataset.step=st;d.innerHTML=`<div class="n">${st}</div><div class="t">${m.title}<small>${m.idx.length>1?m.idx.length+'개 활동':''}${m.idx.length>1&&m.time?' · ':''}${m.time||''}</small></div>`;d.onclick=()=>go(m.idx[0]);nav.appendChild(d);const sub=document.createElement('div');sub.className='sub';m.idx.forEach(i=>{const b=document.createElement('button');b.dataset.i=i;b.innerHTML=`<i></i>${screens[i].dataset.title}`;b.onclick=e=>{e.stopPropagation();go(i);};sub.appendChild(b);});nav.appendChild(sub);});}
+function stats(){const st=screens[cur].dataset.step;$$('#stepNav .st').forEach(d=>{const m=stepMeta[d.dataset.step];d.classList.toggle('cur',d.dataset.step===st);d.classList.toggle('done',m.idx.every(i=>isDone(i)||!screens[i].dataset.need));});$$('#stepNav .sub button').forEach(b=>{const i=Number(b.dataset.i);b.classList.toggle('cur',i===cur);b.classList.toggle('done',isDone(i));});const doneN=screens.filter((s,i)=>isDone(i)).length,needN=screens.filter(s=>s.dataset.need).length;$('#barFill').style.width=(needN?doneN/needN*100:0)+'%';$('#progTxt').textContent=`${doneN} / ${needN} 활동 완료`;const f=screens[cur].querySelector('.foot .st-txt');if(f)f.innerHTML=`${cur+1} / ${screens.length} ${screens[cur].dataset.need?(isDone(cur)?'<b>✔ 이 활동을 마쳤습니다</b>':'· 빈칸과 생각을 채우면 완료로 표시됩니다'):''}`;}
+function render(){screens.forEach((s,i)=>{s.classList.toggle('cur',i===cur);if(!s.querySelector('.foot')){const f=document.createElement('div');f.className='foot';f.innerHTML=`<div class="st-txt"></div><div class="nav"><button class="btn line" onclick="go(${i-1})" ${i===0?'disabled':''}>← 이전</button><button class="btn p" onclick="go(${i+1})" ${i===screens.length-1?'disabled':''}>다음 활동 →</button></div>`;s.appendChild(f);}});stats();window.scrollTo({top:0,behavior:'smooth'});syncBefore();try{localStorage.setItem('aimath_l30_cur',cur);}catch(e){}}
+function go(i){if(i<0||i>=screens.length)return;cur=i;render();}
+document.addEventListener('keydown',e=>{if(['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName))return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1);});
+function reveal(btn){const need=(btn.dataset.need||'').split(',').filter(Boolean);const empty=need.filter(id=>!filled(id));if(empty.length){alert('먼저 자신의 생각을 쓴 뒤 예시 답안을 볼 수 있어요.');$('#'+empty[0]).focus();return;}const m=$('#'+btn.dataset.model);m.classList.add('show');btn.textContent='예시 답안 보는 중';m.querySelectorAll('.kw').forEach(k=>{const re=new RegExp(k.dataset.w);const txt=need.map(id=>$('#'+id).value).join(' ');k.classList.toggle('hit',re.test(txt));});}
+function refreshGates(){$$('button[data-need]').forEach(b=>{const ok=b.dataset.need.split(',').every(filled);b.disabled=!ok;b.title=ok?'':'자신의 생각을 먼저 쓰면 열립니다';});}
+let t;document.addEventListener('input',()=>{refreshGates();clearTimeout(t);t=setTimeout(stats,250);});
+let teacher=false;function toggleTeacher(){teacher=!teacher;$$('.model').forEach(m=>m.classList.toggle('show',teacher));$$('details.teacher').forEach(d=>d.open=teacher);$('#tBtn').classList.toggle('on',teacher);$('#tBtn').textContent=teacher?'🔒 교사용 닫기':'🔑 교사용';}
+const has=(id,re)=>re.test(norm($('#'+id).value));
+// ── 차시 채점 시작
+function fr(id){const s=norm($('#'+id).value).replace(/[−–]/g,'-');let m;if((m=s.match(/^(-?\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/)))return +m[1]/+m[2];return s===''?NaN:+s;}
+const near=(id,v,e)=>Math.abs(fr(id)-v)<(e||1e-6);
+const ex=(id,re)=>re.test(norm($('#'+id).value).replace(/[−–]/g,'-').replace(/[\*×]/g,'').replace(/[’‘`]/g,"'"));
+function axes(c,x0,x1,y0,y1,L,B){const W=c.width,H=c.height,R=10,T=10;return {X:x=>L+(W-L-R)*(x-x0)/(x1-x0),Y:y=>H-B-(H-B-T)*(y-y0)/(y1-y0),W,H};}
+// ── 미분계수 탐색기
+let DV={a:1,b:-6,c:10};
+function dvSet(a,b,c){DV={a,b,c};const xm=-b/(2*a);$('#dvT').min=Math.floor(xm-3);$('#dvT').max=Math.ceil(xm+3);$('#dvT').value=Math.round((xm-2)*10)/10;dvDraw();}
+function dvDraw(){const c=$('#dvC');if(!c)return;const {a,b,c:cc}=DV,f=x=>a*x*x+b*x+cc,t=+$('#dvT').value;let h=+$('#dvH').value;if(Math.abs(h)<0.01)h=0.01*(h<0?-1:1);
+  $('#dvTv').textContent=t.toFixed(1);$('#dvHv').textContent=h.toFixed(2);
+  const xm=-b/(2*a),x0=xm-3.5,x1=xm+3.5,ys=[f(x0),f(x1),f(xm)],y0=Math.min(...ys)-1,y1=Math.max(...ys)+1,A=axes(c,x0,x1,y0,y1,20,16),g=c.getContext('2d');
+  g.clearRect(0,0,A.W,A.H);g.strokeStyle='#ddd';if(y0<0&&y1>0){g.beginPath();g.moveTo(A.X(x0),A.Y(0));g.lineTo(A.X(x1),A.Y(0));g.stroke();}
+  g.strokeStyle='#1c2b5a';g.lineWidth=1.8;g.beginPath();for(let x=x0;x<=x1;x+=0.02){const y=A.Y(f(x));x===x0?g.moveTo(A.X(x),y):g.lineTo(A.X(x),y);}g.stroke();
+  const d=2*a*t+b,sec=(f(t+h)-f(t))/h,ln=(m,col,w)=>{g.strokeStyle=col;g.lineWidth=w;g.beginPath();g.moveTo(A.X(x0),A.Y(f(t)+m*(x0-t)));g.lineTo(A.X(x1),A.Y(f(t)+m*(x1-t)));g.stroke();};
+  ln(sec,'#1e7fc9',1.3);ln(d,'#d62728',1.9);g.lineWidth=1;
+  g.fillStyle='#111';g.beginPath();g.arc(A.X(t),A.Y(f(t)),4,0,7);g.fill();g.fillText('P',A.X(t)-12,A.Y(f(t))-6);
+  g.fillStyle='#1e7fc9';g.beginPath();g.arc(A.X(t+h),A.Y(f(t+h)),4,0,7);g.fill();g.fillText('Q',A.X(t+h)+6,A.Y(f(t+h))-4);
+  const fs=(a===1?'':a===-1?'-':a)+'x^2'+(b?(b>0?'+':'-')+(Math.abs(b)===1?'':Math.abs(b))+'x':'')+(cc?(cc>0?'+':'-')+Math.abs(cc):'');
+  $('#dvOut').innerHTML='\\(f(x)='+fs+'\\), \\(f\'(t)=2('+a+')t+('+b+')\\)<br><span style="color:#1e7fc9">직선 \\(PQ\\)의 기울기 \\(\\frac{f(t+h)-f(t)}{h}=\\) <b>'+sec.toFixed(2)+'</b></span><br><span style="color:#d62728">접선의 기울기 \\(f\'('+t.toFixed(1)+')=\\) <b>'+d.toFixed(2)+'</b></span> '+(Math.abs(d)<0.05?'— 꼭짓점(기울기 0)!':d<0?'— 내리막':'— 오르막');mathAll($('#dvOut'));}
+dvSet(1,-6,10);
+function chk1(){const ok=ex('r1',/^(2\+h|h\+2)$/)&&near('r2',2);fb('fb1',ok,ok?'정답! \\(\\frac{(1+h)^2-1}{h}=2+h\\to2\\)':'\\((1+h)^2-1=2h+h^2\\)를 \\(h\\)로 나눠요.');}
+function chkA(){const ok1=has('m1',/기울기/)&&has('m2',/미분계수/)&&ex('m3',/^f'\(t\)$/),ok2=ex('s1',/^(A,?B|B,?A)$/i)&&ex('s2',/^C$/i)&&ex('s3',/^(D,?E|E,?D)$/i)&&['o1','o2','o3','o4'].every(id=>ex(id,/^<$/))&&ex('k1',/^f'\(t_?1\)<f'\(t_?2\)$/),
+  ok3=radio('w1')==='o'&&radio('w2')==='o'&&radio('w3')==='o'&&ex('y1',/^x=3$/)&&has('y2',/대칭/)&&has('g1',/같/)&&has('g2',/반대|다르/)&&near('g3',0),ok4=near('v1',0)&&has('v2',/커|크/)&&near('v3',0);
+  fb('fbA',ok1&&ok2&&ok3&&ok4,(ok1?'✔ 미분계수 \\(f\'(t)\\) ':'교과서 165쪽: 접선의 기울기, 미분계수, \\(f\'(t)\\). ')+(ok2?'✔ A·B 음수, C 0, D·E 양수, 모두 \\(<\\) ':'그래프에서 접선이 오른쪽 아래로 향하면 음수예요. 대소는 모두 \\(<\\), 지식 Plus는 \\(f\'(t_1)\\lt f\'(t_2)\\). ')+(ok3?'✔ 함께 하기 2·대칭 ':'함께 하기 2는 모두 ○, 곡선은 \\(x=3\\)에 대하여 대칭. ')+(ok4?'✔ 가장 낮은 곳의 기울기 0':'가장 낮은 곳에서 접선은 가로선(기울기 \\(0\\))이에요.'));}
+function chkB(){const ok1=has('c1',/평균\s*변화율/)&&has('c2',/순간\s*변화율/)&&ex('c3',/^ah\+2at\+b$/)&&ex('c4',/^2at\+b$/),ok2=ex('b1',/^2t-4$/)&&near('b2',-2)&&near('b3',0)&&near('b4',2),ok3=ex('l1',/^\(?176a-330\)?\/6$|^\(?88a-165\)?\/3$|^\(88\/3\)a-55$|^88a\/3-55$/)&&near('l2',0);
+  fb('fbB',ok1&&ok2&&ok3,(ok1?'✔ \\(f\'(t)=2at+b\\) ':'교과서 166쪽: 평균변화율, 순간변화율, \\(\\lim(ah+2at+b)=2at+b\\). ')+(ok2?'✔ \\(2t-4\\): \\(-2,\\ 0,\\ 2\\) ':'보기: \\(a=1,\\ b=-4\\)이므로 \\(f\'(t)=2t-4\\). ')+(ok3?'✔ \\(L\'(a)=\\frac{176a-330}{6}\\), \\(L\'\\left(\\frac{15}{8}\\right)=0\\) — 최솟값에서 미분계수 0!':'\\(L(a)=\\frac{88}{6}a^2-\\frac{330}{6}a+\\cdots\\)이므로 \\(L\'(a)=\\frac{2\\times88a-330}{6}\\) (예: (176a-330)/6).'));}
+function chkF(){const ok1=ex('f1',/^4t\+3$/)&&num('f2')===7,ok2=num('g1')===-6,ok3=$('#h1').checked&&$('#h2').checked&&!$('#h3').checked;
+  fb('fbF',ok1&&ok2&&ok3,(ok1?'기초 ✔ ':'기초: \\(f\'(t)=2\\times2t+3\\). ')+(ok2?'기본 ✔ \\(y=-3x^2+12x-11\\), \\(f\'(3)=-18+12=-6\\) ':'기본: 전개하면 \\(-3x^2+12x-11\\), \\(f\'(t)=-6t+12\\). ')+(ok3?'발전 ✔ ㄱ, ㄴ (\\(f\'(t)=2t\\)이므로 \\(c=0\\), \\(-b<0\\lt b\\)에서 \\(b>0\\); \\(a<-b\\)이므로 \\(a+b+c<0\\))':'발전: \\(f\'(t)=2t\\)는 \\(t\\)가 클수록 커요. 대소에서 \\(a<-b\\lt c=0\\lt b<-a\\).'));}
+// ── 차시 채점 끝
+function syncBefore(){const b=$('#beforeCopy');if(b)b.textContent=$('#before').value||'(①에서 쓴 내 생각이 여기에 보여요)';}
+$('#before').addEventListener('input',syncBefore);
+const FIELDS=()=>$$('input[type=text],input[type=number],input.blank-in,select,textarea');
+function saveAll(){const o={};FIELDS().forEach(e=>{if(e.id)o[e.id]=e.value;});$$('input[type=radio]:checked').forEach(r=>o['r:'+r.name]=r.value);try{localStorage.setItem('aimath_l30',JSON.stringify(o));alert('저장했습니다. 같은 브라우저에서 다시 열면 복원됩니다.');}catch(e){alert('이 환경에서는 브라우저 저장을 사용할 수 없습니다.');}}
+function loadAll(){try{const o=JSON.parse(localStorage.getItem('aimath_l30')||'null');if(!o)return;FIELDS().forEach(e=>{if(e.id&&o[e.id]!=null)e.value=o[e.id];});Object.keys(o).filter(k=>k.startsWith('r:')).forEach(k=>{const r=document.querySelector(`input[name="${k.slice(2)}"][value="${o[k]}"]`);if(r)r.checked=true;});}catch(e){}}
+function clearAll(){if(!confirm('모든 답안을 지울까요?'))return;try{localStorage.removeItem('aimath_l30');localStorage.removeItem('aimath_l30_cur');}catch(e){}location.reload();}
+document.querySelectorAll('.sb table').forEach(t=>{if(t.parentElement.classList.contains('tscroll'))return;const w=document.createElement('div');w.className='tscroll';t.parentNode.insertBefore(w,t);w.appendChild(t);});loadAll();buildNav();refreshGates();try{const c=Number(localStorage.getItem('aimath_l30_cur'));if(c>=0&&c<screens.length)cur=c;}catch(e){}render();
+function toggleRail(force){const off=force!==undefined?force:!document.body.classList.contains('rail-off');document.body.classList.toggle('rail-off',off);$('#railBtn').textContent=off?'▶ 왼쪽 메뉴 펼치기':'◀ 왼쪽 메뉴 접기';try{localStorage.setItem('aimath_rail_off',off?'1':'0');}catch(e){}}
+try{if(localStorage.getItem('aimath_rail_off')==='1')toggleRail(true);}catch(e){}
+</script>
+<!-- 자동 저장·답안 내려받기 시작 -->
+<script>
+/* 자동 저장 + 답안 내려받기 (2026-09-26 사용자 요청)
+   - 입력할 때마다 같은 브라우저에 자동 저장(기존 저장 키 그대로 사용 → 예전에 저장한 답도 이어서 복원)
+   - '💾 저장' 버튼 → '📄 답안 내려받기': 입력한 답을 A4 답안지로 정리해 새 창에 열고, 인쇄 창에서 'PDF로 저장'
+   add_credits.py가 각 차시 페이지 맨 끝에 넣는다. */
+(function () {
+  if (typeof FIELDS !== 'function') return;
+  var KEY = null;
+  try { KEY = (String(window.saveAll).match(/setItem\('([^']+)'/) || [])[1]; } catch (e) {}
+  if (!KEY) return;
+  var STU = 'aimath_student';
+
+  function silentSave() {
+    var o = {};
+    FIELDS().forEach(function (e) { if (e.id) o[e.id] = e.value; });
+    document.querySelectorAll('input[type=radio]:checked').forEach(function (r) { o['r:' + r.name] = r.value; });
+    try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {}
+  }
+  var t = null;
+  function later() { clearTimeout(t); t = setTimeout(silentSave, 400); }
+  document.addEventListener('input', later, true);
+  document.addEventListener('change', later, true);
+  window.addEventListener('pagehide', silentSave);
+  window.addEventListener('beforeunload', silentSave);
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  function fieldsOf(root) { return root.querySelectorAll('input, select, textarea'); }
+
+  function buildScreen(sc) {
+    var orig = fieldsOf(sc);
+    var has = Array.prototype.some.call(orig, function (e) { return e.type !== 'button' && e.type !== 'range' && e.type !== 'hidden'; });
+    if (!has) return '';
+    var cl = sc.cloneNode(true);
+    var cf = fieldsOf(cl);
+    for (var i = 0; i < orig.length; i++) {
+      var o = orig[i], c = cf[i];
+      if (!c) continue;
+      var tag = o.tagName.toLowerCase(), type = (o.type || '').toLowerCase();
+      if (type === 'radio' || type === 'checkbox') {
+        var lab = c.closest('label');
+        if (lab) { lab.classList.add(o.checked ? 'pick' : 'nopick'); if (o.checked) lab.insertAdjacentHTML('afterbegin', '✔ '); }
+        c.remove();
+      } else if (type === 'range' || type === 'button' || type === 'hidden' || type === 'file') {
+        c.remove();
+      } else if (tag === 'textarea') {
+        var d = document.createElement('div'); d.className = 'box';
+        d.textContent = o.value.trim() ? o.value : '(쓰지 않음)'; if (!o.value.trim()) d.classList.add('empty');
+        c.replaceWith(d);
+      } else if (tag === 'select') {
+        var s = document.createElement('span'); s.className = 'ans';
+        s.textContent = o.selectedIndex >= 0 && o.value ? o.options[o.selectedIndex].text : '(선택 안 함)';
+        c.replaceWith(s);
+      } else {
+        var sp = document.createElement('span'); sp.className = 'ans' + (o.value.trim() ? '' : ' empty');
+        sp.textContent = o.value.trim() ? o.value : '　　';
+        c.replaceWith(sp);
+      }
+    }
+    cl.querySelectorAll('details, .model, .acts, .fb, button, script, style, img, canvas, video, iframe, .links, .cvbar, .fq, .cap, .kicker .time').forEach(function (e) { e.remove(); });
+    cl.querySelectorAll('svg').forEach(function (e) { if (!e.closest('.katex')) e.remove(); });
+    var kick = cl.querySelector('.kicker'); var h2 = cl.querySelector('h2');
+    var head = '<div class="sh2"><b>' + esc(kick ? kick.textContent.trim() : '') + '</b> ' + esc(h2 ? h2.textContent.trim() : '') + '</div>';
+    var sh = cl.querySelector('.sh'); if (sh) sh.remove();
+    return '<section>' + head + cl.innerHTML + '</section>';
+  }
+
+  window.exportAnswers = function () {
+    silentSave();
+    var title = (document.querySelector('h1') || {}).textContent || document.title;
+    var stu = {}; try { stu = JSON.parse(localStorage.getItem(STU) || '{}'); } catch (e) {}
+    var body = Array.prototype.map.call(document.querySelectorAll('article.screen'), buildScreen).join('');
+    var now = new Date(); var date = now.getFullYear() + '. ' + (now.getMonth() + 1) + '. ' + now.getDate() + '.';
+    var css = 'body{font-family:Pretendard,"Noto Sans KR","Malgun Gothic",sans-serif;color:#1c2437;margin:0;padding:18px 22px;font-size:12.5px;line-height:1.55}'
+      + '.top{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 18px;border-bottom:2px solid #1c2b5a;padding-bottom:8px;margin-bottom:10px}'
+      + '.top h1{font-size:17px;margin:0;flex:1 1 100%}.top label{font-size:12.5px}.top input{font:inherit;border:0;border-bottom:1px solid #889;width:110px;padding:1px 4px}'
+      + '.bar{margin:0 0 12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.bar button{font:inherit;font-weight:700;padding:7px 14px;border-radius:8px;border:1px solid #3453d8;background:#3453d8;color:#fff;cursor:pointer}.bar small{color:#667}'
+      + 'section{border:1px solid #d8deea;border-radius:8px;padding:8px 12px;margin:0 0 10px;break-inside:avoid-page}.sh2{font-size:13.5px;color:#1c2b5a;margin:0 0 6px;border-bottom:1px dashed #cfd6e4;padding-bottom:4px}'
+      + '.ref,.src{display:none}.ans{display:inline-block;min-width:34px;padding:0 5px;margin:0 2px;border-bottom:1.5px solid #3453d8;color:#1d3fbf;font-weight:700}.ans.empty{border-bottom-color:#b8bfcc}'
+      + '.box{border:1px solid #c9d2e3;border-radius:6px;padding:6px 8px;margin:4px 0 8px;white-space:pre-wrap;min-height:24px;color:#1d3fbf}.box.empty{color:#99a}'
+      + 'label.nopick{color:#9aa3b5}label.pick{font-weight:700;color:#1d3fbf}table{border-collapse:collapse;margin:4px 0}td,th{border:1px solid #cfd6e4;padding:2px 6px}'
+      + 'p{margin:3px 0}.line{margin:4px 0}.tag,.tb-lab,.part-n{font-weight:700;margin-right:4px}.part-h small{display:none}.foot{color:#667;font-size:11px;margin-top:8px}'
+      + '@media print{.bar{display:none}body{padding:0}@page{size:A4;margin:12mm}}';
+    var html = '<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>' + esc(title) + ' 답안</title>'
+      + '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"><style>' + css + '</style></head><body>'
+      + '<div class="top"><h1>' + esc(title) + ' · 답안</h1><label>학번 <input id="sid" value="' + esc(stu.id || '') + '"></label><label>이름 <input id="snm" value="' + esc(stu.name || '') + '"></label><span>' + date + '</span></div>'
+      + '<div class="bar"><button onclick="window.print()">🖨 PDF로 저장 / 인쇄</button><small>인쇄 창의 ‘대상’에서 <b>PDF로 저장</b>을 고르면 파일로 받을 수 있어요. 학번·이름을 먼저 적어 주세요.</small></div>'
+      + body + '<div class="foot">『인공지능 수학』(씨마스) 차시별 학습 활동지 · 웹 활동지에서 내려받은 답안</div>'
+      + '<script>["sid","snm"].forEach(function(id){document.getElementById(id).addEventListener("input",function(){try{localStorage.setItem("' + STU + '",JSON.stringify({id:document.getElementById("sid").value,name:document.getElementById("snm").value}));}catch(e){}});});<\/script>'
+      + '</body></html>';
+    var w = window.open('', '_blank');
+    if (w) { w.document.open(); w.document.write(html); w.document.close(); return; }
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
+    a.download = title.replace(/[\\/:*?"<>|]/g, '').replace(/\s+/g, '_') + '_답안.html';
+    document.body.appendChild(a); a.click(); a.remove();
+  };
+  window.saveAll = window.exportAnswers;
+  document.querySelectorAll('[onclick="saveAll()"]').forEach(function (b) {
+    b.textContent = '📄 답안 내려받기';
+    b.title = '입력한 답은 자동 저장됩니다. 누르면 답안을 한 장으로 정리해 PDF로 저장할 수 있어요.';
+  });
+})();
+</script>
+<!-- 자동 저장·답안 내려받기 끝 -->
+</body>
+</html>

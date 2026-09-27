@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>22차시 확률을 이용한 예측 | 인공지능 수학 차시별 학습 활동지</title>
+<meta name="description" content="씨마스 『인공지능 수학』 Ⅳ-1-1 확률을 이용한 예측(교과서 130~133쪽) 22차시 학습 활동지 — 상대도수와 확률, 진단 검사 데이터, 윷가락의 확률">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{
+    --ink:#16181d; --ink2:#3c4150; --muted:#7a8194; --line:#e6e8ee; --line2:#d3d7e0;
+    --bg:#f3f4f8; --card:#fff; --navy:#1c2b5a; --p:#3453d8; --p-soft:#eef1fd; --p-line:#c7d0f7;
+    --acc:#ff6b2c; --acc-soft:#fff2ea; --ok:#178a4c; --ok-soft:#e7f6ee; --bad:#d13c3c; --bad-soft:#fdeeee;
+    --sup:#3453d8; --unsup:#7c3aed; --rl:#e0621b; --r:16px; --shadow:0 1px 2px rgba(20,25,50,.04),0 8px 24px -12px rgba(20,25,50,.18);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Pretendard,"Noto Sans KR","Malgun Gothic",sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;font-size:15.5px;-webkit-font-smoothing:antialiased}
+  a{color:var(--p)} button{font-family:inherit}
+  .topbar{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+  .topbar .in{max-width:1180px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:14px}
+  .brand{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+  .brand a{font-size:11.5px;color:var(--muted);text-decoration:none}
+  .brand strong{font-size:16px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .prog{flex:1;display:flex;align-items:center;gap:10px;min-width:120px}
+  .bar{flex:1;height:6px;background:var(--line);border-radius:999px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--p),#6d8cff);border-radius:999px;transition:width .35s}
+  .prog small{font-size:12px;color:var(--muted);white-space:nowrap}
+  .tools{display:flex;gap:6px;flex-wrap:wrap}
+  .ib{border:1px solid var(--line2);background:#fff;border-radius:10px;padding:7px 11px;font-size:12.5px;font-weight:600;color:var(--ink2);cursor:pointer;white-space:nowrap;text-decoration:none}
+  .ib:hover{border-color:var(--p);color:var(--p)} .ib.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .layout{max-width:1180px;margin:0 auto;padding:22px 20px 60px;display:grid;grid-template-columns:270px 1fr;gap:22px}
+  @media(max-width:900px){.layout{grid-template-columns:1fr;padding:14px 14px 40px}}
+  aside{position:sticky;top:66px;align-self:start;min-width:0} @media(max-width:900px){aside{position:static}}
+  @media(max-width:900px){.topbar .in{flex-wrap:wrap;padding:8px 14px}.prog{order:3;flex-basis:100%}.brand{flex:1}}
+  html,body{overflow-x:hidden}
+  .lesson{background:var(--navy);color:#fff;border-radius:var(--r);padding:18px 18px 16px;box-shadow:var(--shadow);background-image:radial-gradient(120% 90% at 100% 0%,rgba(109,140,255,.35),transparent 60%)}
+  .lesson .no{font-size:12px;letter-spacing:.12em;opacity:.8;font-weight:700}
+  .lesson h1{margin:4px 0 6px;font-size:21px;font-weight:800;line-height:1.3}
+  .lesson p{margin:0;font-size:12.5px;opacity:.85}
+  .goalbox{margin-top:10px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.55}
+  .goalbox b{color:#ffd48a}
+  .dl{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+  .dl a{flex:1;text-align:center;background:#fff;color:var(--navy);text-decoration:none;font-size:12px;font-weight:700;border-radius:9px;padding:7px 8px}
+  .steps{margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:8px;box-shadow:var(--shadow)}
+  .st{border-radius:12px;padding:8px 10px;cursor:pointer;display:flex;gap:10px;align-items:flex-start}
+  .st:hover{background:#f6f7fb}
+  .st .n{width:24px;height:24px;border-radius:8px;background:#eef0f5;color:var(--muted);font-weight:800;font-size:12px;display:grid;place-items:center;flex:none;margin-top:2px}
+  .st .t{font-size:13.5px;font-weight:700;color:var(--ink2);display:flex;flex-direction:column}
+  .st .t small{font-weight:500;color:var(--muted);font-size:11.5px}
+  .st.cur{background:var(--p-soft)} .st.cur .n{background:var(--p);color:#fff} .st.done .n{background:var(--ok-soft);color:var(--ok)}
+  .sub{display:none;flex-direction:column;gap:2px;margin:0 0 6px 42px} .st.cur + .sub{display:flex}
+  .sub button{border:0;background:none;text-align:left;font-size:12.5px;color:var(--muted);padding:3px 8px;border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:6px}
+  .sub button:hover{background:#fff;color:var(--p)} .sub button.cur{color:var(--p);font-weight:700;background:#fff}
+  .sub button i{width:6px;height:6px;border-radius:50%;background:var(--line2);flex:none} .sub button.done i{background:var(--ok)}
+  @media(max-width:900px){.steps{display:flex;overflow-x:auto;gap:4px;padding:6px}.st{flex:none;padding:6px 10px}.st .t small{display:none}.sub{display:none!important}.lesson .goalbox{display:none}}
+  .stage{min-width:0}
+  .screen{display:none;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);animation:in .28s ease}
+  .screen.cur{display:block} @keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .sh{padding:20px 26px 14px;border-bottom:1px solid var(--line);display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+  .sh .kicker{font-size:12px;font-weight:700;color:var(--p);letter-spacing:.04em;display:flex;gap:8px;align-items:center}
+  .sh .kicker .time{color:var(--acc);background:var(--acc-soft);border-radius:999px;padding:1px 9px;font-size:11.5px}
+  .sh h2{margin:4px 0 0;font-size:20px;font-weight:800;line-height:1.35;flex:1 1 100%}
+  .sh .ref{font-size:12.5px;color:var(--muted);flex:1 1 100%}
+  .sb{padding:18px 26px 22px} @media(max-width:600px){.sh,.sb{padding-left:16px;padding-right:16px}}
+  .why{font-size:13px;color:var(--ink2);background:#f7f8fc;border:1px solid var(--line);border-left:3px solid var(--p);border-radius:10px;padding:8px 12px;margin:0 0 14px}
+  .prompt{font-weight:700;margin:14px 0 6px;font-size:15px} .prompt:first-child{margin-top:0}
+  /* 교과서 읽기 */
+  .tb{background:#fffdf7;border:1px solid #f0e2bd;border-radius:12px;padding:12px 16px;margin:6px 0 12px;font-size:14.5px;line-height:1.8}
+  .tb .lab{display:inline-block;font-size:11px;font-weight:800;color:#fff;background:#b45309;border-radius:6px;padding:1px 8px;margin-right:6px;vertical-align:2px;letter-spacing:.04em}
+  .tb b{color:#8a4b06}
+  .tb .fig{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+  @media(max-width:700px){.tb .fig{grid-template-columns:1fr}}
+  .tb .fig div{background:#fff;border:1px solid #f0e2bd;border-radius:10px;padding:8px 10px;font-size:13px}
+  .tb .fig .arrow{font-family:ui-monospace,Consolas,monospace;background:#f7f2e4;border-radius:8px;padding:5px 8px;text-align:center;font-size:13px;margin-top:4px}
+  .tag{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:var(--ink2);border-radius:6px;padding:1px 7px;margin-right:6px;vertical-align:2px;white-space:nowrap}
+  .tag.tb{background:#111}.tag.lv1{background:var(--ok)}.tag.lv2{background:var(--acc)}.tag.lv3{background:var(--unsup)}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0}
+  input[type=text],input[type=number],select,textarea{font-family:inherit;font-size:14.5px;border:1.5px solid var(--line2);border-radius:10px;padding:9px 11px;background:#fff;color:var(--ink);transition:.15s}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--p);box-shadow:0 0 0 3px var(--p-soft)}
+  input.short{width:86px;text-align:center}
+  textarea{width:100%;min-height:86px;resize:vertical;line-height:1.6} textarea.s{min-height:58px}
+  .opt{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line2);border-radius:999px;padding:6px 14px;cursor:pointer;font-size:14px;background:#fff}
+  .opt:hover{border-color:var(--p)} .opt input{accent-color:var(--p)}
+  table{border-collapse:separate;border-spacing:0;width:100%;margin:8px 0;font-size:14.5px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:9px 10px;text-align:center;vertical-align:middle}
+  th:last-child,td:last-child{border-right:0} tr:last-child td{border-bottom:0}
+  th{background:#f6f7fb;font-weight:700;color:var(--ink2);font-size:13.5px}
+  td.l,th.l{text-align:left} td textarea{min-height:44px;font-size:13.5px} td input[type=text]{width:100%}
+  .pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;color:#fff}
+  .pill.sup{background:var(--sup)}.pill.unsup{background:var(--unsup)}.pill.rl{background:var(--rl)}
+  .ba{display:grid;grid-template-columns:1fr 1fr;gap:10px} @media(max-width:700px){.ba{grid-template-columns:1fr}}
+  .bab{border:1.5px dashed var(--line2);border-radius:12px;padding:10px 12px;background:#fcfcfe} .bab h4{margin:0 0 6px;font-size:13px;color:var(--muted)}
+  .hint{font-size:12.5px;color:var(--muted);margin-top:6px}
+  .btn{border:0;border-radius:10px;padding:9px 15px;font-weight:700;cursor:pointer;font-size:13.5px;transition:.15s;display:inline-flex;align-items:center;gap:6px}
+  .btn.p{background:var(--p);color:#fff} .btn.g{background:#eef0f5;color:var(--ink2)} .btn.line{background:#fff;border:1.5px solid var(--line2);color:var(--ink2)}
+  .btn:disabled{opacity:.45;cursor:not-allowed} .btn:not(:disabled):hover{filter:brightness(1.05);transform:translateY(-1px)}
+  .acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+  .fb{font-size:13.5px;margin-top:10px;padding:9px 12px;border-radius:10px;display:none}
+  .fb.ok{display:block;background:var(--ok-soft);color:var(--ok)} .fb.bad{display:block;background:var(--bad-soft);color:var(--bad)} .fb.info{display:block;background:var(--p-soft);color:var(--p)}
+  .model{display:none;background:#fffaf1;border:1px solid #ffe3b3;border-radius:12px;padding:12px 16px;font-size:14px;margin-top:12px;line-height:1.7}
+  .model.show{display:block} .model b{color:#b45309} .model .src{display:block;font-size:12px;color:#8a6d3b;margin-top:6px}
+  .kw{display:inline-block;background:#eef1fd;border:1px solid var(--p-line);border-radius:6px;padding:0 6px;font-size:12.5px;margin:2px} .kw.hit{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+  .selfchk td label{margin:0 6px;cursor:pointer}
+  .foot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 26px;border-top:1px solid var(--line);background:#fafbfd;border-radius:0 0 var(--r) var(--r)}
+  .foot .st-txt{font-size:12.5px;color:var(--muted)} .foot .st-txt b{color:var(--ok)} .nav{display:flex;gap:8px}
+  /* 링크 카드 */
+  .links{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+  .link{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;transition:.15s}
+  .link:hover{border-color:var(--p);box-shadow:0 10px 24px -12px rgba(52,83,216,.4);transform:translateY(-2px)}
+  .link .th{aspect-ratio:3/2;background:#eef0f5;overflow:hidden} .link .th img{width:100%;height:100%;object-fit:cover;display:block}
+  .link .bd{padding:10px 12px 12px}
+  .link .k{font-size:10.5px;font-weight:700;color:#fff;background:var(--muted);border-radius:6px;padding:1px 7px;margin-right:5px}
+  .link .k.v{background:#d13c3c}.link .k.t{background:var(--ok)}.link .k.s{background:var(--p)}.link .k.g{background:#111}.link .k.n{background:var(--acc)}.link .k.d{background:#6b4f2a}
+  .link .src{font-size:10.5px;color:var(--muted)}
+  .link b{display:block;font-size:14.5px;margin-top:4px;line-height:1.35}
+  .link p{margin:4px 0 0;font-size:12.5px;color:var(--muted);line-height:1.5}
+  .link .task{margin-top:7px;font-size:12.5px;color:var(--ink2);background:#f6f7fb;border-radius:8px;padding:6px 8px;line-height:1.5}
+  details.teacher{margin-top:14px} details.teacher summary{cursor:pointer;font-weight:700;color:#b45309;font-size:13.5px}
+  .ans{background:#fffaf1;border:1px solid #ffe3b3;border-radius:12px;padding:10px 14px;font-size:14px;margin-top:6px;line-height:1.7} .ans b{color:#b45309}
+  /* 반응형 보강 */
+  .topbar .in,.layout{max-width:1440px}
+  .fig>*,.part-h>div,.ba>*,.lab-b>*{min-width:0}
+  .tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0}
+  .tscroll>table{margin:0;min-width:100%}
+  img{max-width:100%;height:auto}
+  @media(max-width:1024px) and (min-width:901px){.layout{grid-template-columns:230px 1fr}}
+  @media(max-width:900px){.tools .ib{padding:6px 9px;font-size:12px}}
+  @media(max-width:600px){
+    body{font-size:15px}
+    .sh h2{font-size:19px;line-height:1.4}
+    input[type=text],input[type=number],select,textarea{font-size:16px}  /* iOS 확대 방지 */
+    input.short{width:60px;padding:8px 6px}
+    .blank-in{max-width:100%}
+    .tscroll>table{width:max-content;min-width:100%}
+    .tscroll td,.tscroll th{white-space:nowrap}
+    .tscroll td.l{white-space:normal;min-width:180px}
+    .opt{padding:8px 14px}
+    .row,.line{line-height:2.1}
+    .foot{position:sticky;bottom:0;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);z-index:5}
+    .foot .nav .btn{padding:12px 14px}
+    .links{grid-template-columns:1fr 1fr;gap:10px}
+    .tools .ib{flex:1 1 auto;text-align:center}
+  }
+  @media(max-width:420px){.links{grid-template-columns:1fr}}
+  .site-foot{max-width:1440px;margin:0 auto;padding:6px 20px 28px;text-align:center;color:var(--muted);font-size:12.5px;line-height:1.8}
+  .site-foot b{color:var(--ink2);font-size:13.5px}
+</style>
+<style>
+  .fig{display:grid;grid-template-columns:minmax(0,46%) 1fr;gap:18px;align-items:center;margin:4px 0 8px}
+  @media(max-width:760px){.fig{grid-template-columns:1fr}}
+  .fig img{width:100%;border-radius:14px;border:1px solid var(--line);display:block;background:#fff}
+  .wide{width:100%;border-radius:14px;border:1px solid var(--line);display:block;margin:2px 0 10px}
+  .cap{font-size:12px;color:var(--muted);margin-top:4px;text-align:center}
+  .blank-in{width:108px;text-align:center;border:0;border-bottom:2px solid var(--p);border-radius:0;padding:4px 2px;font-weight:700;color:var(--p);background:transparent}
+  .blank-in:focus{box-shadow:none;border-bottom-color:var(--acc)}
+  .line{font-size:15px;line-height:2.1}
+  .tb-lab{display:inline-block;font-size:11px;font-weight:800;color:#fff;background:#b45309;border-radius:6px;padding:1px 8px;margin-right:6px;vertical-align:2px}
+  .qr{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:center;background:#eef3fb;border:1px solid #cdd9f2;border-radius:16px;padding:16px}
+  @media(max-width:600px){.qr{grid-template-columns:1fr;text-align:center}}
+  .qr img{width:140px;height:140px;image-rendering:pixelated;background:#fff;border-radius:10px;padding:6px}
+  .go{display:inline-flex;gap:6px;align-items:center;background:var(--p);color:#fff;text-decoration:none;font-weight:700;border-radius:10px;padding:9px 14px;font-size:14px}
+  .three{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px}
+  @media(max-width:760px){.three{grid-template-columns:1fr}}
+  .three div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fbfbfe;font-size:14.5px;line-height:1.9}
+  .three b{display:block;margin-bottom:2px}
+
+  .part{padding:4px 0 22px;margin-bottom:18px;border-bottom:1px dashed var(--line2)}
+  .part:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+  .part-h{display:flex;gap:10px;align-items:center;margin:4px 0 12px}
+  .part-n{width:26px;height:26px;border-radius:50%;background:var(--p);color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center;flex:none}
+  .part-h b{display:block;font-size:16px}
+  .part-h small{display:block;font-size:12px;color:var(--muted)}
+
+  /* 왼쪽 박스 접기/펼치기 */
+  .rail-toggle{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:40;border:1px solid var(--line2);border-left:0;background:#fff;color:var(--ink2);
+    border-radius:0 12px 12px 0;padding:14px 7px;cursor:pointer;font-weight:700;font-size:12.5px;writing-mode:vertical-rl;letter-spacing:.08em;box-shadow:var(--shadow)}
+  .rail-toggle:hover{color:var(--p);border-color:var(--p)}
+  body.rail-off aside{display:none}
+  body.rail-off .layout{grid-template-columns:1fr}
+  @media(max-width:900px){.rail-toggle{display:none}}
+
+  .home{display:inline-flex;align-items:center;gap:6px;flex:none;text-decoration:none;background:var(--navy);color:#fff;border-radius:12px;padding:8px 12px 8px 10px;font-weight:700;font-size:13px;box-shadow:0 4px 12px -6px rgba(28,43,90,.6);transition:.15s}
+  .home:hover{background:var(--p);transform:translateY(-1px)}
+  @media(max-width:600px){.home span{display:none}.home{padding:8px}}
+  .lab{margin-top:14px;border:1px solid #cdd9f2;background:#f6f9ff;border-radius:16px;padding:14px 16px}
+  .lab-h{font-weight:800;color:var(--navy);margin-bottom:10px}.lab-h small{font-weight:400;color:var(--muted);margin-left:8px}
+  .lab-b{display:grid;grid-template-columns:260px 1fr;gap:18px;align-items:center}
+  @media(max-width:600px){.lab-b{grid-template-columns:1fr}}
+  #labSvg{width:100%;max-width:260px;background:#fff;border-radius:12px;border:1px solid var(--line)}
+  .lab-c{display:flex;flex-direction:column;gap:10px;font-size:14.5px}.lab-c label{display:flex;align-items:center;gap:10px}
+  .lab-c input[type=range]{flex:1;accent-color:var(--p)}.lab-c b{min-width:34px;text-align:right}
+  .lab-c select{font:inherit;padding:4px 8px;border-radius:8px;border:1px solid var(--line2)}
+  .lab-msg{background:#fff;border:1px dashed var(--line2);border-radius:10px;padding:8px 12px;font-size:14px}.lab-msg.ok{border-color:#1f9d6a;color:#137a52;background:#eefaf3}
+  .lab-note{font-size:12.5px;color:var(--muted);margin:8px 0 0}
+  table.tt td,table.tt th{padding:6px 4px}
+  .cv3{display:grid;grid-template-columns:1fr 1.25fr 1.25fr;gap:26px;margin:6px 0 4px;position:relative}
+  .cvb{border-radius:14px;padding:12px 14px;font-size:13.5px;line-height:1.6;position:relative}
+  .cvb h5{margin:-24px auto 8px;width:max-content;background:#fff;border:1.5px solid currentColor;border-radius:999px;padding:2px 16px;font-size:13.5px}
+  .cvb p{margin:0 0 6px}
+  .cvb.f{background:#f1f7e4;color:#4a6b1e}.cvb.k{background:#e7f3fb;color:#1f5f8b}.cvb.r{background:#fbeaf1;color:#9a2d5b}
+  .cvb p{color:var(--ink)}
+  .cvb:not(:last-child)::after{content:"➜";position:absolute;right:-21px;top:45%;color:#6cc4c9;font-size:18px}
+  @media(max-width:760px){.cv3{grid-template-columns:1fr;gap:30px}.cvb:not(:last-child)::after{content:"⬇";right:auto;left:50%;top:auto;bottom:-26px}}
+  /* 22차시 */
+  .tt td,.tt th{padding:5px 6px;text-align:center}
+  .cvbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+  .sel{font-size:14px;padding:3px 4px}
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="mathAll()"></script>
+<script>function mathAll(el){if(window.renderMathInElement)renderMathInElement(el||document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false});}</script>
+<style>.katex{font-size:1.08em}</style>
+<!-- 넓은 화면 시작 -->
+<style>
+  @media(min-width:1500px){.topbar .in,.layout,.site-foot{max-width:1720px}.links{grid-template-columns:repeat(auto-fill,minmax(max(200px,calc((100% - 48px)/5)),1fr))}}
+  @media(max-width:1100px){.topnav{display:none!important}}
+  /* 노트북·넓은 화면에서 글씨가 작다는 요청(2026-09-26): 페이지 전체를 약 3단계 확대 */
+  @media(min-width:1024px){body{zoom:1.25}}
+  @media(min-width:1440px){body{zoom:1.35}}
+  @media(min-width:1900px){body{zoom:1.5}}
+</style>
+<!-- 넓은 화면 끝 -->
+</head>
+
+<body>
+
+<div class="topbar"><div class="in">
+  <a class="home" href="index.html" title="메인으로" aria-label="메인으로"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg><span>메인</span></a>
+  <div class="brand"><a href="index.html">인공지능 수학 · 차시별 학습 활동지</a><strong>22차시 확률을 이용한 예측</strong></div>
+<!-- 위 차시 이동 시작 --><span class="topnav" style="display:flex;gap:6px"><a href="lesson21.html" title="21차시 합성곱과 필터" style="padding:4px 9px;border:1px solid var(--line,#dde3ee);border-radius:8px;text-decoration:none;color:inherit;font-size:13px;white-space:nowrap">◀ 21차시</a><a href="lesson23.html" title="23차시 조건이 주어진 경우의 예측" style="padding:4px 9px;border:1px solid var(--line,#dde3ee);border-radius:8px;text-decoration:none;color:inherit;font-size:13px;white-space:nowrap">23차시 ▶</a></span><!-- 위 차시 이동 끝 -->
+  <div class="prog"><div class="bar"><i id="barFill"></i></div><small id="progTxt">0 / 0</small></div>
+  <div class="tools">
+    <a class="ib" href="../22차시_확률을_이용한_예측_학생활동지.pdf" target="_blank">🖨 학생 활동지 PDF(A4 2쪽)</a>
+    <a class="ib" href="../22차시_확률을_이용한_예측_학생활동지.hwpx" download>📄 한글 파일(HWPX)</a>
+    <button class="ib" onclick="saveAll()">💾 저장</button>
+    <button class="ib" onclick="clearAll()" title="모든 답안 지우기">↺</button>
+  </div>
+</div></div>
+
+<button class="rail-toggle" id="railBtn" onclick="toggleRail()" title="왼쪽 박스 접기/펼치기">◀ 왼쪽 메뉴 접기</button>
+<div class="layout">
+<aside>
+  <div class="lesson" onclick="if(!event.target.closest('a'))toggleRail()" style="cursor:pointer" title="누르면 왼쪽 박스를 접습니다">
+    <div class="no">Ⅳ. 예측과 최적화 › 1. 경향성과 예측 › 1. 확률을 이용한 예측</div>
+    <h1>22차시 · 확률을 이용한 예측</h1>
+    <p>씨마스 교과서 130~133쪽 · 지도서 Ⅳ-1-1 · 성취기준 [12인수04-01]</p>
+    <div class="goalbox"><b>활동 목표</b> 데이터를 분석하여 사건이 일어날 확률을 구하고 이를 예측에 이용할 수 있다. <span style="opacity:.75">(지도서 지도 목표 재구성)</span></div>
+    <div class="dl"><a href="../22차시_확률을_이용한_예측_학생활동지.pdf" target="_blank">활동지 PDF</a><a href="../22차시_확률을_이용한_예측_학생활동지.hwpx" download>한글 HWPX</a></div>
+  </div>
+  <nav class="steps" id="stepNav"></nav>
+</aside>
+
+<div class="stage" id="stage">
+
+<!-- ① -->
+<article class="screen" data-step="1" data-stitle="마중 퀴즈" data-time="5분" data-title="복습 · 생각 열기" data-need="before">
+  <div class="sh"><div class="kicker">① 마중 퀴즈 <span class="time">5분</span></div>
+    <h2>‘사람 89%’는 무슨 뜻일까?</h2><div class="ref">21차시 복습(교과서 117쪽) · 교과서 130쪽 AI 프롤로그</div></div>
+  <div class="sb">
+    <div class="line"><b>[21차시 복습]</b> \(6\times6\) 행렬 \(A\)에 \(3\times3\) 필터 \(B\)를 1칸씩 옮기며 구한 \(A\circledast B\)는 <input type="number" class="short" id="r1" data-min="1"> \(\times\) <input type="number" class="short" id="r2" data-min="1"> 행렬</div>
+    <div class="acts"><button class="btn p" onclick="chk1()">확인</button></div><div class="fb" id="fb1"></div>
+    <div class="fig" style="margin-top:14px">
+      <div><img src="assets/lesson22/photo_history.jpg" alt="라플라스 초상화" style="max-width:220px;margin:0 auto">
+        <div class="cap">▲ 라플라스(1749~1827)<br><span style="font-size:11px">P. Guérin 그림, <a href="https://commons.wikimedia.org/wiki/File:Pierre-Simon_Laplace.jpg" target="_blank" rel="noopener">위키미디어 공용</a>(퍼블릭 도메인)</span></div></div>
+      <div><p class="prompt"><span class="tb-lab">교과서 130쪽</span>자율주행 인공지능은 앞의 대상을 ‘사람 89%’, ‘신호등 98%’처럼 판단해요.</p>
+        <img src="assets/lesson22/fig_car.jpg" alt="자율주행 자동차 앞 유리에 보행자·신호등·자동차가 확률과 함께 표시된 장면" style="max-width:360px;border-radius:10px;margin:0 0 8px">
+        <p style="margin:0 0 8px">라플라스는 확률을 각 경우가 일어나는 정도가 같을 때, 일어날 수 있는 모든 경우의 수에 대한 사건이 일어나는 경우의 수의 비율로 정의했어요(수학적 확률, 지도서 206쪽).</p>
+        <p class="prompt">‘사람 89%’는 무엇을 뜻하고, 인공지능은 이 수를 어떻게 얻었을까? <small style="font-weight:400;color:var(--muted)">(내 생각 — ④에서 다시 봅니다)</small></p>
+        <textarea id="before" placeholder="지금 아는 만큼 써 보자."></textarea></div>
+    </div>
+  </div>
+</article>
+
+<!-- ② -->
+<article class="screen" data-step="2" data-stitle="교과서 활동 ➊" data-time="15분" data-title="교과서 131~133쪽" data-need="w1,w2,w3,think,n8,p8,k2,s1,s2,s3,t1,t2,t3,top">
+  <div class="sh"><div class="kicker">② 교과서 활동 ➊ <span class="time">15분</span></div>
+    <h2>상대도수와 확률</h2><div class="ref">교과서 131쪽 확률의 뜻·생각 열기 → 132쪽 진단 검사 데이터 → 133쪽 증상별 확률</div></div>
+  <div class="sb">
+    <div class="part"><div class="part-h"><span class="part-n">1</span><div><b>상대도수로 구하는 확률</b><small>교과서 131쪽</small></div></div>
+      <div class="fig">
+        <div><img src="assets/lesson22/fig_rel.jpg" alt="윷가락을 던진 횟수가 많아질수록 등이 나온 상대도수가 0.6에 가까워지는 그래프"></div>
+        <div><div class="line">동일한 조건에서 실험이나 관찰을 여러 번 반복할 때, 반복 횟수가 많아짐에 따라 사건 \(A\)가 일어나는 <input class="blank-in" id="w1" style="width:80px" data-min="2">가 일정한 값 \(p\)에 가까워지면 \(p\)를 사건 \(A\)가 일어날 <input class="blank-in" id="w2" style="width:60px" data-min="2">이라 한다.</div>
+          <div class="line"><span class="tb-lab">지식 Plus</span>동전의 앞면이 나올 확률은 \(\frac{1}{2}\)이지만, 감염병은 감염될 가능성과 감염되지 않을 가능성이 같지 않으므로 통계 데이터의 <input class="blank-in" id="w3" style="width:80px" data-min="2">를 이용한다.</div></div>
+      </div>
+      <div class="fig" style="margin-top:10px">
+        <div><img src="assets/lesson22/fig_sick.jpg" alt="교과서 131쪽 삽화: 열이 나고 간이 검사를 하는 학생"></div>
+        <div><p class="prompt"><span class="tb-lab">131쪽 생각 열기</span>발열과 오한을 느낀 소윤이가 감염병에 걸렸는지 확인하려고 해요.</p>
+          <p style="margin:0 0 6px;font-size:14px">1단계 체온이 37.5℃ 이상인가? → 2단계 기침, 오한, 근육통, 인후통, 미각 손실 등 증상이 있는가? → 3단계 간이 진단 검사 결과가 양성인가? → 4단계 전문가의 진단 검사 결과가 양성인가?</p>
+          <p class="prompt">단계별로 감염 여부를 어떻게 예측하는 것이 합리적일까?</p>
+          <textarea class="s" id="think"></textarea>
+          <div class="acts"><button class="btn g" data-need="think" data-model="mTh" onclick="reveal(this)">예시 답안과 비교</button></div>
+          <div class="model" id="mTh">감염병의 임상 증상의 유무와 진단 검사의 결과에 따라 감염병에 걸렸을 가능성을 확률로 수치화하여 예측하는 것이 합리적일 수 있다.<span class="src">지도서 205쪽 생각 열기 예시 답안</span></div></div>
+      </div>
+      <div class="acts"><button class="btn p" onclick="chkA()">빈칸 확인</button></div><div class="fb" id="fbA"></div>
+    </div>
+    <div class="part"><div class="part-h"><span class="part-n">2</span><div><b>데이터로 확률을 구하여 예측하기</b><small>교과서 132~133쪽</small></div></div>
+      <p style="margin:0 0 6px">어느 고등학교 학생 100명 중 80명은 세 가지 증상이 모두 없었고 진단 검사 결과도 모두 음성이었어요. 나머지 20명의 데이터예요.</p>
+      <div style="overflow-x:auto"><table class="tt" id="t20"></table></div>
+      <div class="line">검사 결과가 양성인 학생 <input type="number" class="short" id="n8" data-min="1">명 → (양성일 확률) \(=\) <input class="blank-in" id="p8" style="width:80px" data-min="1"> → 인공지능은 25명 중 <input type="number" class="short" id="k2" data-min="1">명꼴로 이 질병에 걸렸을 것으로 예측</div>
+      <div class="line"><span class="tb-lab">133쪽</span>증상이 있는 학생 수: 발열 <input type="number" class="short" id="s1" data-min="1">명, 기침 <input type="number" class="short" id="s2" data-min="1">명, 미각 손실 <input type="number" class="short" id="s3" data-min="1">명</div>
+      <div class="line">각 증상이 있을 확률: 발열 <input class="blank-in" id="t1" style="width:60px" data-min="1">, 기침 <input class="blank-in" id="t2" style="width:60px" data-min="1">, 미각 손실 <input class="blank-in" id="t3" style="width:60px" data-min="1"> → 한 증상이 있다면 <input class="blank-in" id="top" style="width:70px" data-min="2">일 것으로 예측</div>
+      <div class="acts"><button class="btn p" onclick="chkB()">확인</button></div><div class="fb" id="fbB"></div>
+    </div>
+  </div>
+</article>
+
+<!-- ③ -->
+<article class="screen" data-step="3" data-stitle="교과서 활동 ➋" data-time="10분" data-title="교과서 133쪽 · 직접 해 보기" data-need="ya,yb,yc,ymax,big1,big2,qr1">
+  <div class="sh"><div class="kicker">③ 교과서 활동 ➋ <span class="time">10분</span></div>
+    <h2>확률을 이용하여 예측하기</h2><div class="ref">교과서 133쪽 함께 하기 1(윷가락) → 웹 윷가락 던지기 모의실험 → 직접 해 보기(QR)</div></div>
+  <div class="sb">
+    <div class="part"><div class="part-h"><span class="part-n">1</span><div><b>등이 나올 확률이 가장 큰 윷가락은?</b><small>교과서 133쪽 함께 하기 1</small></div></div>
+      <div class="fig">
+        <div><img src="assets/lesson22/fig_yut.jpg" alt="윷가락을 던지는 학생들"></div>
+        <div><p style="margin:0 0 6px">단면의 모양이 서로 다른 세 윷가락 \(A,\ B,\ C\)를 각각 100회, 120회, 140회 던진 결과예요. 등이 나올 확률을 각각 \(a,\ b,\ c\)라 하자.</p>
+          <table class="tt"><tr><th>(단위: 회)</th><th>\(A\)</th><th>\(B\)</th><th>\(C\)</th></tr><tr><td>등</td><td>\(58\)</td><td>\(72\)</td><td>\(63\)</td></tr><tr><td>배</td><td>\(42\)</td><td>\(48\)</td><td>\(77\)</td></tr><tr><td>합계</td><td>\(100\)</td><td>\(120\)</td><td>\(140\)</td></tr></table>
+          <div class="line">(1) \(a=\) <input class="blank-in" id="ya" style="width:60px" data-min="1">, \(b=\) <input class="blank-in" id="yb" style="width:60px" data-min="1">, \(c=\) <input class="blank-in" id="yc" style="width:60px" data-min="1"> <small style="color:var(--muted)">(분수는 29/50처럼)</small></div>
+          <div class="line">(2) 등이 나올 확률이 가장 큰 윷가락: <input class="blank-in" id="ymax" style="width:40px" data-min="1"></div></div>
+      </div>
+      <div class="line"><span class="tb-lab">132쪽 지식 Plus</span>상대도수로 확률을 구할 때 전체 도수가 <input class="blank-in" id="big1" style="width:50px" data-min="1">수록 신뢰도가 높은 확률을 구할 수 있다.</div>
+      <div class="line"><span class="tb-lab">지도서 206쪽</span>인공지능은 일어날 수 있는 모든 사건 가운데 확률이 유의미하게 가장 <input class="blank-in" id="big2" style="width:50px" data-min="1"> 사건이 일어날 것으로 예측한다.</div>
+      <div class="acts"><button class="btn p" onclick="chkC()">확인</button></div><div class="fb" id="fbC"></div>
+    </div>
+    <div class="part"><div class="part-h"><span class="part-n">2</span><div><b>웹 윷가락 던지기 모의실험</b><small>교과서 133쪽 윷가락의 확률로 던져요 — 던질수록 상대도수는 어떻게 될까?</small></div></div>
+      <div class="cvbar"><select class="sel" id="ySt" onchange="yReset()"><option value="0">윷가락 A</option><option value="1" selected>윷가락 B</option><option value="2">윷가락 C</option></select>
+        <button class="btn" onclick="yThrow(10)">10번</button><button class="btn" onclick="yThrow(100)">100번</button><button class="btn" onclick="yThrow(1000)">1000번</button><button class="btn" onclick="yReset()">처음으로</button></div>
+      <canvas id="yC" width="560" height="200" style="width:100%;max-width:560px;border:1px solid #ccd;border-radius:10px;background:#fff"></canvas>
+      <div class="line" id="yOut" style="font-size:14px"></div>
+    </div>
+    <div class="part"><div class="part-h"><span class="part-n">3</span><div><b>▶ 직접 해 보기 — 동전 던지기로 상대도수와 확률 보기</b><small>Seeing Theory · 브라운 대학교 · 영어</small></div></div>
+      <div class="qr">
+        <img src="assets/lesson22/qr_prob.png" alt="Seeing Theory 기초 확률 QR 코드">
+        <div><p style="margin:0 0 8px">QR로 접속해 ‘Chance Events’에서 동전을 10번, 100번 이상 던져 보고 앞면이 나온 상대도수의 변화를 관찰하자.</p>
+          <a class="go" href="https://seeing-theory.brown.edu/basic-probability/index.html" target="_blank" rel="noopener">Seeing Theory 열기 ↗</a></div>
+      </div>
+      <p class="prompt" style="margin-top:12px">던진 횟수가 적을 때와 많을 때 앞면의 상대도수는 어떻게 달랐나요?</p>
+      <textarea class="s" id="qr1"></textarea>
+      <div class="acts"><button class="btn g" data-need="qr1" data-model="mQr" onclick="reveal(this)">예시 답안과 비교</button></div>
+      <div class="model" id="mQr">던진 횟수가 적을 때는 앞면의 상대도수가 \(\frac{1}{2}\)에서 크게 벗어나기도 하지만, 던진 횟수가 많아질수록 상대도수가 \(\frac{1}{2}\)에 가까워진다. 반복 횟수가 많아짐에 따라 상대도수가 가까워지는 일정한 값이 확률이다.<span class="src">교과서 131쪽 · 지도서 206쪽 지도상의 유의점</span></div>
+    </div>
+  </div>
+</article>
+
+<!-- ④ -->
+<article class="screen" data-step="4" data-stitle="핵심 질문" data-time="10분" data-title="왜 상대도수로 예측할까?" data-need="core">
+  <div class="sh"><div class="kicker">④ 핵심 질문 <span class="time">10분</span></div>
+    <h2>인공지능은 왜 데이터의 상대도수로 확률을 구하여 예측할까?</h2><div class="ref">교과서 131~133쪽 · 데이터가 많을수록 좋은 까닭을 넣어 설명하고 ①의 내 생각과 비교해 보자</div></div>
+  <div class="sb">
+    <div class="ba"><div class="bab"><h4>수업 전 내 생각 (①)</h4><div id="beforeCopy" style="font-size:14px;min-height:60px;white-space:pre-wrap"></div></div>
+      <div class="bab"><h4>상대도수와 데이터의 양으로</h4><textarea id="core" style="min-height:110px"></textarea></div></div>
+    <div class="acts"><button class="btn g" data-need="core" data-model="mQ" onclick="reveal(this)">예시 답안과 비교</button></div>
+    <div class="model" id="mQ">감염 여부나 윷가락의 등처럼 실제 상황에서는 각 경우가 일어날 가능성이 같지 않아서 경우의 수로 확률을 구할 수 없다. 그래서 인공지능은 데이터에서 사건이 일어난 <b>상대도수</b>로 확률을 구하고, 일어날 수 있는 사건 가운데 확률이 가장 큰 사건이 일어날 것으로 예측한다. 데이터의 개수, 즉 전체 도수가 클수록 상대도수가 확률에 가까워져 신뢰도가 높은 확률을 구할 수 있다. ‘사람 89%’도 수많은 데이터로 학습한 인공지능이 앞의 대상이 사람일 가능성을 확률로 나타낸 것이다. 핵심 낱말: <span class="kw" data-w="상대도수">상대도수</span><span class="kw" data-w="가장 큰|가장 높|비교">확률 비교</span><span class="kw" data-w="많|클수록|전체 도수">데이터가 많을수록</span><span class="kw" data-w="신뢰|정확">신뢰도</span><span class="src">교과서 131쪽 지식 Plus · 132쪽 지식 Plus · 지도서 206쪽 내용 연구</span></div>
+  </div>
+</article>
+
+<!-- ⑤ -->
+<article class="screen" data-step="5" data-stitle="형성 평가·자기 점검" data-time="10분" data-title="기초 · 기본 · 발전 · 자기 점검" data-need="">
+  <div class="sh"><div class="kicker">⑤ 수준별 형성 평가 <span class="time">10분</span></div>
+    <h2>수준별 형성 평가 / 자기 점검</h2><div class="ref">기초 교과서 130쪽 도수분포표 · 기본 132쪽 데이터 · 발전 133쪽 함께 하기 1 변형</div></div>
+  <div class="sb">
+    <p class="prompt"><span class="tag lv1">기초</span>[130쪽] 희망 여행지 도수분포표에서 전주 한옥 마을의 도수가 \(3\), 상대도수가 \(0.15\)이다.</p>
+    <div class="line">전체 도수 <input type="number" class="short" id="f1" data-min="1"> , 수원 화성(도수 \(6\))의 상대도수 <input type="number" class="short" id="f2" data-min="1" step="0.01"> , 영월 동강(상대도수 \(0.25\))의 도수 <input type="number" class="short" id="f3" data-min="1"></div>
+    <p class="prompt"><span class="tag lv2">기본</span>[132쪽 데이터] 학생 100명 중 임의로 한 명을 택할 때, 발열과 기침이 모두 있는 학생일 확률은?</p>
+    <div class="line"><input class="blank-in" id="g1" style="width:80px" data-min="1"> <small style="color:var(--muted)">(위 표에서 발열 ○, 기침 ○인 학생을 세어 보세요)</small></div>
+    <p class="prompt"><span class="tag lv3">발전</span>[133쪽 변형] 윷가락 \(D\)를 \(200\)회 던져 등이 \(120\)회 나왔다. 윷가락 \(B\)(\(120\)회 중 \(72\)회)와 비교하시오.</p>
+    <div class="line">\(B\)의 확률 <input class="blank-in" id="h1" style="width:60px" data-min="1">, \(D\)의 확률 <input class="blank-in" id="h2" style="width:60px" data-min="1"> → 더 믿을 수 있는 확률은 <label class="opt"><input type="radio" name="hr" value="B">\(B\)</label><label class="opt"><input type="radio" name="hr" value="D">\(D\)</label></div>
+    <div class="acts"><button class="btn p" onclick="chkF()">확인</button></div><div class="fb" id="fbF"></div>
+    <table class="selfchk" style="margin-top:14px"><tr><th class="l">자기 점검</th><th style="width:170px">○ / △ / ×</th></tr>
+      <tr><td class="l">상대도수를 이용하여 사건이 일어날 확률을 구할 수 있다.</td><td><label><input type="radio" name="sc1" value="3">○</label><label><input type="radio" name="sc1" value="2">△</label><label><input type="radio" name="sc1" value="1">×</label></td></tr>
+      <tr><td class="l">데이터를 표로 정리하여 확률을 비교할 수 있다.</td><td><label><input type="radio" name="sc2" value="3">○</label><label><input type="radio" name="sc2" value="2">△</label><label><input type="radio" name="sc2" value="1">×</label></td></tr>
+      <tr><td class="l">확률을 비교하여 가장 가능성이 큰 사건을 예측할 수 있다.</td><td><label><input type="radio" name="sc3" value="3">○</label><label><input type="radio" name="sc3" value="2">△</label><label><input type="radio" name="sc3" value="1">×</label></td></tr></table>
+  </div>
+</article>
+
+<!-- ⑥ -->
+<article class="screen" data-step="6" data-stitle="활동 관련 자료 링크" data-time="" data-title="탐구 과제가 있는 자료" data-need="">
+  <div class="sh"><div class="kicker">⑥ 활동 관련 자료 링크</div>
+    <h2>보고 나서 답할 질문이 있는 자료</h2><div class="ref">📘 교과서 · 🧪 조작 활동 · 🎬 영상 · 📘 읽기 자료 · 🐙 AI_MATH(대전대신고 하진수) — 자료마다 <u>탐구 과제</u>가 붙어 있습니다.</div></div>
+  <div class="sb">
+    <div class="links">
+      <a class="link" href="textbook.html?p=130" target="_blank" rel="noopener"><div class="th"><img src="assets/thumbs/L22_tb130.jpg" alt="교과서 130쪽"></div><div class="bd"><span class="k s">교과서</span><span class="src">씨마스 교과서 130~133쪽</span><b>자율주행 자동차의 의사 결정과 확률을 이용한 예측</b><p>교과서 130쪽이 바로 열립니다. 아래로 스크롤하면 133쪽까지 이어져요.</p><div class="task">과제: 130쪽 사진에서 확률로 예측한 것과 추세선으로 예측한 것을 나누어 쓰기</div></div></a>
+      <a class="link" href="https://seeing-theory.brown.edu/basic-probability/index.html" target="_blank" rel="noopener"><div class="th"><img src="assets/thumbs/L22_01.jpg" alt=""></div><div class="bd"><span class="k t">조작 활동 · QR</span><span class="src">Seeing Theory · 브라운 대학교 (영어)</span><b>기초 확률 — 동전 던지기</b><p>동전을 반복해서 던지며 상대도수가 확률에 가까워지는 모습을 본다.</p><div class="task">과제: 앞면이 나올 확률을 0.7로 바꾸고 1000번 던진 상대도수 쓰기</div></div></a>
+      <a class="link" href="https://hajinsu9951.github.io/AI_MATH/#prob" target="_blank" rel="noopener"><div class="th"><img src="assets/thumbs/L22_02.jpg" alt=""></div><div class="bd"><span class="k g">웹 교재</span><span class="src">AI_MATH · 대전대신고 하진수</span><b>「데이터에서 확률 읽기」</b><p>데이터의 상대도수로 확률을 구하고 예측해 보는 활동.</p><div class="task">과제: 증상 하나를 골라 그 증상이 있을 확률을 구하고 예측 결과 쓰기</div></div></a>
+      <a class="link" href="https://www.youtube.com/watch?v=RWYdJX40kPc" target="_blank" rel="noopener"><div class="th"><img src="assets/thumbs/L22_05.jpg" alt=""></div><div class="bd"><span class="k v">영상</span><span class="src">유튜브</span><b>확률의 정의와 큰수의 법칙</b><p>수학적 확률과 통계적 확률, 큰수의 법칙을 설명한다.</p><div class="task">과제: 수학적 확률과 통계적 확률의 차이를 한 문장으로 쓰기</div></div></a>
+      <a class="link" href="https://www.newswire.co.kr/newsRead.php?no=884440" target="_blank" rel="noopener"><div class="th"><img src="assets/thumbs/L22_03.jpg" alt=""></div><div class="bd"><span class="k d">읽기 자료</span><span class="src">뉴스와이어 · 지도서 206쪽 읽기 자료</span><b>AI와 그 한계에 대한 통찰력 제시</b><p>복잡한 모델로도 예측할 수 없는 ‘블랙스완’ 사건.</p><div class="task">과제: 확률로 예측하기 어려운 사건의 예를 하나 들고 그 까닭 쓰기</div></div></a>
+      <a class="link" href="https://www.youtube.com/watch?v=jpQIqXLMGAk" target="_blank" rel="noopener"><div class="th"><img src="assets/thumbs/L22_11.jpg" alt=""></div><div class="bd"><span class="k v">영상</span><span class="src">유튜브 · mathT야나수 · AI_MATH 수록</span><b>37. 큰수의 법칙</b><p>시행 횟수를 늘리면 상대도수가 수학적 확률에 가까워지는 큰수의 법칙을 「인공지능 수학」 순서에 맞춰 설명합니다.</p><div class="task">과제: 교과서 133쪽 윷가락 문제에서 던진 횟수가 다른 세 윷가락의 확률을 상대도수로 구해도 되는 까닭을 큰수의 법칙으로 설명해 보자.</div></div></a>
+    </div>
+  </div>
+</article>
+
+</div></div>
+
+<!-- 차시 이동 시작 -->
+<nav aria-label="차시 이동" style="max-width:1100px;margin:18px auto 0;padding:0 16px;display:flex;gap:10px;flex-wrap:wrap"><a href="lesson21.html" style="display:flex;flex-direction:column;gap:2px;padding:10px 14px;border:1px solid var(--line,#dde3ee);border-radius:10px;background:var(--card,#fff);text-decoration:none;color:inherit;min-width:0;flex:1"><small style="color:var(--muted,#667)">◀ 이전 차시</small><b>21차시 · 합성곱과 필터</b></a><a href="index.html" style="display:flex;flex-direction:column;gap:2px;padding:10px 14px;border:1px solid var(--line,#dde3ee);border-radius:10px;background:var(--card,#fff);text-decoration:none;color:inherit;min-width:0;flex:1;flex:0 0 auto;align-items:center;justify-content:center"><b>☰ 전체 차시</b></a><a href="lesson23.html" style="display:flex;flex-direction:column;gap:2px;padding:10px 14px;border:1px solid var(--line,#dde3ee);border-radius:10px;background:var(--card,#fff);text-decoration:none;color:inherit;min-width:0;flex:1;text-align:right"><small style="color:var(--muted,#667)">다음 차시 ▶</small><b>23차시 · 조건이 주어진 경우의 예측</b></a></nav>
+<!-- 차시 이동 끝 -->
+<!-- 자료 출처 시작 -->
+<section style="max-width:1100px;margin:18px auto 0;padding:0 16px"><details style="border:1px solid var(--line,#dde3ee);border-radius:10px;padding:10px 14px;background:var(--card,#fff)"><summary style="cursor:pointer;font-weight:700">📎 자료 출처</summary><ul style="margin:8px 0 2px;padding-left:20px;font-size:13px;line-height:1.7"><li><b>활동 내용·문제</b>: 씨마스 『인공지능 수학』(2022 개정) 교과서 130~133쪽 · 교사용 지도서 Ⅳ-1-1. 각 활동 앞의 [교과서 ○쪽], [지도서 ○쪽] 표시가 그 활동의 출처예요. ‘변형’은 교과서 문제의 수나 조건을 바꾼 것, ‘교사 보충’은 교과서·지도서 밖에서 교사가 더한 자료예요.</li><li>photo_history.jpg: Pierre-Simon Laplace, Paulin Jean-Baptiste Guérin 그림 — 퍼블릭 도메인 — <a href="https://commons.wikimedia.org/wiki/File:Pierre-Simon_Laplace.jpg" target="_blank" rel="noopener">위키미디어 공용</a></li><li>fig_yut.jpg, fig_car.jpg: 생성형 AI(Higgsfield) 삽화(1~9차시와 같은 평면 삽화 양식)</li><li>fig_rel.jpg: 윷가락 B(등이 나올 확률 3/5) 던지기 모의실험을 matplotlib로 그림</li><li>qr_prob.png: Seeing Theory(브라운 대학교) 기초 확률 주소</li><li>fig_sick.jpg: 씨마스 『인공지능 수학』(2022 개정) 교과서 131쪽 수록 삽화(교과서 PDF에서 추출)</li><li>card.jpg(메인 화면 차시 카드 그림): 생성형 AI(Higgsfield) 삽화(1~9차시와 같은 평면 삽화 양식)</li><li>⑥ 활동 관련 자료: 각 카드에 적힌 기관·제작자의 자료이며, 카드의 썸네일은 자료 내용을 알아보기 쉽도록 생성형 AI(Higgsfield)로 만든 그림이에요.</li></ul></details></section>
+<!-- 자료 출처 끝 -->
+<footer class="site-foot">『인공지능 수학』(씨마스, 2022 개정) · 차시별 학습 활동지<br><b>제작: 대전대신고 교사 하진수</b></footer>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+function fb(id,ok,msg){const e=$('#'+id);e.className='fb '+(ok===true?'ok':ok===false?'bad':'info');e.textContent=msg;mathAll(e);}
+function radio(n){const r=document.querySelector(`input[name="${n}"]:checked`);return r?r.value:null;}
+function num(id){const v=$('#'+id).value.trim();return v===''?null:Number(v);}
+function norm(s){return (s||'').replace(/\s/g,'');}
+const minOf=id=>Number(($('#'+id).dataset.min)||8);
+const filled=id=>($('#'+id).value||'').trim().length>=minOf(id);
+const screens=$$('.screen');let cur=0;
+const stepMeta={};screens.forEach((s,i)=>{const st=s.dataset.step;if(!stepMeta[st])stepMeta[st]={title:s.dataset.stitle,time:s.dataset.time,idx:[]};stepMeta[st].idx.push(i);});
+function isDone(i){const need=(screens[i].dataset.need||'').split(',').filter(Boolean);return need.length>0&&need.every(filled);}
+function buildNav(){const nav=$('#stepNav');nav.innerHTML='';Object.keys(stepMeta).forEach(st=>{const m=stepMeta[st];const d=document.createElement('div');d.className='st';d.dataset.step=st;d.innerHTML=`<div class="n">${st}</div><div class="t">${m.title}<small>${m.idx.length>1?m.idx.length+'개 활동':''}${m.idx.length>1&&m.time?' · ':''}${m.time||''}</small></div>`;d.onclick=()=>go(m.idx[0]);nav.appendChild(d);const sub=document.createElement('div');sub.className='sub';m.idx.forEach(i=>{const b=document.createElement('button');b.dataset.i=i;b.innerHTML=`<i></i>${screens[i].dataset.title}`;b.onclick=e=>{e.stopPropagation();go(i);};sub.appendChild(b);});nav.appendChild(sub);});}
+function stats(){const st=screens[cur].dataset.step;$$('#stepNav .st').forEach(d=>{const m=stepMeta[d.dataset.step];d.classList.toggle('cur',d.dataset.step===st);d.classList.toggle('done',m.idx.every(i=>isDone(i)||!screens[i].dataset.need));});$$('#stepNav .sub button').forEach(b=>{const i=Number(b.dataset.i);b.classList.toggle('cur',i===cur);b.classList.toggle('done',isDone(i));});const doneN=screens.filter((s,i)=>isDone(i)).length,needN=screens.filter(s=>s.dataset.need).length;$('#barFill').style.width=(needN?doneN/needN*100:0)+'%';$('#progTxt').textContent=`${doneN} / ${needN} 활동 완료`;const f=screens[cur].querySelector('.foot .st-txt');if(f)f.innerHTML=`${cur+1} / ${screens.length} ${screens[cur].dataset.need?(isDone(cur)?'<b>✔ 이 활동을 마쳤습니다</b>':'· 빈칸과 생각을 채우면 완료로 표시됩니다'):''}`;}
+function render(){screens.forEach((s,i)=>{s.classList.toggle('cur',i===cur);if(!s.querySelector('.foot')){const f=document.createElement('div');f.className='foot';f.innerHTML=`<div class="st-txt"></div><div class="nav"><button class="btn line" onclick="go(${i-1})" ${i===0?'disabled':''}>← 이전</button><button class="btn p" onclick="go(${i+1})" ${i===screens.length-1?'disabled':''}>다음 활동 →</button></div>`;s.appendChild(f);}});stats();window.scrollTo({top:0,behavior:'smooth'});syncBefore();try{localStorage.setItem('aimath_l22_cur',cur);}catch(e){}}
+function go(i){if(i<0||i>=screens.length)return;cur=i;render();}
+document.addEventListener('keydown',e=>{if(['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName))return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1);});
+function reveal(btn){const need=(btn.dataset.need||'').split(',').filter(Boolean);const empty=need.filter(id=>!filled(id));if(empty.length){alert('먼저 자신의 생각을 쓴 뒤 예시 답안을 볼 수 있어요.');$('#'+empty[0]).focus();return;}const m=$('#'+btn.dataset.model);m.classList.add('show');btn.textContent='예시 답안 보는 중';m.querySelectorAll('.kw').forEach(k=>{const re=new RegExp(k.dataset.w);const txt=need.map(id=>$('#'+id).value).join(' ');k.classList.toggle('hit',re.test(txt));});}
+function refreshGates(){$$('button[data-need]').forEach(b=>{const ok=b.dataset.need.split(',').every(filled);b.disabled=!ok;b.title=ok?'':'자신의 생각을 먼저 쓰면 열립니다';});}
+let t;document.addEventListener('input',()=>{refreshGates();clearTimeout(t);t=setTimeout(stats,250);});
+let teacher=false;function toggleTeacher(){teacher=!teacher;$$('.model').forEach(m=>m.classList.toggle('show',teacher));$$('details.teacher').forEach(d=>d.open=teacher);$('#tBtn').classList.toggle('on',teacher);$('#tBtn').textContent=teacher?'🔒 교사용 닫기':'🔑 교사용';}
+const has=(id,re)=>re.test(norm($('#'+id).value));
+// ── 차시 채점 시작
+const nums=(ids,ans)=>ids.every((id,i)=>num(id)===ans[i]);
+// 분수(29/50)·소수(0.58)·백분율(58%) 입력을 수로
+function fr(id){const s=norm($('#'+id).value).replace(/,/g,'.');let m;if((m=s.match(/^(-?\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/)))return +m[1]/+m[2];if((m=s.match(/^(-?\d+(?:\.\d+)?)%$/)))return +m[1]/100;return s===''?NaN:+s;}
+const near=(id,v)=>Math.abs(fr(id)-v)<1e-6;
+// 교과서 132쪽 학생 20명 (발열, 기침, 미각 손실, 검사 결과)
+const D20=['○××음','×○×음','○○×양','×××양','○××음','×○×양','×○×음','○××음','○○○양','○○×양','××○음','○××음','○××양','○××음','○××음','○○×음','○○○양','○○×음','×○×음','○×○양'];
+(function(){const t=$('#t20');if(!t)return;let h='<tr>'+'<th>학생</th><th>발열</th><th>기침</th><th>미각 손실</th><th>검사 결과</th>'.repeat(2)+'</tr>';
+  for(let i=0;i<10;i++){h+='<tr>';[i,i+10].forEach(k=>{const s=D20[k];h+='<td>\\(A_{'+(k+1)+'}\\)</td><td>'+s[0]+'</td><td>'+s[1]+'</td><td>'+s[2]+'</td><td>'+(s[3]==='양'?'<b style="color:#d6247c">양성</b>':'음성')+'</td>';});h+='</tr>';}
+  t.innerHTML=h;})();
+// ── 윷가락 던지기 모의실험 (교과서 133쪽 A, B, C의 등이 나올 확률)
+const YP=[29/50,3/5,9/20],YN=['A','B','C'];let yH=[],yUp=0;
+function yReset(){yH=[];yUp=0;yDraw();}
+function yThrow(n){const p=YP[+$('#ySt').value];for(let i=0;i<n&&yH.length<5000;i++){if(Math.random()<p)yUp++;yH.push(yUp/(yH.length+1));}yDraw();}
+function yDraw(){const c=$('#yC');if(!c)return;const x=c.getContext('2d'),W=c.width,H=c.height,L=40,R=W-14,T=10,B=H-26;x.clearRect(0,0,W,H);
+  x.strokeStyle='#ccd';x.fillStyle='#667';x.font='12px sans-serif';for(let v=0;v<=1.001;v+=0.2){const y=B-(B-T)*v;x.beginPath();x.moveTo(L,y);x.lineTo(R,y);x.stroke();x.fillText(v.toFixed(1),8,y+4);}
+  const n=yH.length;x.fillText('던진 횟수 '+n,R-110,H-8);
+  if(n){x.strokeStyle='#1e9bd7';x.lineWidth=1.6;x.beginPath();yH.forEach((v,i)=>{const px=L+(R-L)*(i+1)/Math.max(n,10),py=B-(B-T)*v;i?x.lineTo(px,py):x.moveTo(px,py);});x.stroke();x.lineWidth=1;}
+  const nm=YN[+$('#ySt').value];$('#yOut').innerHTML=n?'윷가락 '+nm+': '+n+'번 중 등 '+yUp+'번 → 상대도수 <b>'+(yUp/n).toFixed(3)+'</b> '+(n>=1000?'— 교과서 표에서 구한 확률에 가까워졌나요?':''):'버튼을 눌러 윷가락을 던져 보세요.';}
+yReset();
+function chk1(){const ok=nums(['r1','r2'],[4,4]);fb('fb1',ok,ok?'정답! \\(6-3+1=4\\)이므로 \\(4\\times4\\) 행렬':'1칸씩 옮기면 \\((m-m\'+1)\\times(n-n\'+1)\\) 행렬이에요.');}
+function chkA(){const ok=has('w1',/상대\s*도수/)&&has('w2',/확률/)&&has('w3',/상대\s*도수/);fb('fbA',ok,ok?'정답! 상대도수 → 확률, 가능성이 같지 않을 때는 상대도수를 이용해요(교과서 131쪽).':'교과서 131쪽: 반복 횟수가 많아질 때 일정한 값에 가까워지는 것은 ‘상대도수’, 그 값이 ‘확률’이에요.');}
+function chkB(){const ok1=num('n8')===8&&near('p8',0.08)&&num('k2')===2,ok2=nums(['s1','s2','s3'],[14,10,4])&&near('t1',0.14)&&near('t2',0.1)&&near('t3',0.04)&&has('top',/발열/);
+  fb('fbB',ok1&&ok2,(ok1?'양성 ✔ \\(\\frac{8}{100}=\\frac{2}{25}\\) ':'표에서 검사 결과가 양성인 학생을 세어 보세요(\\(A_3,\\ A_4,\\ \\cdots\\)). 확률은 \\(\\frac{\\text{양성인 학생 수}}{100}\\). ')+(ok2?'증상 ✔ 발열 \\(0.14\\)가 가장 높아 발열로 예측':'증상별로 ○의 개수를 세고 100으로 나누어요.'));}
+function chkC(){const ok1=near('ya',29/50)&&near('yb',3/5)&&near('yc',9/20)&&/b/i.test($('#ymax').value),ok2=has('big1',/크|클|많/)&&has('big2',/큰|크|높/);
+  fb('fbC',ok1&&ok2,(ok1?'함께 하기 1 ✔ \\(b=\\frac{60}{100}>a=\\frac{58}{100}>c=\\frac{45}{100}\\)이므로 \\(B\\) ':'\\(a=\\frac{58}{100}\\), \\(b=\\frac{72}{120}\\), \\(c=\\frac{63}{140}\\)을 약분하거나 분모를 100으로 맞춰 비교해요. ')+(ok2?'✔ 전체 도수가 클수록 신뢰도↑, 확률이 가장 큰 사건으로 예측':'전체 도수가 ‘클’수록, 확률이 가장 ‘큰’ 사건.'));}
+function chkF(){const ok1=num('f1')===20&&Math.abs(num('f2')-0.3)<1e-9&&num('f3')===5,ok2=near('g1',0.06),ok3=near('h1',0.6)&&near('h2',0.6)&&radio('hr')==='D';
+  fb('fbF',ok1&&ok2&&ok3,(ok1?'기초 ✔ ':'기초: 전체 도수는 \\(3\\div0.15=20\\). ')+(ok2?'기본 ✔ \\(\\frac{6}{100}\\) ':'기본: 발열 ○, 기침 ○인 학생은 \\(A_3,\\ A_9,\\ A_{10},\\ A_{16},\\ A_{17},\\ A_{18}\\)이에요. ')+(ok3?'발전 ✔ 두 확률은 \\(\\frac{3}{5}\\)로 같지만 전체 도수가 더 큰 \\(D\\)가 더 믿을 만해요(132쪽 지식 Plus).':'발전: \\(\\frac{72}{120}\\), \\(\\frac{120}{200}\\)을 약분해 보고, 전체 도수를 비교해요.'));}
+// ── 차시 채점 끝
+function syncBefore(){const b=$('#beforeCopy');if(b)b.textContent=$('#before').value||'(①에서 쓴 내 생각이 여기에 보여요)';}
+$('#before').addEventListener('input',syncBefore);
+const FIELDS=()=>$$('input[type=text],input[type=number],input.blank-in,select,textarea');
+function saveAll(){const o={};FIELDS().forEach(e=>{if(e.id)o[e.id]=e.value;});$$('input[type=radio]:checked').forEach(r=>o['r:'+r.name]=r.value);try{localStorage.setItem('aimath_l22',JSON.stringify(o));alert('저장했습니다. 같은 브라우저에서 다시 열면 복원됩니다.');}catch(e){alert('이 환경에서는 브라우저 저장을 사용할 수 없습니다.');}}
+function loadAll(){try{const o=JSON.parse(localStorage.getItem('aimath_l22')||'null');if(!o)return;FIELDS().forEach(e=>{if(e.id&&o[e.id]!=null)e.value=o[e.id];});Object.keys(o).filter(k=>k.startsWith('r:')).forEach(k=>{const r=document.querySelector(`input[name="${k.slice(2)}"][value="${o[k]}"]`);if(r)r.checked=true;});}catch(e){}}
+function clearAll(){if(!confirm('모든 답안을 지울까요?'))return;try{localStorage.removeItem('aimath_l22');localStorage.removeItem('aimath_l22_cur');}catch(e){}location.reload();}
+document.querySelectorAll('.sb table').forEach(t=>{if(t.parentElement.classList.contains('tscroll'))return;const w=document.createElement('div');w.className='tscroll';t.parentNode.insertBefore(w,t);w.appendChild(t);});loadAll();buildNav();refreshGates();try{const c=Number(localStorage.getItem('aimath_l22_cur'));if(c>=0&&c<screens.length)cur=c;}catch(e){}render();
+function toggleRail(force){const off=force!==undefined?force:!document.body.classList.contains('rail-off');document.body.classList.toggle('rail-off',off);$('#railBtn').textContent=off?'▶ 왼쪽 메뉴 펼치기':'◀ 왼쪽 메뉴 접기';try{localStorage.setItem('aimath_rail_off',off?'1':'0');}catch(e){}}
+try{if(localStorage.getItem('aimath_rail_off')==='1')toggleRail(true);}catch(e){}
+</script>
+<!-- 자동 저장·답안 내려받기 시작 -->
+<script>
+/* 자동 저장 + 답안 내려받기 (2026-09-26 사용자 요청)
+   - 입력할 때마다 같은 브라우저에 자동 저장(기존 저장 키 그대로 사용 → 예전에 저장한 답도 이어서 복원)
+   - '💾 저장' 버튼 → '📄 답안 내려받기': 입력한 답을 A4 답안지로 정리해 새 창에 열고, 인쇄 창에서 'PDF로 저장'
+   add_credits.py가 각 차시 페이지 맨 끝에 넣는다. */
+(function () {
+  if (typeof FIELDS !== 'function') return;
+  var KEY = null;
+  try { KEY = (String(window.saveAll).match(/setItem\('([^']+)'/) || [])[1]; } catch (e) {}
+  if (!KEY) return;
+  var STU = 'aimath_student';
+
+  function silentSave() {
+    var o = {};
+    FIELDS().forEach(function (e) { if (e.id) o[e.id] = e.value; });
+    document.querySelectorAll('input[type=radio]:checked').forEach(function (r) { o['r:' + r.name] = r.value; });
+    try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {}
+  }
+  var t = null;
+  function later() { clearTimeout(t); t = setTimeout(silentSave, 400); }
+  document.addEventListener('input', later, true);
+  document.addEventListener('change', later, true);
+  window.addEventListener('pagehide', silentSave);
+  window.addEventListener('beforeunload', silentSave);
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  function fieldsOf(root) { return root.querySelectorAll('input, select, textarea'); }
+
+  function buildScreen(sc) {
+    var orig = fieldsOf(sc);
+    var has = Array.prototype.some.call(orig, function (e) { return e.type !== 'button' && e.type !== 'range' && e.type !== 'hidden'; });
+    if (!has) return '';
+    var cl = sc.cloneNode(true);
+    var cf = fieldsOf(cl);
+    for (var i = 0; i < orig.length; i++) {
+      var o = orig[i], c = cf[i];
+      if (!c) continue;
+      var tag = o.tagName.toLowerCase(), type = (o.type || '').toLowerCase();
+      if (type === 'radio' || type === 'checkbox') {
+        var lab = c.closest('label');
+        if (lab) { lab.classList.add(o.checked ? 'pick' : 'nopick'); if (o.checked) lab.insertAdjacentHTML('afterbegin', '✔ '); }
+        c.remove();
+      } else if (type === 'range' || type === 'button' || type === 'hidden' || type === 'file') {
+        c.remove();
+      } else if (tag === 'textarea') {
+        var d = document.createElement('div'); d.className = 'box';
+        d.textContent = o.value.trim() ? o.value : '(쓰지 않음)'; if (!o.value.trim()) d.classList.add('empty');
+        c.replaceWith(d);
+      } else if (tag === 'select') {
+        var s = document.createElement('span'); s.className = 'ans';
+        s.textContent = o.selectedIndex >= 0 && o.value ? o.options[o.selectedIndex].text : '(선택 안 함)';
+        c.replaceWith(s);
+      } else {
+        var sp = document.createElement('span'); sp.className = 'ans' + (o.value.trim() ? '' : ' empty');
+        sp.textContent = o.value.trim() ? o.value : '　　';
+        c.replaceWith(sp);
+      }
+    }
+    cl.querySelectorAll('details, .model, .acts, .fb, button, script, style, img, canvas, video, iframe, .links, .cvbar, .fq, .cap, .kicker .time').forEach(function (e) { e.remove(); });
+    cl.querySelectorAll('svg').forEach(function (e) { if (!e.closest('.katex')) e.remove(); });
+    var kick = cl.querySelector('.kicker'); var h2 = cl.querySelector('h2');
+    var head = '<div class="sh2"><b>' + esc(kick ? kick.textContent.trim() : '') + '</b> ' + esc(h2 ? h2.textContent.trim() : '') + '</div>';
+    var sh = cl.querySelector('.sh'); if (sh) sh.remove();
+    return '<section>' + head + cl.innerHTML + '</section>';
+  }
+
+  window.exportAnswers = function () {
+    silentSave();
+    var title = (document.querySelector('h1') || {}).textContent || document.title;
+    var stu = {}; try { stu = JSON.parse(localStorage.getItem(STU) || '{}'); } catch (e) {}
+    var body = Array.prototype.map.call(document.querySelectorAll('article.screen'), buildScreen).join('');
+    var now = new Date(); var date = now.getFullYear() + '. ' + (now.getMonth() + 1) + '. ' + now.getDate() + '.';
+    var css = 'body{font-family:Pretendard,"Noto Sans KR","Malgun Gothic",sans-serif;color:#1c2437;margin:0;padding:18px 22px;font-size:12.5px;line-height:1.55}'
+      + '.top{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 18px;border-bottom:2px solid #1c2b5a;padding-bottom:8px;margin-bottom:10px}'
+      + '.top h1{font-size:17px;margin:0;flex:1 1 100%}.top label{font-size:12.5px}.top input{font:inherit;border:0;border-bottom:1px solid #889;width:110px;padding:1px 4px}'
+      + '.bar{margin:0 0 12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.bar button{font:inherit;font-weight:700;padding:7px 14px;border-radius:8px;border:1px solid #3453d8;background:#3453d8;color:#fff;cursor:pointer}.bar small{color:#667}'
+      + 'section{border:1px solid #d8deea;border-radius:8px;padding:8px 12px;margin:0 0 10px;break-inside:avoid-page}.sh2{font-size:13.5px;color:#1c2b5a;margin:0 0 6px;border-bottom:1px dashed #cfd6e4;padding-bottom:4px}'
+      + '.ref,.src{display:none}.ans{display:inline-block;min-width:34px;padding:0 5px;margin:0 2px;border-bottom:1.5px solid #3453d8;color:#1d3fbf;font-weight:700}.ans.empty{border-bottom-color:#b8bfcc}'
+      + '.box{border:1px solid #c9d2e3;border-radius:6px;padding:6px 8px;margin:4px 0 8px;white-space:pre-wrap;min-height:24px;color:#1d3fbf}.box.empty{color:#99a}'
+      + 'label.nopick{color:#9aa3b5}label.pick{font-weight:700;color:#1d3fbf}table{border-collapse:collapse;margin:4px 0}td,th{border:1px solid #cfd6e4;padding:2px 6px}'
+      + 'p{margin:3px 0}.line{margin:4px 0}.tag,.tb-lab,.part-n{font-weight:700;margin-right:4px}.part-h small{display:none}.foot{color:#667;font-size:11px;margin-top:8px}'
+      + '@media print{.bar{display:none}body{padding:0}@page{size:A4;margin:12mm}}';
+    var html = '<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>' + esc(title) + ' 답안</title>'
+      + '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"><style>' + css + '</style></head><body>'
+      + '<div class="top"><h1>' + esc(title) + ' · 답안</h1><label>학번 <input id="sid" value="' + esc(stu.id || '') + '"></label><label>이름 <input id="snm" value="' + esc(stu.name || '') + '"></label><span>' + date + '</span></div>'
+      + '<div class="bar"><button onclick="window.print()">🖨 PDF로 저장 / 인쇄</button><small>인쇄 창의 ‘대상’에서 <b>PDF로 저장</b>을 고르면 파일로 받을 수 있어요. 학번·이름을 먼저 적어 주세요.</small></div>'
+      + body + '<div class="foot">『인공지능 수학』(씨마스) 차시별 학습 활동지 · 웹 활동지에서 내려받은 답안</div>'
+      + '<script>["sid","snm"].forEach(function(id){document.getElementById(id).addEventListener("input",function(){try{localStorage.setItem("' + STU + '",JSON.stringify({id:document.getElementById("sid").value,name:document.getElementById("snm").value}));}catch(e){}});});<\/script>'
+      + '</body></html>';
+    var w = window.open('', '_blank');
+    if (w) { w.document.open(); w.document.write(html); w.document.close(); return; }
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
+    a.download = title.replace(/[\\/:*?"<>|]/g, '').replace(/\s+/g, '_') + '_답안.html';
+    document.body.appendChild(a); a.click(); a.remove();
+  };
+  window.saveAll = window.exportAnswers;
+  document.querySelectorAll('[onclick="saveAll()"]').forEach(function (b) {
+    b.textContent = '📄 답안 내려받기';
+    b.title = '입력한 답은 자동 저장됩니다. 누르면 답안을 한 장으로 정리해 PDF로 저장할 수 있어요.';
+  });
+})();
+</script>
+<!-- 자동 저장·답안 내려받기 끝 -->
+</body>
+</html>

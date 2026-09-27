@@ -1,0 +1,11 @@
+1차시 이미지 출처
+
+photo_dartmouth.jpg (두 사진을 합성)
+ - 다트머스 홀: "Dartmouth Hall, Dartmouth College - general view.JPG", Daderot, 퍼블릭 도메인
+   https://commons.wikimedia.org/wiki/File:Dartmouth_Hall,_Dartmouth_College_-_general_view.JPG
+ - 존 매카시: "John McCarthy (computer scientist) Stanford 2006 (272020300).jpg", null0, CC BY 2.0 (얼굴 부분만 잘라 사용)
+   https://commons.wikimedia.org/wiki/File:John_McCarthy_(computer_scientist)_Stanford_2006_(272020300).jpg
+   https://creativecommons.org/licenses/by/2.0/
+
+fig_dml.jpg, fig_math.jpg, fig_prog_ml.jpg, fig_3types.jpg : Higgsfield(GPT Image 2.5)로 생성한 삽화
+qr_ai_for_oceans.png : https://code.org/oceans 로 연결되는 QR 코드 (segno로 생성)

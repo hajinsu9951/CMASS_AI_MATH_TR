@@ -1,0 +1,5 @@
+9차시 이미지 출처
+- photo_history.jpg: Karen Spärck Jones, Markus Kuhn — CC BY 2.5
+  https://commons.wikimedia.org/wiki/File:Karen_Sp%C3%A4rck.jpg
+- fig_review.jpg, fig_idf.jpg: Higgsfield(gpt_image_2_5) 생성 삽화
+- qr_colab.png: 교과서 62쪽 탐구 활동 코랩(TF·TF-IDF 단어 구름) 주소

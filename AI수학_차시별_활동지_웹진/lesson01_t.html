@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>[교사용] 1차시 인공지능의 개념과 역사 | 인공지능 수학 차시별 학습 활동지</title>
+<meta name="description" content="씨마스 『인공지능 수학』 Ⅰ-1-1 인공지능의 개념(교과서 10~15쪽) 1차시 학습 활동지 — 교과서 삽화와 빈칸으로 핵심 개념 익히기">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{
+    --ink:#16181d; --ink2:#3c4150; --muted:#7a8194; --line:#e6e8ee; --line2:#d3d7e0;
+    --bg:#f3f4f8; --card:#fff; --navy:#1c2b5a; --p:#3453d8; --p-soft:#eef1fd; --p-line:#c7d0f7;
+    --acc:#ff6b2c; --acc-soft:#fff2ea; --ok:#178a4c; --ok-soft:#e7f6ee; --bad:#d13c3c; --bad-soft:#fdeeee;
+    --sup:#3453d8; --unsup:#7c3aed; --rl:#e0621b; --r:16px; --shadow:0 1px 2px rgba(20,25,50,.04),0 8px 24px -12px rgba(20,25,50,.18);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Pretendard,"Noto Sans KR","Malgun Gothic",sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;font-size:15.5px;-webkit-font-smoothing:antialiased}
+  a{color:var(--p)} button{font-family:inherit}
+  .topbar{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+  .topbar .in{max-width:1180px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:14px}
+  .brand{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+  .brand a{font-size:11.5px;color:var(--muted);text-decoration:none}
+  .brand strong{font-size:16px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .prog{flex:1;display:flex;align-items:center;gap:10px;min-width:120px}
+  .bar{flex:1;height:6px;background:var(--line);border-radius:999px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--p),#6d8cff);border-radius:999px;transition:width .35s}
+  .prog small{font-size:12px;color:var(--muted);white-space:nowrap}
+  .tools{display:flex;gap:6px;flex-wrap:wrap}
+  .ib{border:1px solid var(--line2);background:#fff;border-radius:10px;padding:7px 11px;font-size:12.5px;font-weight:600;color:var(--ink2);cursor:pointer;white-space:nowrap;text-decoration:none}
+  .ib:hover{border-color:var(--p);color:var(--p)} .ib.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .layout{max-width:1180px;margin:0 auto;padding:22px 20px 60px;display:grid;grid-template-columns:270px 1fr;gap:22px}
+  @media(max-width:900px){.layout{grid-template-columns:1fr;padding:14px 14px 40px}}
+  aside{position:sticky;top:66px;align-self:start;min-width:0} @media(max-width:900px){aside{position:static}}
+  @media(max-width:900px){.topbar .in{flex-wrap:wrap;padding:8px 14px}.prog{order:3;flex-basis:100%}.brand{flex:1}}
+  html,body{overflow-x:hidden}
+  .lesson{background:var(--navy);color:#fff;border-radius:var(--r);padding:18px 18px 16px;box-shadow:var(--shadow);background-image:radial-gradient(120% 90% at 100% 0%,rgba(109,140,255,.35),transparent 60%)}
+  .lesson .no{font-size:12px;letter-spacing:.12em;opacity:.8;font-weight:700}
+  .lesson h1{margin:4px 0 6px;font-size:21px;font-weight:800;line-height:1.3}
+  .lesson p{margin:0;font-size:12.5px;opacity:.85}
+  .goalbox{margin-top:10px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.55}
+  .goalbox b{color:#ffd48a}
+  .dl{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+  .dl a{flex:1;text-align:center;background:#fff;color:var(--navy);text-decoration:none;font-size:12px;font-weight:700;border-radius:9px;padding:7px 8px}
+  .steps{margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:8px;box-shadow:var(--shadow)}
+  .st{border-radius:12px;padding:8px 10px;cursor:pointer;display:flex;gap:10px;align-items:flex-start}
+  .st:hover{background:#f6f7fb}
+  .st .n{width:24px;height:24px;border-radius:8px;background:#eef0f5;color:var(--muted);font-weight:800;font-size:12px;display:grid;place-items:center;flex:none;margin-top:2px}
+  .st .t{font-size:13.5px;font-weight:700;color:var(--ink2);display:flex;flex-direction:column}
+  .st .t small{font-weight:500;color:var(--muted);font-size:11.5px}
+  .st.cur{background:var(--p-soft)} .st.cur .n{background:var(--p);color:#fff} .st.done .n{background:var(--ok-soft);color:var(--ok)}
+  .sub{display:none;flex-direction:column;gap:2px;margin:0 0 6px 42px} .st.cur + .sub{display:flex}
+  .sub button{border:0;background:none;text-align:left;font-size:12.5px;color:var(--muted);padding:3px 8px;border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:6px}
+  .sub button:hover{background:#fff;color:var(--p)} .sub button.cur{color:var(--p);font-weight:700;background:#fff}
+  .sub button i{width:6px;height:6px;border-radius:50%;background:var(--line2);flex:none} .sub button.done i{background:var(--ok)}
+  @media(max-width:900px){.steps{display:flex;overflow-x:auto;gap:4px;padding:6px}.st{flex:none;padding:6px 10px}.st .t small{display:none}.sub{display:none!important}.lesson .goalbox{display:none}}
+  .stage{min-width:0}
+  .screen{display:none;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);animation:in .28s ease}
+  .screen.cur{display:block} @keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .sh{padding:20px 26px 14px;border-bottom:1px solid var(--line);display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+  .sh .kicker{font-size:12px;font-weight:700;color:var(--p);letter-spacing:.04em;display:flex;gap:8px;align-items:center}
+  .sh .kicker .time{color:var(--acc);background:var(--acc-soft);border-radius:999px;padding:1px 9px;font-size:11.5px}
+  .sh h2{margin:4px 0 0;font-size:20px;font-weight:800;line-height:1.35;flex:1 1 100%}
+  .sh .ref{font-size:12.5px;color:var(--muted);flex:1 1 100%}
+  .sb{padding:18px 26px 22px} @media(max-width:600px){.sh,.sb{padding-left:16px;padding-right:16px}}
+  .why{font-size:13px;color:var(--ink2);background:#f7f8fc;border:1px solid var(--line);border-left:3px solid var(--p);border-radius:10px;padding:8px 12px;margin:0 0 14px}
+  .prompt{font-weight:700;margin:14px 0 6px;font-size:15px} .prompt:first-child{margin-top:0}
+  /* 교과서 읽기 */
+  .tb{background:#fffdf7;border:1px solid #f0e2bd;border-radius:12px;padding:12px 16px;margin:6px 0 12px;font-size:14.5px;line-height:1.8}
+  .tb .lab{display:inline-block;font-size:11px;font-weight:800;color:#fff;background:#b45309;border-radius:6px;padding:1px 8px;margin-right:6px;vertical-align:2px;letter-spacing:.04em}
+  .tb b{color:#8a4b06}
+  .tb .fig{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+  @media(max-width:700px){.tb .fig{grid-template-columns:1fr}}
+  .tb .fig div{background:#fff;border:1px solid #f0e2bd;border-radius:10px;padding:8px 10px;font-size:13px}
+  .tb .fig .arrow{font-family:ui-monospace,Consolas,monospace;background:#f7f2e4;border-radius:8px;padding:5px 8px;text-align:center;font-size:13px;margin-top:4px}
+  .tag{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:var(--ink2);border-radius:6px;padding:1px 7px;margin-right:6px;vertical-align:2px;white-space:nowrap}
+  .tag.tb{background:#111}.tag.lv1{background:var(--ok)}.tag.lv2{background:var(--acc)}.tag.lv3{background:var(--unsup)}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0}
+  input[type=text],input[type=number],select,textarea{font-family:inherit;font-size:14.5px;border:1.5px solid var(--line2);border-radius:10px;padding:9px 11px;background:#fff;color:var(--ink);transition:.15s}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--p);box-shadow:0 0 0 3px var(--p-soft)}
+  input.short{width:86px;text-align:center}
+  textarea{width:100%;min-height:86px;resize:vertical;line-height:1.6} textarea.s{min-height:58px}
+  .opt{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line2);border-radius:999px;padding:6px 14px;cursor:pointer;font-size:14px;background:#fff}
+  .opt:hover{border-color:var(--p)} .opt input{accent-color:var(--p)}
+  table{border-collapse:separate;border-spacing:0;width:100%;margin:8px 0;font-size:14.5px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:9px 10px;text-align:center;vertical-align:middle}
+  th:last-child,td:last-child{border-right:0} tr:last-child td{border-bottom:0}
+  th{background:#f6f7fb;font-weight:700;color:var(--ink2);font-size:13.5px}
+  td.l,th.l{text-align:left} td textarea{min-height:44px;font-size:13.5px} td input[type=text]{width:100%}
+  .pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;color:#fff}
+  .pill.sup{background:var(--sup)}.pill.unsup{background:var(--unsup)}.pill.rl{background:var(--rl)}
+  .ba{display:grid;grid-template-columns:1fr 1fr;gap:10px} @media(max-width:700px){.ba{grid-template-columns:1fr}}
+  .bab{border:1.5px dashed var(--line2);border-radius:12px;padding:10px 12px;background:#fcfcfe} .bab h4{margin:0 0 6px;font-size:13px;color:var(--muted)}
+  .hint{font-size:12.5px;color:var(--muted);margin-top:6px}
+  .btn{border:0;border-radius:10px;padding:9px 15px;font-weight:700;cursor:pointer;font-size:13.5px;transition:.15s;display:inline-flex;align-items:center;gap:6px}
+  .btn.p{background:var(--p);color:#fff} .btn.g{background:#eef0f5;color:var(--ink2)} .btn.line{background:#fff;border:1.5px solid var(--line2);color:var(--ink2)}
+  .btn:disabled{opacity:.45;cursor:not-allowed} .btn:not(:disabled):hover{filter:brightness(1.05);transform:translateY(-1px)}
+  .acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+  .fb{font-size:13.5px;margin-top:10px;padding:9px 12px;border-radius:10px;display:none}
+  .fb.ok{display:block;background:var(--ok-soft);color:var(--ok)} .fb.bad{display:block;background:var(--bad-soft);color:var(--bad)} .fb.info{display:block;background:var(--p-soft);color:var(--p)}
+  .model{display:none;background:#fffaf1;border:1px solid #ffe3b3;border-radius:12px;padding:12px 16px;font-size:14px;margin-top:12px;line-height:1.7}
+  .model.show{display:block} .model b{color:#b45309} .model .src{display:block;font-size:12px;color:#8a6d3b;margin-top:6px}
+  .kw{display:inline-block;background:#eef1fd;border:1px solid var(--p-line);border-radius:6px;padding:0 6px;font-size:12.5px;margin:2px} .kw.hit{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+  .selfchk td label{margin:0 6px;cursor:pointer}
+  .foot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 26px;border-top:1px solid var(--line);background:#fafbfd;border-radius:0 0 var(--r) var(--r)}
+  .foot .st-txt{font-size:12.5px;color:var(--muted)} .foot .st-txt b{color:var(--ok)} .nav{display:flex;gap:8px}
+  /* 링크 카드 */
+  .links{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+  .link{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;transition:.15s}
+  .link:hover{border-color:var(--p);box-shadow:0 10px 24px -12px rgba(52,83,216,.4);transform:translateY(-2px)}
+  .link .th{aspect-ratio:3/2;background:#eef0f5;overflow:hidden} .link .th img{width:100%;height:100%;object-fit:cover;display:block}
+  .link .bd{padding:10px 12px 12px}
+  .link .k{font-size:10.5px;font-weight:700;color:#fff;background:var(--muted);border-radius:6px;padding:1px 7px;margin-right:5px}
+  .link .k.v{background:#d13c3c}.link .k.t{background:var(--ok)}.link .k.s{background:var(--p)}.link .k.g{background:#111}.link .k.n{background:var(--acc)}.link .k.d{background:#6b4f2a}
+  .link .src{font-size:10.5px;color:var(--muted)}
+  .link b{display:block;font-size:14.5px;margin-top:4px;line-height:1.35}
+  .link p{margin:4px 0 0;font-size:12.5px;color:var(--muted);line-height:1.5}
+  .link .task{margin-top:7px;font-size:12.5px;color:var(--ink2);background:#f6f7fb;border-radius:8px;padding:6px 8px;line-height:1.5}
+  details.teacher{margin-top:14px} details.teacher summary{cursor:pointer;font-weight:700;color:#b45309;font-size:13.5px}
+  .ans{background:#fffaf1;border:1px solid #ffe3b3;border-radius:12px;padding:10px 14px;font-size:14px;margin-top:6px;line-height:1.7} .ans b{color:#b45309}
+  /* 반응형 보강 */
+  .topbar .in,.layout{max-width:1440px}
+  .fig>*,.part-h>div,.ba>*,.lab-b>*{min-width:0}
+  .tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0}
+  .tscroll>table{margin:0;min-width:100%}
+  img{max-width:100%;height:auto}
+  @media(max-width:1024px) and (min-width:901px){.layout{grid-template-columns:230px 1fr}}
+  @media(max-width:900px){.tools .ib{padding:6px 9px;font-size:12px}}
+  @media(max-width:600px){
+    body{font-size:15px}
+    .sh h2{font-size:19px;line-height:1.4}
+    input[type=text],input[type=number],select,textarea{font-size:16px}  /* iOS 확대 방지 */
+    input.short{width:60px;padding:8px 6px}
+    .blank-in{max-width:100%}
+    .tscroll>table{width:max-content;min-width:100%}
+    .tscroll td,.tscroll th{white-space:nowrap}
+    .tscroll td.l{white-space:normal;min-width:180px}
+    .opt{padding:8px 14px}
+    .row,.line{line-height:2.1}
+    .foot{position:sticky;bottom:0;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);z-index:5}
+    .foot .nav .btn{padding:12px 14px}
+    .links{grid-template-columns:1fr 1fr;gap:10px}
+    .tools .ib{flex:1 1 auto;text-align:center}
+  }
+  @media(max-width:420px){.links{grid-template-columns:1fr}}
+  .site-foot{max-width:1440px;margin:0 auto;padding:6px 20px 28px;text-align:center;color:var(--muted);font-size:12.5px;line-height:1.8}
+  .site-foot b{color:var(--ink2);font-size:13.5px}
+</style>
+<style>
+  .fig{display:grid;grid-template-columns:minmax(0,46%) 1fr;gap:18px;align-items:center;margin:4px 0 8px}
+  @media(max-width:760px){.fig{grid-template-columns:1fr}}
+  .fig img{width:100%;border-radius:14px;border:1px solid var(--line);display:block;background:#fff}
+  .wide{width:100%;border-radius:14px;border:1px solid var(--line);display:block;margin:2px 0 10px}
+  .cap{font-size:12px;color:var(--muted);margin-top:4px;text-align:center}
+  .blank-in{width:108px;text-align:center;border:0;border-bottom:2px solid var(--p);border-radius:0;padding:4px 2px;font-weight:700;color:var(--p);background:transparent}
+  .blank-in:focus{box-shadow:none;border-bottom-color:var(--acc)}
+  .line{font-size:15px;line-height:2.1}
+  .tb-lab{display:inline-block;font-size:11px;font-weight:800;color:#fff;background:#b45309;border-radius:6px;padding:1px 8px;margin-right:6px;vertical-align:2px}
+  .qr{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:center;background:#eef3fb;border:1px solid #cdd9f2;border-radius:16px;padding:16px}
+  @media(max-width:600px){.qr{grid-template-columns:1fr;text-align:center}}
+  .qr img{width:140px;height:140px;image-rendering:pixelated;background:#fff;border-radius:10px;padding:6px}
+  .go{display:inline-flex;gap:6px;align-items:center;background:var(--p);color:#fff;text-decoration:none;font-weight:700;border-radius:10px;padding:9px 14px;font-size:14px}
+  .three{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px}
+  @media(max-width:760px){.three{grid-template-columns:1fr}}
+  .three div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fbfbfe;font-size:14.5px;line-height:1.9}
+  .three b{display:block;margin-bottom:2px}
+
+  .part{padding:4px 0 22px;margin-bottom:18px;border-bottom:1px dashed var(--line2)}
+  .part:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+  .part-h{display:flex;gap:10px;align-items:center;margin:4px 0 12px}
+  .part-n{width:26px;height:26px;border-radius:50%;background:var(--p);color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center;flex:none}
+  .part-h b{display:block;font-size:16px}
+  .part-h small{display:block;font-size:12px;color:var(--muted)}
+
+  .rule2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0 6px}
+  @media(max-width:640px){.rule2{grid-template-columns:1fr}}
+  .rcard{border:1px solid var(--line);border-radius:14px;padding:12px 14px 6px;background:#fbfbfe}
+  .rcard.ml{background:#fffaf4;border-color:#f3dcc4}
+  .rcard h4{margin:0 0 2px;font-size:15px}
+  .rcard .rsub{font-size:13.5px;color:var(--ink2);margin-bottom:6px}
+  .rcard table{margin:6px 0 8px}
+  .rcard th{white-space:nowrap}
+  .rcard td{font-size:15px;font-weight:600}
+  .rcard input.short{width:84px}
+
+  /* 왼쪽 박스 접기/펼치기 */
+  .rail-toggle{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:40;border:1px solid var(--line2);border-left:0;background:#fff;color:var(--ink2);
+    border-radius:0 12px 12px 0;padding:14px 7px;cursor:pointer;font-weight:700;font-size:12.5px;writing-mode:vertical-rl;letter-spacing:.08em;box-shadow:var(--shadow)}
+  .rail-toggle:hover{color:var(--p);border-color:var(--p)}
+  body.rail-off aside{display:none}
+  body.rail-off .layout{grid-template-columns:1fr}
+  @media(max-width:900px){.rail-toggle{display:none}}
+
+  .home{display:inline-flex;align-items:center;gap:6px;flex:none;text-decoration:none;background:var(--navy);color:#fff;border-radius:12px;padding:8px 12px 8px 10px;font-weight:700;font-size:13px;box-shadow:0 4px 12px -6px rgba(28,43,90,.6);transition:.15s}
+  .home:hover{background:var(--p);transform:translateY(-1px)}
+  @media(max-width:600px){.home span{display:none}.home{padding:8px}}
+</style>
+<!-- 넓은 화면 시작 -->
+<style>
+  @media(min-width:1500px){.topbar .in,.layout,.site-foot{max-width:1720px}.links{grid-template-columns:repeat(auto-fill,minmax(max(200px,calc((100% - 48px)/5)),1fr))}}
+  @media(max-width:1100px){.topnav{display:none!important}}
+  /* 노트북·넓은 화면에서 글씨가 작다는 요청(2026-09-26): 페이지 전체를 약 3단계 확대 */
+  @media(min-width:1024px){body{zoom:1.25}}
+  @media(min-width:1440px){body{zoom:1.35}}
+  @media(min-width:1900px){body{zoom:1.5}}
+</style>
+<!-- 넓은 화면 끝 -->
+</head>
+<body>
+
+<div class="topbar"><div class="in">
+  <a class="home" href="index.html" title="메인으로" aria-label="메인으로"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg><span>메인</span></a>
+  <div class="brand"><a href="index.html">인공지능 수학 · 차시별 학습 활동지</a><strong>1차시 인공지능의 개념과 역사</strong></div>
+<!-- 위 차시 이동 시작 --><span class="topnav" style="display:flex;gap:6px"><a href="lesson02_t.html" title="2차시 인공신경망과 퍼셉트론" style="padding:4px 9px;border:1px solid var(--line,#dde3ee);border-radius:8px;text-decoration:none;color:inherit;font-size:13px;white-space:nowrap">2차시 ▶</a></span><!-- 위 차시 이동 끝 -->
+  <div class="prog"><div class="bar"><i id="barFill"></i></div><small id="progTxt">0 / 0</small></div>
+  <div class="tools">
+    <a class="ib" href="../1차시_인공지능의_개념과_역사_학생활동지.pdf" target="_blank">🖨 학생 활동지 PDF(A4 2쪽)</a>
+    <a class="ib" href="../1차시_인공지능의_개념과_역사_학생활동지.hwpx" download>📄 한글 파일(HWPX)</a>
+    <button class="ib" id="tBtn" onclick="toggleTeacher()">🔑 교사용</button>
+    <button class="ib" onclick="saveAll()">💾 저장</button>
+    <button class="ib" onclick="clearAll()" title="모든 답안 지우기">↺</button>
+  </div>
+</div></div>
+
+<button class="rail-toggle" id="railBtn" onclick="toggleRail()" title="왼쪽 박스 접기/펼치기">◀ 왼쪽 메뉴 접기</button>
+<div class="layout">
+<aside>
+  <div class="lesson" onclick="if(!event.target.closest('a'))toggleRail()" style="cursor:pointer" title="누르면 왼쪽 박스를 접습니다">
+    <div class="no">Ⅰ. 인공지능과 빅데이터 › 1. 인공지능 › 1. 인공지능의 개념</div>
+    <h1>1차시 · 인공지능의 개념과 역사</h1>
+    <p>씨마스 교과서 10~15쪽 · 지도서 Ⅰ-1-1 · 성취기준 [12인수01-01]</p>
+    <div class="goalbox"><b>활동 목표</b> 인공지능의 개념을 이해하고 인공지능의 학습 방식을 수학적으로 해석할 수 있다. <span style="opacity:.75">(교과서 11쪽 학습 목표)</span></div>
+    <div class="dl"><a href="../1차시_인공지능의_개념과_역사_학생활동지.pdf" target="_blank">활동지 PDF</a><a href="../1차시_인공지능의_개념과_역사_학생활동지.hwpx" download>한글 HWPX</a></div>
+  </div>
+  <nav class="steps" id="stepNav"></nav>
+</aside>
+
+<div class="stage" id="stage">
+
+<!-- ① -->
+<article class="screen" data-step="1" data-stitle="마중 퀴즈" data-time="5분" data-title="명제 확인 · 생각 열기" data-need="before">
+  <div class="sh"><div class="kicker">① 마중 퀴즈 <span class="time">5분</span></div>
+    <h2>알고 있는 내용을 확인해 볼까요</h2><div class="ref">교과서 10쪽 (공통수학2 · 명제) · 11쪽 생각 열기</div></div>
+  <div class="sb">
+    <p class="prompt"><span class="tb-lab">교과서 10쪽</span>명제의 참, 거짓을 판별하시오.</p>
+    <div class="row">(1) 모든 실수 x에 대하여 x² ≥ 0이다. <label class="opt"><input type="radio" name="q1a" value="T">참</label><label class="opt"><input type="radio" name="q1a" value="F">거짓</label></div>
+    <div class="row">(2) 명제 ‘x가 4의 약수이면 x는 8의 약수이다.’의 역 <label class="opt"><input type="radio" name="q1b" value="T">참</label><label class="opt"><input type="radio" name="q1b" value="F">거짓</label></div>
+    <div class="acts"><button class="btn p" onclick="chk1()">확인</button></div><div class="fb" id="fb1"></div>
+    <div class="fig" style="margin-top:14px">
+      <div><img src="assets/lesson01/photo_dartmouth.jpg" alt="다트머스 대학교 다트머스 홀과 존 매카시 사진"><div class="cap">▲ 다트머스 대학교 다트머스 홀 · 존 매카시(1927~2011)<br><span style="font-size:11px">사진 <a href="https://commons.wikimedia.org/wiki/File:Dartmouth_Hall,_Dartmouth_College_-_general_view.JPG" target="_blank" rel="noopener">Daderot</a>(퍼블릭 도메인), <a href="https://commons.wikimedia.org/wiki/File:John_McCarthy_(computer_scientist)_Stanford_2006_(272020300).jpg" target="_blank" rel="noopener">null0</a>(<a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>) · Wikimedia Commons</span></div></div>
+      <div><p class="prompt"><span class="tb-lab">교과서 11쪽 생각 열기</span></p>
+        <p style="margin:0 0 8px">1956년 미국 다트머스 회의에서 ‘인공지능’이라는 말이 처음 쓰였어요.<br>‘인공지능의 아버지’ 존 매카시가 1955년 이 회의를 제안했어요.</p>
+        <p class="prompt">인공지능과 기존 프로그램은 무엇이 다를까? <small style="font-weight:400;color:var(--muted)">(수업 전 내 생각)</small></p>
+        <textarea id="before" placeholder="지금 아는 만큼 써 보자."></textarea></div>
+    </div>
+  </div>
+</article>
+
+<!-- ② -->
+<article class="screen" data-step="2" data-stitle="교과서 활동 ➊" data-time="15분" data-title="교과서 11~13쪽" data-need="w1,m1,m2,m3,w2,w3,why12,who1,who2">
+  <div class="sh"><div class="kicker">② 교과서 활동 ➊ <span class="time">15분</span></div>
+    <h2>인공지능은 무엇이고, 어떻게 학습할까?</h2><div class="ref">교과서 11~13쪽 · 11쪽 인공지능이란? → 12쪽 인공지능 속 수학 → 13쪽 규칙은 누가 만들까?</div></div>
+  <div class="sb">
+    <div class="part"><div class="part-h"><span class="part-n">1</span><div><b>인공지능이란? — 데이터 · 모델 · 학습</b><small>교과서 11쪽</small></div></div>
+    <div class="fig">
+      <div><img src="assets/lesson01/fig_dml.jpg" alt="데이터에서 모델, 학습으로 이어지는 삽화"><div class="cap">데이터 → 모델 → 학습</div></div>
+      <div class="line">인공지능은 인식, 학습, <input class="blank-in" id="w1" data-min="2">, 행동 등 인간의 지적 능력을 컴퓨터가 실행하도록 구현한 기술이다.</div>
+    </div>
+    <table><tr><th style="width:90px">요소</th><th>하는 일</th><th style="width:210px">쓰이는 수학</th></tr>
+      <tr><td><b>데이터</b></td><td class="l">학습하고 판단하는 출발점</td><td><input type="text" id="m1" data-min="2" placeholder="?"></td></tr>
+      <tr><td><b>모델</b></td><td class="l">현실의 관계를 수학으로 표현</td><td><input type="text" id="m2" data-min="2" placeholder="?"></td></tr>
+      <tr><td><b>학습</b></td><td class="l">데이터로 모델을 최적화</td><td><input type="text" id="m3" data-min="2" placeholder="?"></td></tr></table>
+    <div class="acts"><button class="btn p" onclick="chk2()">확인</button></div><div class="fb" id="fb2"></div>
+  </div>
+    <div class="part"><div class="part-h"><span class="part-n">2</span><div><b>인공지능 속 수학 — 목소리와 사진</b><small>교과서 12쪽</small></div></div>
+    <div class="fig">
+      <div><img src="assets/lesson01/fig_math.jpg" alt="음파를 삼각함수로 나누고 사진을 픽셀로 나누는 삽화"><div class="cap">목소리(파동) · 사진(픽셀)</div></div>
+      <div class="line">• 사람의 목소리(파동) → 주기가 다른 <input class="blank-in" id="w2" data-min="2">의 합<br>
+        • 사진(픽셀) → 숫자를 직사각형으로 배열한 <input class="blank-in" id="w3" data-min="2"></div>
+    </div>
+    <p class="prompt">데이터의 모양에 따라 쓰이는 수학이 달라지는 까닭은?</p>
+    <textarea class="s" id="why12"></textarea>
+    <div class="acts"><button class="btn p" onclick="chk3()">빈칸 확인</button><button class="btn g" data-need="why12" data-model="m12" onclick="reveal(this)">예시 답안과 비교</button></div>
+    <div class="fb" id="fb3"></div>
+    <div class="model" id="m12">목소리는 <b>파동</b>이라 주기가 다른 삼각함수로 나눌 수 있고, 사진은 픽셀마다 숫자가 있는 <b>직사각형 배열</b>이라 행렬로 나타낸다. 데이터를 컴퓨터가 처리하기 좋은 형태로 바꾸려면 데이터의 모양에 맞는 수학이 필요하다.<span class="src">교과서 11~12쪽</span></div>
+  </div>
+    <div class="part"><div class="part-h"><span class="part-n">3</span><div><b>규칙은 누가 만들까? — 프로그램 vs 기계학습</b><small>교과서 13쪽</small></div></div>
+    <div class="fig">
+      <div><img src="assets/lesson01/fig_prog_ml.jpg" alt="사람이 규칙을 주는 프로그램과 컴퓨터가 규칙을 찾는 기계학습 삽화"><div class="cap">사람이 규칙을 준다 · 컴퓨터가 규칙을 찾는다</div></div>
+      <div class="line"><b>기존 프로그램</b>은 사람이 제공한 규칙에서 답을 구한다.<br><b>기계학습</b>은 입력과 출력 데이터를 바탕으로 규칙을 스스로 찾아 새로운 자료에 적용한다.<br><span style="color:var(--muted);font-size:13.5px">아래 두 표는 교과서 13쪽의 ‘프로그램 &lt;예시&gt;’와 ‘기계학습 &lt;예시&gt;’입니다.</span></div>
+    </div>
+    <div class="rule2">
+      <div class="rcard">
+        <h4>▲ 프로그램 &lt;예시&gt;</h4>
+        <div class="rsub">규칙 <b>× 2 + 5</b> · 사람이 개발</div>
+        <table><tr><th>입력 변수</th><th>출력 변수</th></tr>
+          <tr><td>2</td><td><input type="number" class="short" id="p1"></td></tr>
+          <tr><td>3</td><td><input type="number" class="short" id="p2"></td></tr>
+          <tr><td>5</td><td><input type="number" class="short" id="p3"></td></tr></table>
+      </div>
+      <div class="rcard ml">
+        <h4>▲ 기계학습 &lt;예시&gt;</h4>
+        <div class="rsub">규칙 <b>× <input class="blank-in" id="ma" style="width:46px"> − <input class="blank-in" id="mb" style="width:46px"></b> · 컴퓨터가 찾음</div>
+        <table><tr><th>입력 변수</th><th>출력 변수</th></tr>
+          <tr><td>2</td><td>5</td></tr>
+          <tr><td>3</td><td>8</td></tr>
+          <tr><td>5</td><td>14</td></tr>
+          <tr><td>7 <small style="color:var(--muted)">(교사 보충)</small></td><td><input type="number" class="short" id="m4"></td></tr></table>
+      </div>
+    </div>
+    <div class="line">기존 프로그램은 <input class="blank-in" id="who1" data-min="1">이 준 규칙으로, 기계학습은 <input class="blank-in" id="who2" data-min="1">가 데이터로 스스로 찾은 규칙으로 판단·예측한다.</div>
+    <div class="acts"><button class="btn p" onclick="chk4()">확인</button></div><div class="fb" id="fb4"></div>
+  </div>
+  </div>
+</article>
+
+<!-- ③ -->
+<article class="screen" data-step="3" data-stitle="교과서 활동 ➋" data-time="10분" data-title="교과서 14~15쪽 · 직접 해 보기" data-need="t1,t2,t3,oc1,oc2">
+  <div class="sh"><div class="kicker">③ 교과서 활동 ➋ <span class="time">10분</span></div>
+    <h2>기계학습의 세 가지 방식과 직접 해 보기</h2><div class="ref">교과서 14~15쪽 · 확인하기 1 → 지도서 추천 체험 AI for Oceans</div></div>
+  <div class="sb">
+    <div class="part"><div class="part-h"><span class="part-n">1</span><div><b>기계학습의 세 가지 방식</b><small>교과서 14~15쪽 · 확인하기 1</small></div></div>
+    <img class="wide" src="assets/lesson01/fig_3types.jpg" alt="지도학습(이름표), 비지도학습(두 집단), 강화 학습(보상) 삽화">
+    <div class="three">
+      <div><b>지도학습</b>문제와 <input class="blank-in" id="t1" data-min="2">을 모두 알려 줌<br><small style="color:var(--muted)">정답 달기 = 레이블링</small></div>
+      <div><b>비지도학습</b>정답 없이 데이터에서 스스로 <input class="blank-in" id="t2" data-min="2">을 찾아 묶기</div>
+      <div><b>강화 학습</b>행동에 따라 받는 <input class="blank-in" id="t3" data-min="2">으로 최적 행동을 강화</div>
+    </div>
+    <p class="prompt" style="margin-top:14px"><span class="tb-lab">교과서 15쪽 확인하기 1</span>지도학습, 비지도학습, 강화 학습으로 구분하시오.</p>
+    <table><tr><th class="l">상황</th><th style="width:130px">학습 방식</th></tr>
+      <tr><td class="l">(1) 이메일에서 스팸 여부 분류하기</td><td><select id="c1"><option value="">선택</option><option>지도학습</option><option>비지도학습</option><option>강화 학습</option></select></td></tr>
+      <tr><td class="l">(2) 고객 구매 데이터에서 내역별로 연관성 식별하기</td><td><select id="c2"><option value="">선택</option><option>지도학습</option><option>비지도학습</option><option>강화 학습</option></select></td></tr>
+      <tr><td class="l">(3) 차량이 스스로 주차할 수 있도록 교육해 소모 시간 및 시행착오 줄이기</td><td><select id="c3"><option value="">선택</option><option>지도학습</option><option>비지도학습</option><option>강화 학습</option></select></td></tr></table>
+    <div class="acts"><button class="btn p" onclick="chk5()">확인</button></div><div class="fb" id="fb5"></div>
+    <div class="model" id="m5">(1) 스팸이라는 <b>답을 달아</b> 학습 → 지도학습 (2) 구매 특성으로 고객을 <b>스스로</b> 구분 → 비지도학습 (3) <b>보상과 시행착오</b>로 주차 행동 강화 → 강화 학습<span class="src">지도서 확인하기 1 풀이</span></div>
+  </div>
+    <div class="part"><div class="part-h"><span class="part-n">2</span><div><b>▶ 직접 해 보기 — 바다를 지키는 AI 가르치기</b><small>지도서 교수·학습 도움 자료 추천 체험 도구 · Code.org AI for Oceans</small></div></div>
+    <div class="qr">
+      <img src="assets/lesson01/qr_ai_for_oceans.png" alt="AI for Oceans QR 코드">
+      <div><p style="margin:0 0 8px">QR로 접속해 <b>물고기</b>와 <b>쓰레기</b>에 이름표를 붙여 AI를 훈련시켜 보자.</p>
+        <a class="go" href="https://code.org/oceans" target="_blank" rel="noopener">AI for Oceans 열기 ↗</a></div>
+    </div>
+    <p class="prompt" style="margin-top:14px">① 내가 한 일은 어떤 학습 방식일까? 그렇게 본 까닭은?</p>
+    <textarea class="s" id="oc1"></textarea>
+    <p class="prompt">② 이름표를 일부러 틀리게 붙이면 AI는 어떻게 될까?</p>
+    <textarea class="s" id="oc2"></textarea>
+    <div class="acts"><button class="btn g" data-need="oc1,oc2" data-model="mOc" onclick="reveal(this)">예시 답안과 비교</button></div>
+    <div class="model" id="mOc">① 물고기/쓰레기라는 <b>정답(이름표)을 달아 준 데이터</b>로 학습시켰으므로 <b>지도학습</b>이다. ② 틀린 정답을 배우면 AI도 틀린 규칙을 익혀 잘못 분류한다. 학습 데이터가 정확해야 한다(6차시 ‘데이터 편향’과 연결).<span class="src">①은 지도서 확인하기 1 주안점, ②는 교사 보충(6차시와 연결)</span></div>
+  </div>
+  </div>
+</article>
+
+<!-- ④ -->
+<article class="screen" data-step="4" data-stitle="핵심 질문" data-time="10분" data-title="수업 후 내 생각" data-need="after">
+  <div class="sh"><div class="kicker">④ 핵심 질문 <span class="time">10분</span></div>
+    <h2>인공지능과 기존 프로그램의 차이를 ‘규칙’과 ‘데이터’를 넣어 설명해 보자.</h2><div class="ref">교과서 11쪽 생각 열기 · ①의 내 생각과 비교</div></div>
+  <div class="sb">
+    <div class="ba"><div class="bab"><h4>수업 전 내 생각 (①)</h4><div id="beforeCopy" style="font-size:14px;min-height:60px;white-space:pre-wrap"></div></div>
+      <div class="bab"><h4>수업 후 내 생각</h4><textarea id="after" style="min-height:100px"></textarea></div></div>
+    <div class="acts"><button class="btn g" data-need="after" data-model="mQ" onclick="reveal(this)">예시 답안과 비교</button></div>
+    <div class="model" id="mQ">기존 프로그램은 주어진 규칙에 따라 답을 구하지만, 인공지능은 스스로 훈련하면서 찾은 규칙을 통해 판단, 예측할 수 있다. 핵심 낱말: <span class="kw" data-w="규칙">규칙</span><span class="kw" data-w="데이터|훈련">데이터·훈련</span><span class="kw" data-w="스스로">스스로</span><span class="kw" data-w="예측|판단">예측·판단</span><span class="src">지도서 생각 열기 예시 답안</span></div>
+  </div>
+</article>
+
+<!-- ⑤ -->
+<article class="screen" data-step="5" data-stitle="형성 평가·자기 점검" data-time="10분" data-title="기초 · 기본 · 발전 · 자기 점검" data-need="">
+  <div class="sh"><div class="kicker">⑤ 수준별 형성 평가 <span class="time">10분</span></div>
+    <h2>수준별 형성 평가 / 자기 점검</h2><div class="ref">기초 교과서 11쪽 · 기본 지도서 340쪽 중간고사 대비 01 · 발전 교과서 13쪽 변형</div></div>
+  <div class="sb">
+    <p class="prompt"><span class="tag lv1">기초</span>인공지능의 세 가지 핵심 구성 요소: <input class="blank-in" id="e1a"> <input class="blank-in" id="e1b"> <input class="blank-in" id="e1c"></p>
+    <p class="prompt"><span class="tag lv2">기본</span>알맞은 것을 고르시오. <span class="hint" style="display:inline">[보기] ㄱ. 지도학습 ㄴ. 비지도학습 ㄷ. 강화 학습</span></p>
+    <table><tr><td class="l">(1) 정답이 제공되지 않은 데이터를 학습하여 스스로 새로운 정보를 찾아내는 학습 방법</td><td style="width:90px"><select id="e2a"><option value="">선택</option><option>ㄱ</option><option>ㄴ</option><option>ㄷ</option></select></td></tr>
+      <tr><td class="l">(2) 각 행동에 따라 주어지는 보상을 통해 최적 행동이 점점 강화되도록 진행되는 학습 방법</td><td><select id="e2b"><option value="">선택</option><option>ㄱ</option><option>ㄴ</option><option>ㄷ</option></select></td></tr>
+      <tr><td class="l">(3) 입력값과 출력값을 주고 학습시키는 방법</td><td><select id="e2c"><option value="">선택</option><option>ㄱ</option><option>ㄴ</option><option>ㄷ</option></select></td></tr></table>
+    <p class="prompt"><span class="tag lv3">발전</span>훈련 데이터 (1, 5), (2, 8), (3, 11)에서 규칙 y = ax + b를 찾고, x = 20일 때를 예측하시오.</p>
+    <div class="row">a = <input type="number" class="short" id="e3a"> b = <input type="number" class="short" id="e3b"> 예측값 = <input type="number" class="short" id="e3y"></div>
+    <div class="acts"><button class="btn p" onclick="chkE()">확인</button></div><div class="fb" id="fbE"></div>
+    <table class="selfchk" style="margin-top:14px"><tr><th class="l">자기 점검</th><th style="width:170px">○ / △ / ×</th></tr>
+      <tr><td class="l">인공지능의 뜻과 데이터·모델·학습을 설명할 수 있다.</td><td><label><input type="radio" name="sc1" value="3">○</label><label><input type="radio" name="sc1" value="2">△</label><label><input type="radio" name="sc1" value="1">×</label></td></tr>
+      <tr><td class="l">기존 프로그램과 기계학습의 차이를 ‘규칙’으로 설명할 수 있다.</td><td><label><input type="radio" name="sc2" value="3">○</label><label><input type="radio" name="sc2" value="2">△</label><label><input type="radio" name="sc2" value="1">×</label></td></tr>
+      <tr><td class="l">지도·비지도·강화 학습을 구분하고 사례를 들 수 있다.</td><td><label><input type="radio" name="sc3" value="3">○</label><label><input type="radio" name="sc3" value="2">△</label><label><input type="radio" name="sc3" value="1">×</label></td></tr></table>
+    <details class="teacher"><summary>🔑 교사용 — 정답과 지도 포인트 (지도서 근거)</summary><div class="ans">
+      <b>정답</b> ① (1) 참 (2) 거짓(반례 x=8) ② 추론 / 집합·벡터·행렬, 함수, 미분·확률 / 삼각함수, 행렬 / 9·11·15, 20, ×3−1 / 사람, 컴퓨터 ③ 정답, 패턴(정보), 보상 / 지도·비지도·강화 ⑤ 데이터·모델·학습 / ㄴ·ㄷ·ㄱ / a=3, b=2, 62<br>
+      <b>지도상의 유의점</b> 기계학습에서 지도학습·비지도학습·강화 학습의 특성을 이해하도록 지도한다. 확인하기 1은 문제와 정답을 미리 알려 주는지 / 스스로 새로운 정보를 찾아내는지 / 보상을 통해 최적 행동으로 강화하는지를 확인하게 한다.
+    </div></details>
+  </div>
+</article>
+
+<!-- ⑥ 자료 링크 -->
+<article class="screen" data-step="6" data-stitle="활동 관련 자료 링크" data-time="" data-title="탐구 과제가 있는 자료" data-need="">
+  <div class="sh"><div class="kicker">⑥ 활동 관련 자료 링크</div>
+    <h2>보고 나서 답할 질문이 있는 자료</h2><div class="ref">🎬 영상 · 🧪 조작 활동 · 📘 교과서·지도서 자료 · 🐙 AI_MATH(대전대신고 하진수) 참고 자료 — 자료마다 <u>탐구 과제</u>가 붙어 있습니다.</div></div>
+  <div class="sb">
+    <div class="links">
+      <a class="link" href="textbook.html?p=10" target="_blank" rel="noopener"><div class="th"><img src="assets/thumbs/L01_tb10.jpg" alt="교과서 10쪽 AI 프롤로그"></div><div class="bd"><span class="k s">교과서</span><span class="src">씨마스 교과서 10쪽</span><b>AI 프롤로그 — 영화 속·현실 속 인공지능</b><p>교과서 파일의 10쪽이 바로 열립니다.</p><div class="task">과제: 교과서 속 인공지능 하나를 골라 ‘받는 데이터 → 하는 일’로 분석하기</div></div></a>
+      <a class="link" href="https://www.youtube.com/watch?v=xeWIcOy8rzY" target="_blank" rel="noopener"><div class="th"><img src="assets/thumbs/L01_01.jpg" alt=""></div><div class="bd"><span class="k v">영상</span><span class="src">AI_MATH 1차시 · EBS 이솦</span><b>한눈에 보는 인공지능의 역사</b><p>70년 흐름을 짧게 훑는 영상.</p><div class="task">과제: 1956년 다트머스 회의 이후 '기계학습'이 주목받은 때는 언제이며, 무엇 때문이었나?</div></div></a>
+      <a class="link" href="https://www.youtube.com/watch?v=fG8T07Csz6w" target="_blank" rel="noopener"><div class="th"><img src="assets/thumbs/L01_02.jpg" alt=""></div><div class="bd"><span class="k v">영상</span><span class="src">AI_MATH 1차시 · EBS 이솦</span><b>인공지능의 시작, 탐색</b><p>'탐색'이 무엇인지 보여 준다.</p><div class="task">과제: 탐색으로 문제를 푸는 인공지능은 '사람이 규칙을 준 것'인가, '데이터에서 규칙을 찾은 것'인가?</div></div></a>
+      <a class="link" href="https://www.youtube.com/watch?v=IiyYsAMmmw4" target="_blank" rel="noopener"><div class="th"><img src="assets/thumbs/L01_03.jpg" alt=""></div><div class="bd"><span class="k v">영상</span><span class="src">AI_MATH 2차시</span><b>기계학습 — 지도·비지도·강화</b><p>세 가지 학습 방식을 사례와 함께 정리한 디딤 영상.</p><div class="task">과제: 영상의 사례 하나를 골라 활동 ➋ 확인하기 1처럼 '유형 + 근거'로 쓰기</div></div></a>
+      <a class="link" href="https://commons.wikimedia.org/wiki/File:A_Proposal_for_the_Dartmouth_Summer_Research_Project_on_Artificial_Intelligence,_by_John_McCarthy_et_al,_1955.pdf" target="_blank" rel="noopener"><div class="th"><img src="assets/thumbs/L01_04.jpg" alt=""></div><div class="bd"><span class="k d">문서</span><span class="src">AI_MATH 1차시 · Wikimedia Commons</span><b>다트머스 인공지능 연구 제안서 원문(1955)</b><p>존 매카시 등이 쓴 제안서. 교과서 11쪽 다트머스 회의의 실제 문서.</p><div class="task">과제: 첫 문단에서 '인공지능'을 어떻게 정의했는지 찾아 교과서 11쪽 정의와 비교하기</div></div></a>
+      <a class="link" href="https://teachablemachine.withgoogle.com/" target="_blank" rel="noopener"><div class="th"><img src="assets/thumbs/L01_05.jpg" alt=""></div><div class="bd"><span class="k t">조작 활동</span><span class="src">AI_MATH 2차시 · 지도서 추천 도구</span><b>티처블 머신 (Teachable Machine)</b><p>사진·소리·자세를 직접 학습시켜 지도학습을 체험.</p><div class="task">과제: 각 반 이미지 5장 vs 50장 — 예측이 어떻게 달라지는지 비교하고 활동 ➊ 3번과 연결하기</div></div></a>
+      <a class="link" href="https://www.ebssw.kr/" target="_blank" rel="noopener"><div class="th"><img src="assets/thumbs/L01_06.jpg" alt=""></div><div class="bd"><span class="k s">사이트</span><span class="src">AI_MATH 1·2차시</span><b>EBS 이솦 (EBS SW·AI)</b><p>인공지능 개념 영상과 실습 자료를 찾아볼 수 있는 공식 사이트.</p><div class="task">과제: '기계학습' 강좌를 하나 찾아 교과서 13쪽 정의와 같은 말로 설명하는 부분 메모하기</div></div></a>
+      <a class="link" href="https://jisike.ebs.co.kr/jisike/vodReplayView?siteCd=JE&prodId=352&courseId=&lectId=60325543" target="_blank" rel="noopener"><div class="th"><img src="assets/thumbs/L01_07.jpg" alt=""></div><div class="bd"><span class="k v">영상</span><span class="src">지도서 보충 자료</span><b>지식채널e 「인공지능 1부 – 최초의 개척자들」</b><p>다트머스 회의와 '인공지능'이라는 이름의 탄생.</p><div class="task">과제: "인간의 지능을 흉내 내는 기계"라는 말과 교과서 11쪽 정의는 어떤 점이 같고 다른가?</div></div></a>
+      <a class="link" href="https://studio.code.org/s/oceans/lessons/1/levels/1" target="_blank" rel="noopener"><div class="th"><img src="assets/thumbs/L01_08.jpg" alt=""></div><div class="bd"><span class="k t">조작 활동</span><span class="src">지도서 추천 도구</span><b>Code.org · AI for Oceans</b><p>물고기/쓰레기에 이름표를 붙여 인공지능을 훈련시킨다.</p><div class="task">과제: ① 어떤 학습 방식인가, 근거는? ② 이름표를 일부러 틀리게 붙이면 결과가 어떻게 되나(6차시 편향과 연결)</div></div></a>
+      <a class="link" href="https://hajinsu9951.github.io/AI_MATH/#intro" target="_blank" rel="noopener"><div class="th"><img src="assets/thumbs/L01_09.jpg" alt=""></div><div class="bd"><span class="k g">웹 교재</span><span class="src">AI_MATH · 대전대신고 하진수</span><b>AI_MATH 1차시 「인공지능의 개념과 역사」 · 2차시 「AI의 학습 방식」</b><p>연대 배치 게임, 규칙 찾기, 사례 분류 바구니 등 조작 활동. (2차시: #mlplay)</p><div class="task">과제: '사례 분류 바구니'를 해 보고 틀린 카드가 있었다면 왜 헷갈렸는지 쓰기</div></div></a>
+      <a class="link" href="https://ailearn.space/modules/dqnRobot/index.html" target="_blank" rel="noopener"><div class="th"><img src="assets/thumbs/L01_10.jpg" alt=""></div><div class="bd"><span class="k t">조작 활동</span><span class="src">AI_MATH · KERIS 연수 패들렛 공유 자료</span><b>강화학습 로봇 실습 (T-Lab)</b><p>로봇이 시행착오로 걷는 법을 배우는 과정을 조작해 본다.</p><div class="task">과제: 이 로봇에게 '보상'은 무엇인가? 정답표를 주는 지도학습과 무엇이 다른가?</div></div></a>
+    </div>
+  </div>
+</article>
+
+</div></div>
+
+<!-- 차시 이동 시작 -->
+<nav aria-label="차시 이동" style="max-width:1100px;margin:18px auto 0;padding:0 16px;display:flex;gap:10px;flex-wrap:wrap"><span style="flex:1"></span><a href="teacher.html" style="display:flex;flex-direction:column;gap:2px;padding:10px 14px;border:1px solid var(--line,#dde3ee);border-radius:10px;background:var(--card,#fff);text-decoration:none;color:inherit;min-width:0;flex:1;flex:0 0 auto;align-items:center;justify-content:center"><b>☰ 전체 차시</b></a><a href="lesson02_t.html" style="display:flex;flex-direction:column;gap:2px;padding:10px 14px;border:1px solid var(--line,#dde3ee);border-radius:10px;background:var(--card,#fff);text-decoration:none;color:inherit;min-width:0;flex:1;text-align:right"><small style="color:var(--muted,#667)">다음 차시 ▶</small><b>2차시 · 인공신경망과 퍼셉트론</b></a></nav>
+<!-- 차시 이동 끝 -->
+<!-- 자료 출처 시작 -->
+<section style="max-width:1100px;margin:18px auto 0;padding:0 16px"><details style="border:1px solid var(--line,#dde3ee);border-radius:10px;padding:10px 14px;background:var(--card,#fff)"><summary style="cursor:pointer;font-weight:700">📎 자료 출처</summary><ul style="margin:8px 0 2px;padding-left:20px;font-size:13px;line-height:1.7"><li><b>활동 내용·문제</b>: 씨마스 『인공지능 수학』(2022 개정) 교과서 10~15쪽 · 교사용 지도서 Ⅰ-1-1. 각 활동 앞의 [교과서 ○쪽], [지도서 ○쪽] 표시가 그 활동의 출처예요. ‘변형’은 교과서 문제의 수나 조건을 바꾼 것, ‘교사 보충’은 교과서·지도서 밖에서 교사가 더한 자료예요.</li><li>photo_dartmouth.jpg (두 사진을 합성)</li><li>다트머스 홀: &quot;Dartmouth Hall, Dartmouth College - general view.JPG&quot;, Daderot, 퍼블릭 도메인 — <a href="https://commons.wikimedia.org/wiki/File:Dartmouth_Hall,_Dartmouth_College_-_general_view.JPG" target="_blank" rel="noopener">위키미디어 공용</a></li><li>존 매카시: &quot;John McCarthy (computer scientist) Stanford 2006 (272020300).jpg&quot;, null0, CC BY 2.0 (얼굴 부분만 잘라 사용) — <a href="https://commons.wikimedia.org/wiki/File:John_McCarthy_(computer_scientist)_Stanford_2006_(272020300).jpg" target="_blank" rel="noopener">위키미디어 공용</a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">라이선스</a></li><li>fig_dml.jpg, fig_math.jpg, fig_prog_ml.jpg, fig_3types.jpg : 생성형 AI(Higgsfield) 삽화</li><li>qr_ai_for_oceans.png : https://code.org/oceans 로 연결되는 QR 코드 (segno로 생성)</li><li>⑥ 활동 관련 자료: 각 카드에 적힌 기관·제작자의 자료이며, 카드의 썸네일은 자료 내용을 알아보기 쉽도록 생성형 AI(Higgsfield)로 만든 그림이에요.</li></ul></details></section>
+<!-- 자료 출처 끝 -->
+<footer class="site-foot">『인공지능 수학』(씨마스, 2022 개정) · 차시별 학습 활동지<br><b>제작: 대전대신고 교사 하진수</b></footer>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+function fb(id,ok,msg){const e=$('#'+id);e.className='fb '+(ok===true?'ok':ok===false?'bad':'info');e.textContent=msg;}
+function radio(n){const r=document.querySelector(`input[name="${n}"]:checked`);return r?r.value:null;}
+function num(id){const v=$('#'+id).value.trim();return v===''?null:Number(v);}
+function norm(s){return (s||'').replace(/\s/g,'');}
+const minOf=id=>Number(($('#'+id).dataset.min)||8);
+const filled=id=>($('#'+id).value||'').trim().length>=minOf(id);
+const screens=$$('.screen');let cur=0;
+const stepMeta={};screens.forEach((s,i)=>{const st=s.dataset.step;if(!stepMeta[st])stepMeta[st]={title:s.dataset.stitle,time:s.dataset.time,idx:[]};stepMeta[st].idx.push(i);});
+function isDone(i){const need=(screens[i].dataset.need||'').split(',').filter(Boolean);return need.length>0&&need.every(filled);}
+function buildNav(){const nav=$('#stepNav');nav.innerHTML='';Object.keys(stepMeta).forEach(st=>{const m=stepMeta[st];const d=document.createElement('div');d.className='st';d.dataset.step=st;d.innerHTML=`<div class="n">${st}</div><div class="t">${m.title}<small>${m.idx.length>1?m.idx.length+'개 활동':''}${m.idx.length>1&&m.time?' · ':''}${m.time||''}</small></div>`;d.onclick=()=>go(m.idx[0]);nav.appendChild(d);const sub=document.createElement('div');sub.className='sub';m.idx.forEach(i=>{const b=document.createElement('button');b.dataset.i=i;b.innerHTML=`<i></i>${screens[i].dataset.title}`;b.onclick=e=>{e.stopPropagation();go(i);};sub.appendChild(b);});nav.appendChild(sub);});}
+function stats(){const st=screens[cur].dataset.step;$$('#stepNav .st').forEach(d=>{const m=stepMeta[d.dataset.step];d.classList.toggle('cur',d.dataset.step===st);d.classList.toggle('done',m.idx.every(i=>isDone(i)||!screens[i].dataset.need));});$$('#stepNav .sub button').forEach(b=>{const i=Number(b.dataset.i);b.classList.toggle('cur',i===cur);b.classList.toggle('done',isDone(i));});const doneN=screens.filter((s,i)=>isDone(i)).length,needN=screens.filter(s=>s.dataset.need).length;$('#barFill').style.width=(needN?doneN/needN*100:0)+'%';$('#progTxt').textContent=`${doneN} / ${needN} 활동 완료`;const f=screens[cur].querySelector('.foot .st-txt');if(f)f.innerHTML=`${cur+1} / ${screens.length} ${screens[cur].dataset.need?(isDone(cur)?'<b>✔ 이 활동을 마쳤습니다</b>':'· 빈칸과 생각을 채우면 완료로 표시됩니다'):''}`;}
+function render(){screens.forEach((s,i)=>{s.classList.toggle('cur',i===cur);if(!s.querySelector('.foot')){const f=document.createElement('div');f.className='foot';f.innerHTML=`<div class="st-txt"></div><div class="nav"><button class="btn line" onclick="go(${i-1})" ${i===0?'disabled':''}>← 이전</button><button class="btn p" onclick="go(${i+1})" ${i===screens.length-1?'disabled':''}>다음 활동 →</button></div>`;s.appendChild(f);}});stats();window.scrollTo({top:0,behavior:'smooth'});syncBefore();try{localStorage.setItem('aimath_l01_cur',cur);}catch(e){}}
+function go(i){if(i<0||i>=screens.length)return;cur=i;render();}
+document.addEventListener('keydown',e=>{if(['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName))return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1);});
+function reveal(btn){const need=(btn.dataset.need||'').split(',').filter(Boolean);const empty=need.filter(id=>!filled(id));if(empty.length){alert('먼저 자신의 생각을 쓴 뒤 예시 답안을 볼 수 있어요.');$('#'+empty[0]).focus();return;}const m=$('#'+btn.dataset.model);m.classList.add('show');btn.textContent='예시 답안 보는 중';m.querySelectorAll('.kw').forEach(k=>{const re=new RegExp(k.dataset.w);const txt=need.map(id=>$('#'+id).value).join(' ');k.classList.toggle('hit',re.test(txt));});}
+function refreshGates(){$$('button[data-need]').forEach(b=>{const ok=b.dataset.need.split(',').every(filled);b.disabled=!ok;b.title=ok?'':'자신의 생각을 먼저 쓰면 열립니다';});}
+let t;document.addEventListener('input',()=>{refreshGates();clearTimeout(t);t=setTimeout(stats,250);});
+let teacher=false;function toggleTeacher(){teacher=!teacher;$$('.model').forEach(m=>m.classList.toggle('show',teacher));$$('details.teacher').forEach(d=>d.open=teacher);$('#tBtn').classList.toggle('on',teacher);$('#tBtn').textContent=teacher?'🔒 교사용 닫기':'🔑 교사용';}
+const has=(id,re)=>re.test(norm($('#'+id).value));
+function chk1(){const a=radio('q1a'),b=radio('q1b');if(!a||!b)return fb('fb1',null,'두 문항 모두 판별하세요.');const ok=a==='T'&&b==='F';fb('fb1',ok,ok?'정답! (2)의 역 “x가 8의 약수이면 x는 4의 약수이다”는 x=8이 반례예요.':'다시 생각해 보세요. (2)는 역을 먼저 써 보세요.');}
+function chk2(){const r=[has('w1',/추론/),has('m1',/집합|벡터|행렬/),has('m2',/함수/),has('m3',/미분|확률/)];fb('fb2',r.every(Boolean),r.every(Boolean)?'정답! 추론 / 집합·벡터·행렬 / 함수 / 미분·확률':'교과서 11쪽을 다시 보세요. 다시 볼 칸: '+['빈칸','데이터','모델','학습'].filter((x,i)=>!r[i]).join(', '));}
+function chk3(){const r=[has('w2',/삼각함수/),has('w3',/행렬/)];fb('fb3',r.every(Boolean),r.every(Boolean)?'정답! 삼각함수, 행렬. 이제 까닭을 써 보세요.':'교과서 12쪽: 목소리는 ○○함수의 합, 사진은 ○○.');}
+function chk4(){const okP=num('p1')===9&&num('p2')===11&&num('p3')===15,okM=num('ma')===3&&num('mb')===1&&num('m4')===20,okW=has('who1',/사람/)&&has('who2',/컴퓨터|기계|인공지능/);fb('fb4',okP&&okM&&okW,(okP?'프로그램 9·11·15 ✔ ':'프로그램: ×2+5를 적용하세요. ')+(okM?'규칙 ×3−1, 7→20 ✔ ':'기계학습: 입력이 1 늘 때 출력은? ')+(okW?'사람·컴퓨터 ✔':'규칙을 만드는 주체를 쓰세요.'));}
+function chk5(){const r=[has('t1',/정답/),has('t2',/패턴|정보|특성/),has('t3',/보상/)];const v=['c1','c2','c3'].map(i=>$('#'+i).value);const k=['지도학습','비지도학습','강화 학습'];const rc=v.map((x,i)=>x===k[i]);const ok=r.every(Boolean)&&rc.every(Boolean);fb('fb5',ok,ok?'정답! 정답·패턴·보상 / 지도·비지도·강화':(r.every(Boolean)?'':'빈칸: 정답을 알려 주나? 스스로 무엇을 찾나? 무엇을 받나? ')+(rc.every(Boolean)?'':'확인하기 1 다시 볼 문항: '+rc.map((x,i)=>x?null:'('+(i+1)+')').filter(Boolean).join(' ')));if(ok)$('#m5').classList.add('show');}
+function syncBefore(){const b=$('#beforeCopy');if(b)b.textContent=$('#before').value||'(①에서 수업 전 생각을 먼저 써 주세요)';}
+$('#before').addEventListener('input',syncBefore);
+function chkE(){const v1=['e1a','e1b','e1c'].map(i=>norm($('#'+i).value));const ok1=new Set(v1).size===3&&v1.every(x=>['데이터','모델','학습'].includes(x));const ok2=['e2a','e2b','e2c'].map(i=>$('#'+i).value).join('')==='ㄴㄷㄱ';const ok3=num('e3a')===3&&num('e3b')===2&&num('e3y')===62;fb('fbE',ok1&&ok2&&ok3,(ok1?'기초 ✔ ':'기초: 교과서 11쪽. ')+(ok2?'기본 ✔ ':'기본: 정답·보상·입출력을 단서로. ')+(ok3?'발전 ✔':'발전: x가 1 늘 때 y는 3씩 늘어요.'));}
+const FIELDS=()=>$$('input[type=text],input[type=number],input.blank-in,select,textarea');
+function saveAll(){const o={};FIELDS().forEach(e=>{if(e.id)o[e.id]=e.value;});$$('input[type=radio]:checked').forEach(r=>o['r:'+r.name]=r.value);try{localStorage.setItem('aimath_l01v2',JSON.stringify(o));alert('저장했습니다. 같은 브라우저에서 다시 열면 복원됩니다.');}catch(e){alert('이 환경에서는 브라우저 저장을 사용할 수 없습니다.');}}
+function loadAll(){try{const o=JSON.parse(localStorage.getItem('aimath_l01v2')||'null');if(!o)return;FIELDS().forEach(e=>{if(e.id&&o[e.id]!=null)e.value=o[e.id];});Object.keys(o).filter(k=>k.startsWith('r:')).forEach(k=>{const r=document.querySelector(`input[name="${k.slice(2)}"][value="${o[k]}"]`);if(r)r.checked=true;});}catch(e){}}
+function clearAll(){if(!confirm('모든 답안을 지울까요?'))return;try{localStorage.removeItem('aimath_l01v2');localStorage.removeItem('aimath_l01_cur');}catch(e){}location.reload();}
+document.querySelectorAll('.sb table').forEach(t=>{if(t.parentElement.classList.contains('tscroll'))return;const w=document.createElement('div');w.className='tscroll';t.parentNode.insertBefore(w,t);w.appendChild(t);});loadAll();buildNav();refreshGates();try{const c=Number(localStorage.getItem('aimath_l01_cur'));if(c>=0&&c<screens.length)cur=c;}catch(e){}render();
+function toggleRail(force){const off=force!==undefined?force:!document.body.classList.contains('rail-off');document.body.classList.toggle('rail-off',off);$('#railBtn').textContent=off?'▶ 왼쪽 메뉴 펼치기':'◀ 왼쪽 메뉴 접기';try{localStorage.setItem('aimath_rail_off',off?'1':'0');}catch(e){}}
+try{if(localStorage.getItem('aimath_rail_off')==='1')toggleRail(true);}catch(e){}
+</script>
+<!-- 자동 저장·답안 내려받기 시작 -->
+<script>
+/* 자동 저장 + 답안 내려받기 (2026-09-26 사용자 요청)
+   - 입력할 때마다 같은 브라우저에 자동 저장(기존 저장 키 그대로 사용 → 예전에 저장한 답도 이어서 복원)
+   - '💾 저장' 버튼 → '📄 답안 내려받기': 입력한 답을 A4 답안지로 정리해 새 창에 열고, 인쇄 창에서 'PDF로 저장'
+   add_credits.py가 각 차시 페이지 맨 끝에 넣는다. */
+(function () {
+  if (typeof FIELDS !== 'function') return;
+  var KEY = null;
+  try { KEY = (String(window.saveAll).match(/setItem\('([^']+)'/) || [])[1]; } catch (e) {}
+  if (!KEY) return;
+  var STU = 'aimath_student';
+
+  function silentSave() {
+    var o = {};
+    FIELDS().forEach(function (e) { if (e.id) o[e.id] = e.value; });
+    document.querySelectorAll('input[type=radio]:checked').forEach(function (r) { o['r:' + r.name] = r.value; });
+    try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {}
+  }
+  var t = null;
+  function later() { clearTimeout(t); t = setTimeout(silentSave, 400); }
+  document.addEventListener('input', later, true);
+  document.addEventListener('change', later, true);
+  window.addEventListener('pagehide', silentSave);
+  window.addEventListener('beforeunload', silentSave);
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  function fieldsOf(root) { return root.querySelectorAll('input, select, textarea'); }
+
+  function buildScreen(sc) {
+    var orig = fieldsOf(sc);
+    var has = Array.prototype.some.call(orig, function (e) { return e.type !== 'button' && e.type !== 'range' && e.type !== 'hidden'; });
+    if (!has) return '';
+    var cl = sc.cloneNode(true);
+    var cf = fieldsOf(cl);
+    for (var i = 0; i < orig.length; i++) {
+      var o = orig[i], c = cf[i];
+      if (!c) continue;
+      var tag = o.tagName.toLowerCase(), type = (o.type || '').toLowerCase();
+      if (type === 'radio' || type === 'checkbox') {
+        var lab = c.closest('label');
+        if (lab) { lab.classList.add(o.checked ? 'pick' : 'nopick'); if (o.checked) lab.insertAdjacentHTML('afterbegin', '✔ '); }
+        c.remove();
+      } else if (type === 'range' || type === 'button' || type === 'hidden' || type === 'file') {
+        c.remove();
+      } else if (tag === 'textarea') {
+        var d = document.createElement('div'); d.className = 'box';
+        d.textContent = o.value.trim() ? o.value : '(쓰지 않음)'; if (!o.value.trim()) d.classList.add('empty');
+        c.replaceWith(d);
+      } else if (tag === 'select') {
+        var s = document.createElement('span'); s.className = 'ans';
+        s.textContent = o.selectedIndex >= 0 && o.value ? o.options[o.selectedIndex].text : '(선택 안 함)';
+        c.replaceWith(s);
+      } else {
+        var sp = document.createElement('span'); sp.className = 'ans' + (o.value.trim() ? '' : ' empty');
+        sp.textContent = o.value.trim() ? o.value : '　　';
+        c.replaceWith(sp);
+      }
+    }
+    cl.querySelectorAll('details, .model, .acts, .fb, button, script, style, img, canvas, video, iframe, .links, .cvbar, .fq, .cap, .kicker .time').forEach(function (e) { e.remove(); });
+    cl.querySelectorAll('svg').forEach(function (e) { if (!e.closest('.katex')) e.remove(); });
+    var kick = cl.querySelector('.kicker'); var h2 = cl.querySelector('h2');
+    var head = '<div class="sh2"><b>' + esc(kick ? kick.textContent.trim() : '') + '</b> ' + esc(h2 ? h2.textContent.trim() : '') + '</div>';
+    var sh = cl.querySelector('.sh'); if (sh) sh.remove();
+    return '<section>' + head + cl.innerHTML + '</section>';
+  }
+
+  window.exportAnswers = function () {
+    silentSave();
+    var title = (document.querySelector('h1') || {}).textContent || document.title;
+    var stu = {}; try { stu = JSON.parse(localStorage.getItem(STU) || '{}'); } catch (e) {}
+    var body = Array.prototype.map.call(document.querySelectorAll('article.screen'), buildScreen).join('');
+    var now = new Date(); var date = now.getFullYear() + '. ' + (now.getMonth() + 1) + '. ' + now.getDate() + '.';
+    var css = 'body{font-family:Pretendard,"Noto Sans KR","Malgun Gothic",sans-serif;color:#1c2437;margin:0;padding:18px 22px;font-size:12.5px;line-height:1.55}'
+      + '.top{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 18px;border-bottom:2px solid #1c2b5a;padding-bottom:8px;margin-bottom:10px}'
+      + '.top h1{font-size:17px;margin:0;flex:1 1 100%}.top label{font-size:12.5px}.top input{font:inherit;border:0;border-bottom:1px solid #889;width:110px;padding:1px 4px}'
+      + '.bar{margin:0 0 12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.bar button{font:inherit;font-weight:700;padding:7px 14px;border-radius:8px;border:1px solid #3453d8;background:#3453d8;color:#fff;cursor:pointer}.bar small{color:#667}'
+      + 'section{border:1px solid #d8deea;border-radius:8px;padding:8px 12px;margin:0 0 10px;break-inside:avoid-page}.sh2{font-size:13.5px;color:#1c2b5a;margin:0 0 6px;border-bottom:1px dashed #cfd6e4;padding-bottom:4px}'
+      + '.ref,.src{display:none}.ans{display:inline-block;min-width:34px;padding:0 5px;margin:0 2px;border-bottom:1.5px solid #3453d8;color:#1d3fbf;font-weight:700}.ans.empty{border-bottom-color:#b8bfcc}'
+      + '.box{border:1px solid #c9d2e3;border-radius:6px;padding:6px 8px;margin:4px 0 8px;white-space:pre-wrap;min-height:24px;color:#1d3fbf}.box.empty{color:#99a}'
+      + 'label.nopick{color:#9aa3b5}label.pick{font-weight:700;color:#1d3fbf}table{border-collapse:collapse;margin:4px 0}td,th{border:1px solid #cfd6e4;padding:2px 6px}'
+      + 'p{margin:3px 0}.line{margin:4px 0}.tag,.tb-lab,.part-n{font-weight:700;margin-right:4px}.part-h small{display:none}.foot{color:#667;font-size:11px;margin-top:8px}'
+      + '@media print{.bar{display:none}body{padding:0}@page{size:A4;margin:12mm}}';
+    var html = '<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>' + esc(title) + ' 답안</title>'
+      + '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"><style>' + css + '</style></head><body>'
+      + '<div class="top"><h1>' + esc(title) + ' · 답안</h1><label>학번 <input id="sid" value="' + esc(stu.id || '') + '"></label><label>이름 <input id="snm" value="' + esc(stu.name || '') + '"></label><span>' + date + '</span></div>'
+      + '<div class="bar"><button onclick="window.print()">🖨 PDF로 저장 / 인쇄</button><small>인쇄 창의 ‘대상’에서 <b>PDF로 저장</b>을 고르면 파일로 받을 수 있어요. 학번·이름을 먼저 적어 주세요.</small></div>'
+      + body + '<div class="foot">『인공지능 수학』(씨마스) 차시별 학습 활동지 · 웹 활동지에서 내려받은 답안</div>'
+      + '<script>["sid","snm"].forEach(function(id){document.getElementById(id).addEventListener("input",function(){try{localStorage.setItem("' + STU + '",JSON.stringify({id:document.getElementById("sid").value,name:document.getElementById("snm").value}));}catch(e){}});});<\/script>'
+      + '</body></html>';
+    var w = window.open('', '_blank');
+    if (w) { w.document.open(); w.document.write(html); w.document.close(); return; }
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
+    a.download = title.replace(/[\\/:*?"<>|]/g, '').replace(/\s+/g, '_') + '_답안.html';
+    document.body.appendChild(a); a.click(); a.remove();
+  };
+  window.saveAll = window.exportAnswers;
+  document.querySelectorAll('[onclick="saveAll()"]').forEach(function (b) {
+    b.textContent = '📄 답안 내려받기';
+    b.title = '입력한 답은 자동 저장됩니다. 누르면 답안을 한 장으로 정리해 PDF로 저장할 수 있어요.';
+  });
+})();
+</script>
+<!-- 자동 저장·답안 내려받기 끝 -->
+</body>
+</html>

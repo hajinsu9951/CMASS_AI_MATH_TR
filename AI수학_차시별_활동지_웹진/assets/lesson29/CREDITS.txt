@@ -1,0 +1,8 @@
+29차시 이미지 출처
+- photo_history.jpg: Augustin-Louis Cauchy 초상 — 퍼블릭 도메인
+  https://commons.wikimedia.org/wiki/File:Augustin-Louis_Cauchy_1901.jpg
+- fig_blind.jpg: Higgsfield(gpt_image_2_5) 생성 삽화(1~9차시와 같은 평면 삽화 양식)
+- fig_limit.jpg: 교과서 163~164쪽 그림을 matplotlib로 다시 그림
+- qr_calc.png: PhET 미적분 그래프 그리기(한국어) 주소
+
+- card.jpg(메인 화면 차시 카드 그림): Higgsfield(gpt_image_2_5) 생성 삽화(1~9차시와 같은 평면 삽화 양식)

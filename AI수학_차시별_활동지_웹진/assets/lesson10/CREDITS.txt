@@ -1,0 +1,6 @@
+10차시 이미지 출처
+- fig_prologue.jpg, fig_emotion.jpg, fig_webtoon.jpg: Higgsfield(gpt_image_2_5) 생성 삽화
+- fig_scale.jpg: 교과서 68~69쪽 감성 점수와 분류 규칙을 matplotlib로 그림
+- qr_senti.png: AI_MATH 12차시 「집합으로 마음 읽기 — 자카드 유사도와 감성 분석」(대전대신고 하진수) 주소
+
+- card.jpg(메인 화면 차시 카드 그림): Higgsfield(gpt_image_2_5) 생성 삽화(1~9차시와 같은 평면 삽화 양식)

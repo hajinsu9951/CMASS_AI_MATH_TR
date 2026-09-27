@@ -1,0 +1,8 @@
+30차시 이미지 출처
+- photo_history.jpg: Gottfried Wilhelm Leibniz, Christoph Bernhard Francke 그림(1695년경) — 퍼블릭 도메인
+  https://commons.wikimedia.org/wiki/File:Christoph_Bernhard_Francke_-_Bildnis_des_Philosophen_Leibniz_(ca._1695).jpg
+- fig_ramp.jpg: Higgsfield(gpt_image_2_5) 생성 삽화(1~9차시와 같은 평면 삽화 양식)
+- fig_tangents.jpg, fig_secant.jpg: 교과서 165~166쪽 그림을 matplotlib로 다시 그림
+- qr_desmos.png: 데스모스 그래핑 계산기(한국어) 주소
+
+- card.jpg(메인 화면 차시 카드 그림): Higgsfield(gpt_image_2_5) 생성 삽화(1~9차시와 같은 평면 삽화 양식)

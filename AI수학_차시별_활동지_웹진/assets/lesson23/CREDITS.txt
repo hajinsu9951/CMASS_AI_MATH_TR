@@ -1,0 +1,9 @@
+23차시 이미지 출처
+- photo_history.jpg: 토머스 베이즈로 전해지는 초상 — 퍼블릭 도메인
+  https://commons.wikimedia.org/wiki/File:Thomas_Bayes.gif
+- fig_spam.jpg: Higgsfield(gpt_image_2_5) 생성 삽화(1~9차시와 같은 평면 삽화 양식)
+- fig_cond.jpg: 교과서 134쪽 지식 Plus(조건과 예측의 정확성)를 matplotlib로 다시 그림
+- qr_spam.png: AI_MATH(대전대신고 하진수) 확률 활동 주소
+- fig_music.jpg: 씨마스 『인공지능 수학』(2022 개정) 교과서 135쪽 수록 삽화(교과서 PDF에서 추출)
+
+- card.jpg(메인 화면 차시 카드 그림): Higgsfield(gpt_image_2_5) 생성 삽화(1~9차시와 같은 평면 삽화 양식)

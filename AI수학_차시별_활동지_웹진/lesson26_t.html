@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>[교사용] 26차시 추세선을 이용한 예측과 오차 | 인공지능 수학 차시별 학습 활동지</title>
+<meta name="description" content="씨마스 『인공지능 수학』 Ⅳ-1-2 추세선을 이용한 예측과 오차(교과서 145~151쪽) 26차시 학습 활동지 — 예측값과 오차, 함께 하기 2·확인하기 2, 과대적합, 폐합성수지류 탐구, 중단원 마무리">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{
+    --ink:#16181d; --ink2:#3c4150; --muted:#7a8194; --line:#e6e8ee; --line2:#d3d7e0;
+    --bg:#f3f4f8; --card:#fff; --navy:#1c2b5a; --p:#3453d8; --p-soft:#eef1fd; --p-line:#c7d0f7;
+    --acc:#ff6b2c; --acc-soft:#fff2ea; --ok:#178a4c; --ok-soft:#e7f6ee; --bad:#d13c3c; --bad-soft:#fdeeee;
+    --sup:#3453d8; --unsup:#7c3aed; --rl:#e0621b; --r:16px; --shadow:0 1px 2px rgba(20,25,50,.04),0 8px 24px -12px rgba(20,25,50,.18);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Pretendard,"Noto Sans KR","Malgun Gothic",sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;font-size:15.5px;-webkit-font-smoothing:antialiased}
+  a{color:var(--p)} button{font-family:inherit}
+  .topbar{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+  .topbar .in{max-width:1180px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:14px}
+  .brand{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+  .brand a{font-size:11.5px;color:var(--muted);text-decoration:none}
+  .brand strong{font-size:16px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .prog{flex:1;display:flex;align-items:center;gap:10px;min-width:120px}
+  .bar{flex:1;height:6px;background:var(--line);border-radius:999px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--p),#6d8cff);border-radius:999px;transition:width .35s}
+  .prog small{font-size:12px;color:var(--muted);white-space:nowrap}
+  .tools{display:flex;gap:6px;flex-wrap:wrap}
+  .ib{border:1px solid var(--line2);background:#fff;border-radius:10px;padding:7px 11px;font-size:12.5px;font-weight:600;color:var(--ink2);cursor:pointer;white-space:nowrap;text-decoration:none}
+  .ib:hover{border-color:var(--p);color:var(--p)} .ib.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .layout{max-width:1180px;margin:0 auto;padding:22px 20px 60px;display:grid;grid-template-columns:270px 1fr;gap:22px}
+  @media(max-width:900px){.layout{grid-template-columns:1fr;padding:14px 14px 40px}}
+  aside{position:sticky;top:66px;align-self:start;min-width:0} @media(max-width:900px){aside{position:static}}
+  @media(max-width:900px){.topbar .in{flex-wrap:wrap;padding:8px 14px}.prog{order:3;flex-basis:100%}.brand{flex:1}}
+  html,body{overflow-x:hidden}
+  .lesson{background:var(--navy);color:#fff;border-radius:var(--r);padding:18px 18px 16px;box-shadow:var(--shadow);background-image:radial-gradient(120% 90% at 100% 0%,rgba(109,140,255,.35),transparent 60%)}
+  .lesson .no{font-size:12px;letter-spacing:.12em;opacity:.8;font-weight:700}
+  .lesson h1{margin:4px 0 6px;font-size:21px;font-weight:800;line-height:1.3}
+  .lesson p{margin:0;font-size:12.5px;opacity:.85}
+  .goalbox{margin-top:10px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.55}
+  .goalbox b{color:#ffd48a}
+  .dl{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+  .dl a{flex:1;text-align:center;background:#fff;color:var(--navy);text-decoration:none;font-size:12px;font-weight:700;border-radius:9px;padding:7px 8px}
+  .steps{margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:8px;box-shadow:var(--shadow)}
+  .st{border-radius:12px;padding:8px 10px;cursor:pointer;display:flex;gap:10px;align-items:flex-start}
+  .st:hover{background:#f6f7fb}
+  .st .n{width:24px;height:24px;border-radius:8px;background:#eef0f5;color:var(--muted);font-weight:800;font-size:12px;display:grid;place-items:center;flex:none;margin-top:2px}
+  .st .t{font-size:13.5px;font-weight:700;color:var(--ink2);display:flex;flex-direction:column}
+  .st .t small{font-weight:500;color:var(--muted);font-size:11.5px}
+  .st.cur{background:var(--p-soft)} .st.cur .n{background:var(--p);color:#fff} .st.done .n{background:var(--ok-soft);color:var(--ok)}
+  .sub{display:none;flex-direction:column;gap:2px;margin:0 0 6px 42px} .st.cur + .sub{display:flex}
+  .sub button{border:0;background:none;text-align:left;font-size:12.5px;color:var(--muted);padding:3px 8px;border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:6px}
+  .sub button:hover{background:#fff;color:var(--p)} .sub button.cur{color:var(--p);font-weight:700;background:#fff}
+  .sub button i{width:6px;height:6px;border-radius:50%;background:var(--line2);flex:none} .sub button.done i{background:var(--ok)}
+  @media(max-width:900px){.steps{display:flex;overflow-x:auto;gap:4px;padding:6px}.st{flex:none;padding:6px 10px}.st .t small{display:none}.sub{display:none!important}.lesson .goalbox{display:none}}
+  .stage{min-width:0}
+  .screen{display:none;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);animation:in .28s ease}
+  .screen.cur{display:block} @keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .sh{padding:20px 26px 14px;border-bottom:1px solid var(--line);display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+  .sh .kicker{font-size:12px;font-weight:700;color:var(--p);letter-spacing:.04em;display:flex;gap:8px;align-items:center}
+  .sh .kicker .time{color:var(--acc);background:var(--acc-soft);border-radius:999px;padding:1px 9px;font-size:11.5px}
+  .sh h2{margin:4px 0 0;font-size:20px;font-weight:800;line-height:1.35;flex:1 1 100%}
+  .sh .ref{font-size:12.5px;color:var(--muted);flex:1 1 100%}
+  .sb{padding:18px 26px 22px} @media(max-width:600px){.sh,.sb{padding-left:16px;padding-right:16px}}
+  .why{font-size:13px;color:var(--ink2);background:#f7f8fc;border:1px solid var(--line);border-left:3px solid var(--p);border-radius:10px;padding:8px 12px;margin:0 0 14px}
+  .prompt{font-weight:700;margin:14px 0 6px;font-size:15px} .prompt:first-child{margin-top:0}
+  /* 교과서 읽기 */
+  .tb{background:#fffdf7;border:1px solid #f0e2bd;border-radius:12px;padding:12px 16px;margin:6px 0 12px;font-size:14.5px;line-height:1.8}
+  .tb .lab{display:inline-block;font-size:11px;font-weight:800;color:#fff;background:#b45309;border-radius:6px;padding:1px 8px;margin-right:6px;vertical-align:2px;letter-spacing:.04em}
+  .tb b{color:#8a4b06}
+  .tb .fig{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+  @media(max-width:700px){.tb .fig{grid-template-columns:1fr}}
+  .tb .fig div{background:#fff;border:1px solid #f0e2bd;border-radius:10px;padding:8px 10px;font-size:13px}
+  .tb .fig .arrow{font-family:ui-monospace,Consolas,monospace;background:#f7f2e4;border-radius:8px;padding:5px 8px;text-align:center;font-size:13px;margin-top:4px}
+  .tag{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:var(--ink2);border-radius:6px;padding:1px 7px;margin-right:6px;vertical-align:2px;white-space:nowrap}
+  .tag.tb{background:#111}.tag.lv1{background:var(--ok)}.tag.lv2{background:var(--acc)}.tag.lv3{background:var(--unsup)}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0}
+  input[type=text],input[type=number],select,textarea{font-family:inherit;font-size:14.5px;border:1.5px solid var(--line2);border-radius:10px;padding:9px 11px;background:#fff;color:var(--ink);transition:.15s}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--p);box-shadow:0 0 0 3px var(--p-soft)}
+  input.short{width:86px;text-align:center}
+  textarea{width:100%;min-height:86px;resize:vertical;line-height:1.6} textarea.s{min-height:58px}
+  .opt{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line2);border-radius:999px;padding:6px 14px;cursor:pointer;font-size:14px;background:#fff}
+  .opt:hover{border-color:var(--p)} .opt input{accent-color:var(--p)}
+  table{border-collapse:separate;border-spacing:0;width:100%;margin:8px 0;font-size:14.5px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:9px 10px;text-align:center;vertical-align:middle}
+  th:last-child,td:last-child{border-right:0} tr:last-child td{border-bottom:0}
+  th{background:#f6f7fb;font-weight:700;color:var(--ink2);font-size:13.5px}
+  td.l,th.l{text-align:left} td textarea{min-height:44px;font-size:13.5px} td input[type=text]{width:100%}
+  .pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;color:#fff}
+  .pill.sup{background:var(--sup)}.pill.unsup{background:var(--unsup)}.pill.rl{background:var(--rl)}
+  .ba{display:grid;grid-template-columns:1fr 1fr;gap:10px} @media(max-width:700px){.ba{grid-template-columns:1fr}}
+  .bab{border:1.5px dashed var(--line2);border-radius:12px;padding:10px 12px;background:#fcfcfe} .bab h4{margin:0 0 6px;font-size:13px;color:var(--muted)}
+  .hint{font-size:12.5px;color:var(--muted);margin-top:6px}
+  .btn{border:0;border-radius:10px;padding:9px 15px;font-weight:700;cursor:pointer;font-size:13.5px;transition:.15s;display:inline-flex;align-items:center;gap:6px}
+  .btn.p{background:var(--p);color:#fff} .btn.g{background:#eef0f5;color:var(--ink2)} .btn.line{background:#fff;border:1.5px solid var(--line2);color:var(--ink2)}
+  .btn:disabled{opacity:.45;cursor:not-allowed} .btn:not(:disabled):hover{filter:brightness(1.05);transform:translateY(-1px)}
+  .acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+  .fb{font-size:13.5px;margin-top:10px;padding:9px 12px;border-radius:10px;display:none}
+  .fb.ok{display:block;background:var(--ok-soft);color:var(--ok)} .fb.bad{display:block;background:var(--bad-soft);color:var(--bad)} .fb.info{display:block;background:var(--p-soft);color:var(--p)}
+  .model{display:none;background:#fffaf1;border:1px solid #ffe3b3;border-radius:12px;padding:12px 16px;font-size:14px;margin-top:12px;line-height:1.7}
+  .model.show{display:block} .model b{color:#b45309} .model .src{display:block;font-size:12px;color:#8a6d3b;margin-top:6px}
+  .kw{display:inline-block;background:#eef1fd;border:1px solid var(--p-line);border-radius:6px;padding:0 6px;font-size:12.5px;margin:2px} .kw.hit{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+  .selfchk td label{margin:0 6px;cursor:pointer}
+  .foot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 26px;border-top:1px solid var(--line);background:#fafbfd;border-radius:0 0 var(--r) var(--r)}
+  .foot .st-txt{font-size:12.5px;color:var(--muted)} .foot .st-txt b{color:var(--ok)} .nav{display:flex;gap:8px}
+  /* 링크 카드 */
+  .links{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+  .link{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;transition:.15s}
+  .link:hover{border-color:var(--p);box-shadow:0 10px 24px -12px rgba(52,83,216,.4);transform:translateY(-2px)}
+  .link .th{aspect-ratio:3/2;background:#eef0f5;overflow:hidden} .link .th img{width:100%;height:100%;object-fit:cover;display:block}
+  .link .bd{padding:10px 12px 12px}
+  .link .k{font-size:10.5px;font-weight:700;color:#fff;background:var(--muted);border-radius:6px;padding:1px 7px;margin-right:5px}
+  .link .k.v{background:#d13c3c}.link .k.t{background:var(--ok)}.link .k.s{background:var(--p)}.link .k.g{background:#111}.link .k.n{background:var(--acc)}.link .k.d{background:#6b4f2a}
+  .link .src{font-size:10.5px;color:var(--muted)}
+  .link b{display:block;font-size:14.5px;margin-top:4px;line-height:1.35}
+  .link p{margin:4px 0 0;font-size:12.5px;color:var(--muted);line-height:1.5}
+  .link .task{margin-top:7px;font-size:12.5px;color:var(--ink2);background:#f6f7fb;border-radius:8px;padding:6px 8px;line-height:1.5}
+  details.teacher{margin-top:14px} details.teacher summary{cursor:pointer;font-weight:700;color:#b45309;font-size:13.5px}
+  .ans{background:#fffaf1;border:1px solid #ffe3b3;border-radius:12px;padding:10px 14px;font-size:14px;margin-top:6px;line-height:1.7} .ans b{color:#b45309}
+  /* 반응형 보강 */
+  .topbar .in,.layout{max-width:1440px}
+  .fig>*,.part-h>div,.ba>*,.lab-b>*{min-width:0}
+  .tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0}
+  .tscroll>table{margin:0;min-width:100%}
+  img{max-width:100%;height:auto}
+  @media(max-width:1024px) and (min-width:901px){.layout{grid-template-columns:230px 1fr}}
+  @media(max-width:900px){.tools .ib{padding:6px 9px;font-size:12px}}
+  @media(max-width:600px){
+    body{font-size:15px}
+    .sh h2{font-size:19px;line-height:1.4}
+    input[type=text],input[type=number],select,textarea{font-size:16px}  /* iOS 확대 방지 */
+    input.short{width:60px;padding:8px 6px}
+    .blank-in{max-width:100%}
+    .tscroll>table{width:max-content;min-width:100%}
+    .tscroll td,.tscroll th{white-space:nowrap}
+    .tscroll td.l{white-space:normal;min-width:180px}
+    .opt{padding:8px 14px}
+    .row,.line{line-height:2.1}
+    .foot{position:sticky;bottom:0;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);z-index:5}
+    .foot .nav .btn{padding:12px 14px}
+    .links{grid-template-columns:1fr 1fr;gap:10px}
+    .tools .ib{flex:1 1 auto;text-align:center}
+  }
+  @media(max-width:420px){.links{grid-template-columns:1fr}}
+  .site-foot{max-width:1440px;margin:0 auto;padding:6px 20px 28px;text-align:center;color:var(--muted);font-size:12.5px;line-height:1.8}
+  .site-foot b{color:var(--ink2);font-size:13.5px}
+</style>
+<style>
+  .fig{display:grid;grid-template-columns:minmax(0,46%) 1fr;gap:18px;align-items:center;margin:4px 0 8px}
+  @media(max-width:760px){.fig{grid-template-columns:1fr}}
+  .fig img{width:100%;border-radius:14px;border:1px solid var(--line);display:block;background:#fff}
+  .wide{width:100%;border-radius:14px;border:1px solid var(--line);display:block;margin:2px 0 10px}
+  .cap{font-size:12px;color:var(--muted);margin-top:4px;text-align:center}
+  .blank-in{width:108px;text-align:center;border:0;border-bottom:2px solid var(--p);border-radius:0;padding:4px 2px;font-weight:700;color:var(--p);background:transparent}
+  .blank-in:focus{box-shadow:none;border-bottom-color:var(--acc)}
+  .line{font-size:15px;line-height:2.1}
+  .tb-lab{display:inline-block;font-size:11px;font-weight:800;color:#fff;background:#b45309;border-radius:6px;padding:1px 8px;margin-right:6px;vertical-align:2px}
+  .qr{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:center;background:#eef3fb;border:1px solid #cdd9f2;border-radius:16px;padding:16px}
+  @media(max-width:600px){.qr{grid-template-columns:1fr;text-align:center}}
+  .qr img{width:140px;height:140px;image-rendering:pixelated;background:#fff;border-radius:10px;padding:6px}
+  .go{display:inline-flex;gap:6px;align-items:center;background:var(--p);color:#fff;text-decoration:none;font-weight:700;border-radius:10px;padding:9px 14px;font-size:14px}
+  .three{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px}
+  @media(max-width:760px){.three{grid-template-columns:1fr}}
+  .three div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fbfbfe;font-size:14.5px;line-height:1.9}
+  .three b{display:block;margin-bottom:2px}
+
+  .part{padding:4px 0 22px;margin-bottom:18px;border-bottom:1px dashed var(--line2)}
+  .part:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+  .part-h{display:flex;gap:10px;align-items:center;margin:4px 0 12px}
+  .part-n{width:26px;height:26px;border-radius:50%;background:var(--p);color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center;flex:none}
+  .part-h b{display:block;font-size:16px}
+  .part-h small{display:block;font-size:12px;color:var(--muted)}
+
+  /* 왼쪽 박스 접기/펼치기 */
+  .rail-toggle{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:40;border:1px solid var(--line2);border-left:0;background:#fff;color:var(--ink2);
+    border-radius:0 12px 12px 0;padding:14px 7px;cursor:pointer;font-weight:700;font-size:12.5px;writing-mode:vertical-rl;letter-spacing:.08em;box-shadow:var(--shadow)}
+  .rail-toggle:hover{color:var(--p);border-color:var(--p)}
+  body.rail-off aside{display:none}
+  body.rail-off .layout{grid-template-columns:1fr}
+  @media(max-width:900px){.rail-toggle{display:none}}
+
+  .home{display:inline-flex;align-items:center;gap:6px;flex:none;text-decoration:none;background:var(--navy);color:#fff;border-radius:12px;padding:8px 12px 8px 10px;font-weight:700;font-size:13px;box-shadow:0 4px 12px -6px rgba(28,43,90,.6);transition:.15s}
+  .home:hover{background:var(--p);transform:translateY(-1px)}
+  @media(max-width:600px){.home span{display:none}.home{padding:8px}}
+  .lab{margin-top:14px;border:1px solid #cdd9f2;background:#f6f9ff;border-radius:16px;padding:14px 16px}
+  .lab-h{font-weight:800;color:var(--navy);margin-bottom:10px}.lab-h small{font-weight:400;color:var(--muted);margin-left:8px}
+  .lab-b{display:grid;grid-template-columns:260px 1fr;gap:18px;align-items:center}
+  @media(max-width:600px){.lab-b{grid-template-columns:1fr}}
+  #labSvg{width:100%;max-width:260px;background:#fff;border-radius:12px;border:1px solid var(--line)}
+  .lab-c{display:flex;flex-direction:column;gap:10px;font-size:14.5px}.lab-c label{display:flex;align-items:center;gap:10px}
+  .lab-c input[type=range]{flex:1;accent-color:var(--p)}.lab-c b{min-width:34px;text-align:right}
+  .lab-c select{font:inherit;padding:4px 8px;border-radius:8px;border:1px solid var(--line2)}
+  .lab-msg{background:#fff;border:1px dashed var(--line2);border-radius:10px;padding:8px 12px;font-size:14px}.lab-msg.ok{border-color:#1f9d6a;color:#137a52;background:#eefaf3}
+  .lab-note{font-size:12.5px;color:var(--muted);margin:8px 0 0}
+  table.tt td,table.tt th{padding:6px 4px}
+  .cv3{display:grid;grid-template-columns:1fr 1.25fr 1.25fr;gap:26px;margin:6px 0 4px;position:relative}
+  .cvb{border-radius:14px;padding:12px 14px;font-size:13.5px;line-height:1.6;position:relative}
+  .cvb h5{margin:-24px auto 8px;width:max-content;background:#fff;border:1.5px solid currentColor;border-radius:999px;padding:2px 16px;font-size:13.5px}
+  .cvb p{margin:0 0 6px}
+  .cvb.f{background:#f1f7e4;color:#4a6b1e}.cvb.k{background:#e7f3fb;color:#1f5f8b}.cvb.r{background:#fbeaf1;color:#9a2d5b}
+  .cvb p{color:var(--ink)}
+  .cvb:not(:last-child)::after{content:"➜";position:absolute;right:-21px;top:45%;color:#6cc4c9;font-size:18px}
+  @media(max-width:760px){.cv3{grid-template-columns:1fr;gap:30px}.cvb:not(:last-child)::after{content:"⬇";right:auto;left:50%;top:auto;bottom:-26px}}
+  /* 26차시 */
+  .tt td,.tt th{padding:4px 7px;text-align:center}
+  .cellin{width:64px;text-align:center;font:italic 15px 'Times New Roman',serif;padding:2px 0}
+  .flab{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:start}
+  .flab canvas{max-width:100%;border:1px solid #ccd;border-radius:10px;background:#fff}
+  .cvbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 8px}
+  .cvexp{color:#1c2b5a;min-height:22px;margin:6px 0;overflow-x:auto}
+  .sel{font-size:14px;padding:3px 4px}
+  @media(max-width:640px){.flab{grid-template-columns:1fr}}
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="mathAll()"></script>
+<script>function mathAll(el){if(window.renderMathInElement)renderMathInElement(el||document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false});}</script>
+<style>.katex{font-size:1.08em}</style>
+<!-- 넓은 화면 시작 -->
+<style>
+  @media(min-width:1500px){.topbar .in,.layout,.site-foot{max-width:1720px}.links{grid-template-columns:repeat(auto-fill,minmax(max(200px,calc((100% - 48px)/5)),1fr))}}
+  @media(max-width:1100px){.topnav{display:none!important}}
+  /* 노트북·넓은 화면에서 글씨가 작다는 요청(2026-09-26): 페이지 전체를 약 3단계 확대 */
+  @media(min-width:1024px){body{zoom:1.25}}
+  @media(min-width:1440px){body{zoom:1.35}}
+  @media(min-width:1900px){body{zoom:1.5}}
+</style>
+<!-- 넓은 화면 끝 -->
+</head>
+
+<body>
+
+<div class="topbar"><div class="in">
+  <a class="home" href="index.html" title="메인으로" aria-label="메인으로"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg><span>메인</span></a>
+  <div class="brand"><a href="index.html">인공지능 수학 · 차시별 학습 활동지</a><strong>26차시 추세선을 이용한 예측과 오차</strong></div>
+<!-- 위 차시 이동 시작 --><span class="topnav" style="display:flex;gap:6px"><a href="lesson25_t.html" title="25차시 추세선과 공학 도구" style="padding:4px 9px;border:1px solid var(--line,#dde3ee);border-radius:8px;text-decoration:none;color:inherit;font-size:13px;white-space:nowrap">◀ 25차시</a><a href="lesson27_t.html" title="27차시 손실함수의 뜻" style="padding:4px 9px;border:1px solid var(--line,#dde3ee);border-radius:8px;text-decoration:none;color:inherit;font-size:13px;white-space:nowrap">27차시 ▶</a></span><!-- 위 차시 이동 끝 -->
+  <div class="prog"><div class="bar"><i id="barFill"></i></div><small id="progTxt">0 / 0</small></div>
+  <div class="tools">
+    <a class="ib" href="../26차시_추세선을_이용한_예측과_오차_학생활동지.pdf" target="_blank">🖨 학생 활동지 PDF(A4 2쪽)</a>
+    <a class="ib" href="../26차시_추세선을_이용한_예측과_오차_학생활동지.hwpx" download>📄 한글 파일(HWPX)</a>
+    <button class="ib" id="tBtn" onclick="toggleTeacher()">🔑 교사용</button>
+    <button class="ib" onclick="saveAll()">💾 저장</button>
+    <button class="ib" onclick="clearAll()" title="모든 답안 지우기">↺</button>
+  </div>
+</div></div>
+
+<button class="rail-toggle" id="railBtn" onclick="toggleRail()" title="왼쪽 박스 접기/펼치기">◀ 왼쪽 메뉴 접기</button>
+<div class="layout">
+<aside>
+  <div class="lesson" onclick="if(!event.target.closest('a'))toggleRail()" style="cursor:pointer" title="누르면 왼쪽 박스를 접습니다">
+    <div class="no">Ⅳ. 예측과 최적화 › 1. 경향성과 예측 › 2. 추세선을 이용한 예측</div>
+    <h1>26차시 · 추세선을 이용한 예측과 오차</h1>
+    <p>씨마스 교과서 145~151쪽 · 지도서 Ⅳ-1-2 · 성취기준 [12인수04-02]</p>
+    <div class="goalbox"><b>활동 목표</b> 추세선을 이용하여 예측값과 오차를 구하고, 이를 예측에 이용할 수 있다. <span style="opacity:.75">(지도서 지도 목표 재구성)</span></div>
+    <div class="dl"><a href="../26차시_추세선을_이용한_예측과_오차_학생활동지.pdf" target="_blank">활동지 PDF</a><a href="../26차시_추세선을_이용한_예측과_오차_학생활동지.hwpx" download>한글 HWPX</a></div>
+  </div>
+  <nav class="steps" id="stepNav"></nav>
+</aside>
+
+<div class="stage" id="stage">
+
+<!-- ① -->
+<article class="screen" data-step="1" data-stitle="마중 퀴즈" data-time="5분" data-title="복습 · 생각 열기" data-need="r1,before">
+  <div class="sh"><div class="kicker">① 마중 퀴즈 <span class="time">5분</span></div>
+    <h2>추세선으로 무엇을 예측할 수 있을까?</h2><div class="ref">25차시 복습(교과서 141쪽) · 교과서 146쪽 생각해 보기 1</div></div>
+  <div class="sb">
+    <div class="line"><b>[25차시 복습]</b> 산점도에서 두 변량 사이의 경향성을 잘 나타내는 직선 또는 곡선을 <input class="blank-in" id="r1" style="width:70px" data-min="2">이라 하고, 이것은 모든 점을 동시에 <label class="opt"><input type="radio" name="r2" value="y">지난다</label><label class="opt"><input type="radio" name="r2" value="n">지나지 않는다</label></div>
+    <div class="acts"><button class="btn p" onclick="chk1()">확인</button></div><div class="fb" id="fb1"></div>
+    <div class="fig" style="margin-top:14px">
+      <div><img src="assets/lesson26/photo_history.jpg" alt="보스코비치 초상 판화" style="max-width:200px;margin:0 auto">
+        <div class="cap">▲ 보스코비치(1711~1787)<br><span style="font-size:11px"><a href="https://commons.wikimedia.org/wiki/File:Joseph_Roger_Boscovich,_8B6291098.jpg" target="_blank" rel="noopener">위키미디어 공용</a>(퍼블릭 도메인)</span></div></div>
+      <div><p class="prompt"><span class="tb-lab">교과서 146쪽 생각해 보기 1</span>실생활에서 추세선을 이용한 예측 사례에는 어떤 것이 있을까?</p>
+        <p style="margin:0 0 8px">(교사 보충) 1757년 보스코비치는 지구의 모양을 알아내려고 여러 곳의 측정 데이터에 직선을 맞출 때, 오차의 절댓값의 합이 가장 작아지도록 하는 방법을 제안했어요.</p>
+        <p class="prompt">추세선으로 예측하고 싶은 것과 그때 쓸 두 변량을 쓰시오. <small style="font-weight:400;color:var(--muted)">(내 생각 — ④에서 다시 봅니다)</small></p>
+        <textarea id="before" placeholder="예: ○○를 예측하고 싶다. 변량 x는 …, y는 …"></textarea>
+        <div class="acts"><button class="btn g" data-need="before" data-model="mB" onclick="reveal(this)">예시 답안과 비교</button></div>
+        <div class="model" id="mB">버스 도착 시간(정류장까지의 거리와 도착 시간), 인구 변화 추이(연도와 인구수), 성적 예측(시간과 성적), 스마트폰 충전 시간(배터리 잔량과 완전 충전까지 남은 시간) 등을 추세선으로 나타내 예측에 활용할 수 있다.<span class="src">지도서 220쪽 생각해 보기 예시 답안</span></div></div>
+    </div>
+  </div>
+</article>
+
+<!-- ② -->
+<article class="screen" data-step="2" data-stitle="교과서 활동 ➊" data-time="15분" data-title="교과서 145~147쪽" data-need="e1,e2,e3,d1,d2,d3,d4,w0,wf1,wf2,wf3,wf4,we1,we2,we3,we4,uf1,uf2,uf3,ue1,ue2,ue3,s1,s2,s3,s4">
+  <div class="sh"><div class="kicker">② 교과서 활동 ➊ <span class="time">15분</span></div>
+    <h2>예측값과 오차, 다양한 추세선</h2><div class="ref">교과서 145쪽 예측값·오차 → 146쪽 함께 하기 2·확인하기 2 → 147쪽 AI 스토리 · 웹 오차 계산기</div></div>
+  <div class="sb">
+    <div class="part"><div class="part-h"><span class="part-n">1</span><div><b>예측값과 오차</b><small>교과서 145쪽</small></div></div>
+      <div class="fig">
+        <div><img src="assets/lesson26/fig_err.jpg" alt="추세선 위의 예측값 13.43과 실제 측정값 12.7 사이의 오차"></div>
+        <div><p style="margin:0 0 6px">추세선 \(f(x)=0.02x-26.57\)에서</p>
+          <div class="line">\(f(2050)=\) <input class="blank-in" id="e1" style="width:60px" data-min="1">, \(f(2000)=\) <input class="blank-in" id="e2" style="width:60px" data-min="1">, 실제 측정값 \(12.7\) → 오차 \(y-f(x)=\) <input class="blank-in" id="e3" style="width:60px" data-min="1"></div>
+          <div class="line">\(f(x)\)를 실제 측정값 \(y\)의 <input class="blank-in" id="d1" style="width:60px" data-min="2">이라 하고, (오차) \(=\) <input class="blank-in" id="d2" style="width:90px" data-min="2"> \(-\) <input class="blank-in" id="d3" style="width:60px" data-min="2">이다.</div>
+          <div class="line"><span class="tb-lab">지식 Plus</span>오차의 크기 \(=|y-f(x)|\), 오차의 절댓값이 전체적으로 <input class="blank-in" id="d4" style="width:40px" data-min="1">수록 추세선이 경향성을 잘 나타낸다.</div></div>
+      </div>
+      <div class="acts"><button class="btn p" onclick="chkA()">확인</button></div><div class="fb" id="fbA"></div>
+    </div>
+    <div class="part"><div class="part-h"><span class="part-n">2</span><div><b>예측값과 오차 구하기</b><small>교과서 146쪽 함께 하기 2 · 확인하기 2</small></div></div>
+      <div class="fig">
+        <div><img src="assets/lesson26/fig_ball.jpg" alt="야구 선수가 계약서에 서명하는 장면"></div>
+        <div><p style="margin:0 0 6px">[함께 하기 2] 야구 선수의 승리 기여도 \(x\)와 연봉 \(y\)억 원의 추세선이 \(f(x)=1.2x\)예요.</p>
+          <div class="line">(1) 승리 기여도 \(3.5\)인 선수 E의 예측 연봉 <input class="blank-in" id="w0" style="width:50px" data-min="1">억 원</div>
+          <table class="tt"><tr><th>선수</th><th>\(x\)</th><th>\(y\)</th><th>\(f(x)\)</th><th>\(y-f(x)\)</th></tr>
+            <tr><td>A</td><td>\(1\)</td><td>\(1\)</td><td><input class="cellin" id="wf1" data-min="1"></td><td><input class="cellin" id="we1" data-min="1"></td></tr>
+            <tr><td>B</td><td>\(2\)</td><td>\(3\)</td><td><input class="cellin" id="wf2" data-min="1"></td><td><input class="cellin" id="we2" data-min="1"></td></tr>
+            <tr><td>C</td><td>\(3\)</td><td>\(3\)</td><td><input class="cellin" id="wf3" data-min="1"></td><td><input class="cellin" id="we3" data-min="1"></td></tr>
+            <tr><td>D</td><td>\(4\)</td><td>\(5\)</td><td><input class="cellin" id="wf4" data-min="1"></td><td><input class="cellin" id="we4" data-min="1"></td></tr></table></div>
+      </div>
+      <p style="margin:10px 0 4px">[확인하기 2] 미세먼지 농도 \(x\)μg/m³와 공원 방문객 수 \(y\)명의 추세선이 \(f(x)=-0.5x+70\)일 때</p>
+      <table class="tt"><tr><th>\(x\)</th><td>\(10\)</td><td>\(60\)</td><td>\(120\)</td></tr><tr><th>\(y\)</th><td>\(60\)</td><td>\(50\)</td><td>\(10\)</td></tr>
+        <tr><th>\(f(x)\)</th><td><input class="cellin" id="uf1" data-min="1"></td><td><input class="cellin" id="uf2" data-min="1"></td><td><input class="cellin" id="uf3" data-min="1"></td></tr>
+        <tr><th>\(y-f(x)\)</th><td><input class="cellin" id="ue1" data-min="1"></td><td><input class="cellin" id="ue2" data-min="1"></td><td><input class="cellin" id="ue3" data-min="1"></td></tr></table>
+      <div class="acts"><button class="btn p" onclick="chkB()">확인</button></div><div class="fb" id="fbB"></div>
+    </div>
+    <div class="part"><div class="part-h"><span class="part-n">3</span><div><b>웹 오차 계산기 — 추세선을 바꾸면 오차는?</b><small>함께 하기 2의 네 선수 데이터 · 지도서 220쪽 지도 TIP(새로운 추세선을 스스로 정해 비교)</small></div></div>
+      <div class="flab"><canvas id="erC" width="320" height="280"></canvas>
+        <div><div class="line">\(f(x)=ax+b\): \(a\) <input type="range" id="erA" min="0" max="2" step="0.05" value="1.2" oninput="erDraw()"> <b id="erAv"></b>, \(b\) <input type="range" id="erB" min="-2" max="2" step="0.05" value="0" oninput="erDraw()"> <b id="erBv"></b></div>
+          <div id="erOut" style="font-size:14px;overflow-x:auto"></div></div></div>
+    </div>
+    <div class="part"><div class="part-h"><span class="part-n">4</span><div><b>다양한 추세선과 예측</b><small>교과서 147쪽 AI 스토리</small></div></div>
+      <div class="fig">
+        <div><img src="assets/lesson26/fig_overfit.jpg" alt="직선 추세선 f(x)와 학습 데이터에 과도하게 특화된 곡선 g(x)"></div>
+        <div><p style="margin:0 0 6px">인공지능은 주로 직선 \(f(x)=ax+b\)를 추세선으로 써요.</p>
+          <div class="line">① \(a,\ b\)는 각각 추세선의 <input class="blank-in" id="s1" style="width:50px" data-min="2">와 <input class="blank-in" id="s2" style="width:60px" data-min="2">이므로 해석하기 쉽다.</div>
+          <div class="line">② 모델을 간단하게 유지하면서 새로운 데이터에 <input class="blank-in" id="s3" style="width:60px" data-min="2">하여 적용할 수 있다.</div>
+          <div class="line">③ <input class="blank-in" id="s4" style="width:40px" data-min="2"> 계산이 쉬워 학습 속도와 효율성을 높인다.</div>
+          <p style="margin:6px 0 0;font-size:14px">곡선 \(y=g(x)\)처럼 학습 데이터에 과도하게 특화되면(과대적합) 새로운 데이터 \(x=t\)에서 합리적이지 못한 예측값 \(g(t)\)를 낼 수 있어요.</p>
+          <div class="acts"><button class="btn p" onclick="chkC()">확인</button></div><div class="fb" id="fbC"></div></div>
+      </div>
+    </div>
+  </div>
+</article>
+
+<!-- ③ -->
+<article class="screen" data-step="3" data-stitle="교과서 활동 ➋" data-time="10분" data-title="교과서 148~149쪽 · 직접 해 보기" data-need="p1,p2,p3,p4,pr,qr1">
+  <div class="sh"><div class="kicker">③ 교과서 활동 ➋ <span class="time">10분</span></div>
+    <h2>탐구 활동: 경향성을 파악하여 예측하기</h2><div class="ref">교과서 148~149쪽 폐합성수지류 발생량·재활용률 → 웹 범위 바꾸기 도구 → 직접 해 보기(QR, 149쪽 스스로 하기)</div></div>
+  <div class="sb">
+    <div class="part"><div class="part-h"><span class="part-n">1</span><div><b>데이터의 범위를 바꾸어 2030년 예측하기</b><small>교과서 148~149쪽 · 출처: 환경부, 환경통계연감 2021</small></div></div>
+      <div class="fig">
+        <div><img src="assets/lesson26/fig_plastic.jpg" alt="플라스틱을 분리배출하는 학생들"></div>
+        <div><div style="overflow-x:auto"><table class="tt" style="font-size:13px"><tr><th>연도</th><th>2011</th><th>2012</th><th>2013</th><th>2014</th><th>2015</th><th>2016</th><th>2017</th><th>2018</th><th>2019</th><th>2020</th></tr>
+          <tr><th>발생량(톤/일)</th><td>4,983</td><td>5,654</td><td>5,701</td><td>6,037</td><td>6,393</td><td>7,272</td><td>8,164</td><td>8,848</td><td>11,014</td><td>12,052</td></tr>
+          <tr><th>재활용률(%)</th><td>48.7</td><td>50.0</td><td>50.5</td><td>51.0</td><td>49.8</td><td>53.6</td><td>57.5</td><td>56.7</td><td>56.8</td><td>55.8</td></tr></table></div>
+          <div class="line">발생량 2011~2020년 \(f_1(x)=752.34x-1508728.25\) → \(f_1(2030)=\) <input class="blank-in" id="p1" style="width:80px" data-min="1">톤</div>
+          <div class="line">발생량 2016~2020년 \(f_2(x)=1241x-2494868\) → \(f_2(2030)=\) <input class="blank-in" id="p2" style="width:80px" data-min="1">톤</div>
+          <div class="line">재활용률 2011~2020년 \(f_3(x)=x-1972.23\) → <input class="blank-in" id="p3" style="width:60px" data-min="1">%, 2017~2020년 \(f_4(x)=-0.5x+1065.95\) → <input class="blank-in" id="p4" style="width:60px" data-min="1">%</div>
+          <div class="line">→ 데이터의 범위에 따라 추세선과 예측값이 <input class="blank-in" id="pr" style="width:80px" data-min="2">.</div>
+          <div class="acts"><button class="btn p" onclick="chkD()">확인</button></div><div class="fb" id="fbD"></div></div>
+      </div>
+      <div class="cvbar" style="margin-top:10px"><select class="sel" id="plK" onchange="plDraw()"><option value="0">발생량(톤/일)</option><option value="1">재활용률(%)</option></select>
+        시작 연도 <input type="range" id="plS" min="2011" max="2018" step="1" value="2011" oninput="plDraw()"> <b id="plSv"></b>년 ~ 2020년</div>
+      <canvas id="plC" width="560" height="240" style="width:100%;max-width:560px;border:1px solid #ccd;border-radius:10px;background:#fff"></canvas>
+      <div id="plOut" class="cvexp" style="font-size:14px"></div>
+    </div>
+    <div class="part"><div class="part-h"><span class="part-n">2</span><div><b>▶ 직접 해 보기 — 관심 데이터로 추세선 예측하기</b><small>KOSIS 국가통계포털 · 교과서 149쪽 스스로 하기</small></div></div>
+      <div class="qr">
+        <img src="assets/lesson26/qr_kosis.png" alt="KOSIS 국가통계포털 QR 코드">
+        <div><p style="margin:0 0 8px">QR로 국가통계포털에 접속해 관심 있는 연도별 데이터를 찾고, 지오지브라(25차시)나 위의 방법으로 추세선을 구해 예측해 보자.</p>
+          <a class="go" href="https://kosis.kr/index/index.do" target="_blank" rel="noopener">KOSIS 국가통계포털 열기 ↗</a></div>
+      </div>
+      <p class="prompt" style="margin-top:12px">고른 데이터, 두 변량, 구한 추세선과 예측 결과를 쓰고, 예측을 믿을 수 있는지 판단하시오.</p>
+      <textarea class="s" id="qr1"></textarea>
+      <div class="acts"><button class="btn g" data-need="qr1" data-model="mQr" onclick="reveal(this)">예시 답안과 비교</button></div>
+      <div class="model" id="mQr">예: ‘연도별 1인 가구 수’ 데이터에서 연도를 \(x\), 1인 가구 수를 \(y\)로 놓고 추세선을 구해 5년 뒤 1인 가구 수를 예측했다. 최근 5년만 쓰면 증가 속도가 더 빨라 예측값이 커졌다. 데이터의 범위와 개수에 따라 예측이 달라지므로 오차를 확인하고 결과를 조심스럽게 해석해야 한다.<span class="src">교사 보충 예시</span></div>
+    </div>
+  </div>
+</article>
+
+<!-- ④ -->
+<article class="screen" data-step="4" data-stitle="핵심 질문" data-time="10분" data-title="추세선 예측의 원리" data-need="core">
+  <div class="sh"><div class="kicker">④ 핵심 질문 <span class="time">10분</span></div>
+    <h2>추세선을 이용한 예측의 수학적 원리는 무엇일까?</h2><div class="ref">교과서 146쪽 생각해 보기 2 · 예측값과 오차라는 말을 넣어 설명하고 ①의 내 생각과 비교해 보자</div></div>
+  <div class="sb">
+    <div class="ba"><div class="bab"><h4>수업 전 내 생각 (①)</h4><div id="beforeCopy" style="font-size:14px;min-height:60px;white-space:pre-wrap"></div></div>
+      <div class="bab"><h4>예측값과 오차로</h4><textarea id="core" style="min-height:110px"></textarea></div></div>
+    <div class="acts"><button class="btn g" data-need="core" data-model="mQ" onclick="reveal(this)">예시 답안과 비교</button></div>
+    <div class="model" id="mQ">데이터가 가지는 규칙성을 분석하여 그 데이터의 전반적인 상관관계와 변화를 추세선의 관계식 \(f(x)=ax+b\)로 나타낸다. 새로운 입력값 \(x\)를 대입해 식의 값 \(f(x)\)를 계산하면 예측값을 얻고, 실제 측정값과 비교해 오차 \(y-f(x)\)를 확인할 수 있다. 오차의 절댓값이 전체적으로 작을수록 추세선이 경향성을 잘 나타내므로 더 믿을 만한 예측이 된다. 핵심 낱말: <span class="kw" data-w="관계식|식|함수">추세선의 식</span><span class="kw" data-w="대입|예측값">예측값</span><span class="kw" data-w="오차">오차</span><span class="kw" data-w="작을|작아">오차가 작을수록</span><span class="src">지도서 220쪽 생각해 보기 예시 답안 · 교과서 145쪽</span></div>
+  </div>
+</article>
+
+<!-- ⑤ -->
+<article class="screen" data-step="5" data-stitle="형성 평가·자기 점검" data-time="10분" data-title="기초 · 기본 · 발전 · 자기 점검" data-need="">
+  <div class="sh"><div class="kicker">⑤ 수준별 형성 평가 <span class="time">10분</span></div>
+    <h2>수준별 형성 평가 / 자기 점검</h2><div class="ref">교과서 150~151쪽 중단원 마무리 — 기초 01 · 기본 04 · 발전 05</div></div>
+  <div class="sb">
+    <p class="prompt"><span class="tag lv1">기초</span>[01] 자유투를 156회 던져 117회 성공한 선수가 이번 경기에서 1회 던져 성공할 확률은?</p>
+    <div class="line"><label class="opt"><input type="radio" name="f1" value="1">① \(\frac{3}{8}\)</label><label class="opt"><input type="radio" name="f1" value="2">② \(\frac{1}{2}\)</label><label class="opt"><input type="radio" name="f1" value="3">③ \(\frac{5}{8}\)</label><label class="opt"><input type="radio" name="f1" value="4">④ \(\frac{3}{4}\)</label><label class="opt"><input type="radio" name="f1" value="5">⑤ \(\frac{7}{8}\)</label></div>
+    <p class="prompt"><span class="tag lv2">기본</span>[04] 영업일 \(x\)일 차의 누적 방문 고객 수 \(y\)명의 추세선이 \(f(x)=12.5x+4.15\)일 때</p>
+    <div class="line">(1) 90일 차 누적 고객 수: 약 <input type="number" class="short" id="g1" data-min="1">명 &nbsp; (2) 누적 고객 수가 2,000명이 되는 영업일: 약 <input type="number" class="short" id="g2" data-min="1">일 차</div>
+    <p class="prompt"><span class="tag lv3">발전</span>[05] 네 점 \(A(0,\ 1),\ B(1,\ 0),\ C(2,\ 1),\ D(2,\ 2)\)와 추세선 \(f(x)=0.36x+0.55\)에서 오차를 \(a,\ b,\ c,\ d\)라 할 때</p>
+    <div class="line">\(a+b+c+d=\) <input type="number" class="short" id="h1" data-min="1" step="0.01"> → 오차의 합만으로 추세선이 좋은지 <label class="opt"><input type="radio" name="h2" value="y">판단할 수 있다</label><label class="opt"><input type="radio" name="h2" value="n">판단하기 어렵다</label></div>
+    <div class="acts"><button class="btn p" onclick="chkF()">확인</button></div><div class="fb" id="fbF"></div>
+    <table class="selfchk" style="margin-top:14px"><tr><th class="l">자기 점검</th><th style="width:170px">○ / △ / ×</th></tr>
+      <tr><td class="l">추세선의 식으로 예측값을 구할 수 있다.</td><td><label><input type="radio" name="sc1" value="3">○</label><label><input type="radio" name="sc1" value="2">△</label><label><input type="radio" name="sc1" value="1">×</label></td></tr>
+      <tr><td class="l">실제 측정값과 예측값으로 오차와 오차의 크기를 구할 수 있다.</td><td><label><input type="radio" name="sc2" value="3">○</label><label><input type="radio" name="sc2" value="2">△</label><label><input type="radio" name="sc2" value="1">×</label></td></tr>
+      <tr><td class="l">데이터의 범위와 추세선의 모양이 예측에 주는 영향을 설명할 수 있다.</td><td><label><input type="radio" name="sc3" value="3">○</label><label><input type="radio" name="sc3" value="2">△</label><label><input type="radio" name="sc3" value="1">×</label></td></tr></table>
+    <details class="teacher"><summary>🔑 교사용 — 정답과 지도 포인트 (지도서 근거)</summary><div class="ans">
+      <b>정답</b> ① 추세선, 지나지 않는다 ② \(14.43,\ 13.43,\ -0.73\) / 예측값, 실제 측정값 − 예측값 / 작을 / 함께 하기 2: \(4.2\)억 원, \(f(x)\): \(1.2,\ 2.4,\ 3.6,\ 4.8\), 오차: \(-0.2,\ 0.6,\ -0.6,\ 0.2\) / 확인하기 2: \(f(x)\): \(65,\ 40,\ 10\), 오차: \(-5,\ 10,\ 0\) / 기울기, \(y\)절편, 일반화, 오차 ③ \(18521.95\)톤, \(24362\)톤, \(57.77\)%, \(50.95\)%, 달라진다 ⑤ ④ / 약 \(1129\)명, 약 \(160\)일 차 / \(a+b+c+d=0.45-0.91-0.27+0.73=0\), 판단하기 어렵다(양수와 음수 오차가 서로 지워짐 → 27차시 손실함수로 이어짐)<br>
+      <b>지도상의 유의점</b> 오차와 오차의 크기(\(=|\)오차\(|\))는 서로 같지 않음에 유의한다(지도서 219쪽). 제시된 것과 다른 새로운 추세선의 식을 학생 스스로 설정하고 예측값과 오차를 구해 비교하는 활동을 고려한다(지도서 220쪽 지도 TIP). 추세선이 직선일 때의 장점과 과대적합(overfitting) 이슈를 생각해 보게 한다(지도서 221쪽). 탐구 활동은 기술적인 연습보다 활용의 의미와 결과의 해석을 학생 스스로 생각하도록 유도하고, 관심 분야의 데이터를 미리 수집하게 할 수 있다(지도서 223쪽).
+    </div></details>
+  </div>
+</article>
+
+<!-- ⑥ -->
+<article class="screen" data-step="6" data-stitle="활동 관련 자료 링크" data-time="" data-title="탐구 과제가 있는 자료" data-need="">
+  <div class="sh"><div class="kicker">⑥ 활동 관련 자료 링크</div>
+    <h2>보고 나서 답할 질문이 있는 자료</h2><div class="ref">📘 교과서 · 🧪 조작 활동 · 🐙 AI_MATH(대전대신고 하진수) · 📘 읽기 자료 — 자료마다 <u>탐구 과제</u>가 붙어 있습니다.</div></div>
+  <div class="sb">
+    <div class="links">
+      <a class="link" href="textbook.html?p=145" target="_blank" rel="noopener"><div class="th"><img src="assets/thumbs/L26_tb145.jpg" alt="교과서 145쪽"></div><div class="bd"><span class="k s">교과서</span><span class="src">씨마스 교과서 145~151쪽</span><b>예측값과 오차, 탐구 활동, 중단원 마무리</b><p>교과서 145쪽이 바로 열립니다. 아래로 스크롤하면 151쪽 중단원 마무리까지 이어져요.</p><div class="task">과제: 150~151쪽 중단원 마무리 02·03·06을 풀고 채점하기</div></div></a>
+      <a class="link" href="https://kosis.kr/index/index.do" target="_blank" rel="noopener"><div class="th"><img src="assets/thumbs/L26_01.jpg" alt=""></div><div class="bd"><span class="k t">조작 활동 · QR</span><span class="src">통계청 KOSIS 국가통계포털</span><b>관심 분야의 연도별 데이터 찾기</b><p>인구, 환경, 교통 등 여러 분야의 공식 통계를 찾을 수 있다.</p><div class="task">과제: 연도별 데이터 하나를 골라 5년 뒤 값을 추세선으로 예측하기</div></div></a>
+      <a class="link" href="https://hajinsu9951.github.io/AI_MATH/#trend" target="_blank" rel="noopener"><div class="th"><img src="assets/thumbs/L26_02.jpg" alt=""></div><div class="bd"><span class="k g">웹 교재</span><span class="src">AI_MATH · 대전대신고 하진수</span><b>「어떤 추세선이 좋은가 — 곡선과 과적합」</b><p>훈련·검증 데이터로 모델을 고르고 과적합을 확인한다.</p><div class="task">과제: 곡선 추세선이 새 데이터에서 큰 오차를 낸 예를 하나 찾아 쓰기</div></div></a>
+      <a class="link" href="https://phet.colorado.edu/sims/html/curve-fitting/latest/curve-fitting_ko.html" target="_blank" rel="noopener"><div class="th"><img src="assets/thumbs/L26_11.jpg" alt=""></div><div class="bd"><span class="k t">조작 활동</span><span class="src">PhET · 콜로라도 대학교 (한국어)</span><b>곡선 맞춤 (Curve Fitting)</b><p>점을 끌어다 놓고 직선 맞춤을 고르면 추세선과 함께 각 점과 추세선 사이의 차이를 볼 수 있습니다.</p><div class="task">과제: 점 하나를 추세선에서 멀리 옮길 때 추세선과 그 점의 오차(실제 측정값 − 예측값)가 어떻게 변하는지 관찰하고, 교과서 145~146쪽의 오차의 뜻으로 설명해 보자.</div></div></a>
+      <a class="link" href="https://www.tylervigen.com/spurious-correlations" target="_blank" rel="noopener"><div class="th"><img src="assets/thumbs/L26_12.jpg" alt=""></div><div class="bd"><span class="k d">읽기 자료</span><span class="src">Tyler Vigen (영어) · AI_MATH 24차시 수록</span><b>Spurious Correlations — 우연히 닮은 그래프</b><p>서로 관계없는 두 통계가 우연히 비슷하게 움직이는 사례를 모은 사이트입니다.</p><div class="task">과제: 사례 하나를 골라 두 자료의 추세가 비슷해도 한쪽으로 다른 쪽을 예측하면 안 되는 까닭을 쓰고, 추세선으로 예측할 때 확인해야 할 점을 정리해 보자.</div></div></a>
+      <a class="link" href="https://hajinsu9951.github.io/AI_MATH/#datalab" target="_blank" rel="noopener"><div class="th"><img src="assets/thumbs/L26_13.jpg" alt=""></div><div class="bd"><span class="k g">웹 교재</span><span class="src">AI_MATH · 대전대신고 하진수</span><b>AI_MATH 「탐구 수행 — 내 데이터로 예측 모형 만들기」</b><p>내 자료를 정리해 추세선을 그리고 예측값과 오차를 계산해 보는 탐구 수행용 화면입니다.</p><div class="task">과제: 내가 고른 자료로 추세선을 구해 자료 밖의 x값 하나에 대한 예측값을 계산하고, 그 예측을 얼마나 믿을 수 있는지 오차를 근거로 설명해 보자.</div></div></a>
+    </div>
+  </div>
+</article>
+
+</div></div>
+
+<!-- 차시 이동 시작 -->
+<nav aria-label="차시 이동" style="max-width:1100px;margin:18px auto 0;padding:0 16px;display:flex;gap:10px;flex-wrap:wrap"><a href="lesson25_t.html" style="display:flex;flex-direction:column;gap:2px;padding:10px 14px;border:1px solid var(--line,#dde3ee);border-radius:10px;background:var(--card,#fff);text-decoration:none;color:inherit;min-width:0;flex:1"><small style="color:var(--muted,#667)">◀ 이전 차시</small><b>25차시 · 추세선과 공학 도구</b></a><a href="teacher.html" style="display:flex;flex-direction:column;gap:2px;padding:10px 14px;border:1px solid var(--line,#dde3ee);border-radius:10px;background:var(--card,#fff);text-decoration:none;color:inherit;min-width:0;flex:1;flex:0 0 auto;align-items:center;justify-content:center"><b>☰ 전체 차시</b></a><a href="lesson27_t.html" style="display:flex;flex-direction:column;gap:2px;padding:10px 14px;border:1px solid var(--line,#dde3ee);border-radius:10px;background:var(--card,#fff);text-decoration:none;color:inherit;min-width:0;flex:1;text-align:right"><small style="color:var(--muted,#667)">다음 차시 ▶</small><b>27차시 · 손실함수의 뜻</b></a></nav>
+<!-- 차시 이동 끝 -->
+<!-- 자료 출처 시작 -->
+<section style="max-width:1100px;margin:18px auto 0;padding:0 16px"><details style="border:1px solid var(--line,#dde3ee);border-radius:10px;padding:10px 14px;background:var(--card,#fff)"><summary style="cursor:pointer;font-weight:700">📎 자료 출처</summary><ul style="margin:8px 0 2px;padding-left:20px;font-size:13px;line-height:1.7"><li><b>활동 내용·문제</b>: 씨마스 『인공지능 수학』(2022 개정) 교과서 145~151쪽 · 교사용 지도서 Ⅳ-1-2. 각 활동 앞의 [교과서 ○쪽], [지도서 ○쪽] 표시가 그 활동의 출처예요. ‘변형’은 교과서 문제의 수나 조건을 바꾼 것, ‘교사 보충’은 교과서·지도서 밖에서 교사가 더한 자료예요.</li><li>photo_history.jpg: Joseph Roger Boscovich 초상 판화 — 퍼블릭 도메인(일부 잘라 씀) — <a href="https://commons.wikimedia.org/wiki/File:Joseph_Roger_Boscovich,_8B6291098.jpg" target="_blank" rel="noopener">위키미디어 공용</a></li><li>fig_ball.jpg, fig_dust.jpg, fig_plastic.jpg: 생성형 AI(Higgsfield) 삽화(1~9차시와 같은 평면 삽화 양식)</li><li>fig_err.jpg, fig_war.jpg, fig_overfit.jpg: 교과서 145~147쪽 내용을 matplotlib로 다시 그림</li><li>qr_kosis.png: KOSIS 국가통계포털 주소</li><li>card.jpg(메인 화면 차시 카드 그림): 생성형 AI(Higgsfield) 삽화(1~9차시와 같은 평면 삽화 양식)</li><li>⑥ 활동 관련 자료: 각 카드에 적힌 기관·제작자의 자료이며, 카드의 썸네일은 자료 내용을 알아보기 쉽도록 생성형 AI(Higgsfield)로 만든 그림이에요.</li></ul></details></section>
+<!-- 자료 출처 끝 -->
+<footer class="site-foot">『인공지능 수학』(씨마스, 2022 개정) · 차시별 학습 활동지<br><b>제작: 대전대신고 교사 하진수</b></footer>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+function fb(id,ok,msg){const e=$('#'+id);e.className='fb '+(ok===true?'ok':ok===false?'bad':'info');e.textContent=msg;mathAll(e);}
+function radio(n){const r=document.querySelector(`input[name="${n}"]:checked`);return r?r.value:null;}
+function num(id){const v=$('#'+id).value.trim();return v===''?null:Number(v);}
+function norm(s){return (s||'').replace(/\s/g,'');}
+const minOf=id=>Number(($('#'+id).dataset.min)||8);
+const filled=id=>($('#'+id).value||'').trim().length>=minOf(id);
+const screens=$$('.screen');let cur=0;
+const stepMeta={};screens.forEach((s,i)=>{const st=s.dataset.step;if(!stepMeta[st])stepMeta[st]={title:s.dataset.stitle,time:s.dataset.time,idx:[]};stepMeta[st].idx.push(i);});
+function isDone(i){const need=(screens[i].dataset.need||'').split(',').filter(Boolean);return need.length>0&&need.every(filled);}
+function buildNav(){const nav=$('#stepNav');nav.innerHTML='';Object.keys(stepMeta).forEach(st=>{const m=stepMeta[st];const d=document.createElement('div');d.className='st';d.dataset.step=st;d.innerHTML=`<div class="n">${st}</div><div class="t">${m.title}<small>${m.idx.length>1?m.idx.length+'개 활동':''}${m.idx.length>1&&m.time?' · ':''}${m.time||''}</small></div>`;d.onclick=()=>go(m.idx[0]);nav.appendChild(d);const sub=document.createElement('div');sub.className='sub';m.idx.forEach(i=>{const b=document.createElement('button');b.dataset.i=i;b.innerHTML=`<i></i>${screens[i].dataset.title}`;b.onclick=e=>{e.stopPropagation();go(i);};sub.appendChild(b);});nav.appendChild(sub);});}
+function stats(){const st=screens[cur].dataset.step;$$('#stepNav .st').forEach(d=>{const m=stepMeta[d.dataset.step];d.classList.toggle('cur',d.dataset.step===st);d.classList.toggle('done',m.idx.every(i=>isDone(i)||!screens[i].dataset.need));});$$('#stepNav .sub button').forEach(b=>{const i=Number(b.dataset.i);b.classList.toggle('cur',i===cur);b.classList.toggle('done',isDone(i));});const doneN=screens.filter((s,i)=>isDone(i)).length,needN=screens.filter(s=>s.dataset.need).length;$('#barFill').style.width=(needN?doneN/needN*100:0)+'%';$('#progTxt').textContent=`${doneN} / ${needN} 활동 완료`;const f=screens[cur].querySelector('.foot .st-txt');if(f)f.innerHTML=`${cur+1} / ${screens.length} ${screens[cur].dataset.need?(isDone(cur)?'<b>✔ 이 활동을 마쳤습니다</b>':'· 빈칸과 생각을 채우면 완료로 표시됩니다'):''}`;}
+function render(){screens.forEach((s,i)=>{s.classList.toggle('cur',i===cur);if(!s.querySelector('.foot')){const f=document.createElement('div');f.className='foot';f.innerHTML=`<div class="st-txt"></div><div class="nav"><button class="btn line" onclick="go(${i-1})" ${i===0?'disabled':''}>← 이전</button><button class="btn p" onclick="go(${i+1})" ${i===screens.length-1?'disabled':''}>다음 활동 →</button></div>`;s.appendChild(f);}});stats();window.scrollTo({top:0,behavior:'smooth'});syncBefore();try{localStorage.setItem('aimath_l26_cur',cur);}catch(e){}}
+function go(i){if(i<0||i>=screens.length)return;cur=i;render();}
+document.addEventListener('keydown',e=>{if(['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName))return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1);});
+function reveal(btn){const need=(btn.dataset.need||'').split(',').filter(Boolean);const empty=need.filter(id=>!filled(id));if(empty.length){alert('먼저 자신의 생각을 쓴 뒤 예시 답안을 볼 수 있어요.');$('#'+empty[0]).focus();return;}const m=$('#'+btn.dataset.model);m.classList.add('show');btn.textContent='예시 답안 보는 중';m.querySelectorAll('.kw').forEach(k=>{const re=new RegExp(k.dataset.w);const txt=need.map(id=>$('#'+id).value).join(' ');k.classList.toggle('hit',re.test(txt));});}
+function refreshGates(){$$('button[data-need]').forEach(b=>{const ok=b.dataset.need.split(',').every(filled);b.disabled=!ok;b.title=ok?'':'자신의 생각을 먼저 쓰면 열립니다';});}
+let t;document.addEventListener('input',()=>{refreshGates();clearTimeout(t);t=setTimeout(stats,250);});
+let teacher=false;function toggleTeacher(){teacher=!teacher;$$('.model').forEach(m=>m.classList.toggle('show',teacher));$$('details.teacher').forEach(d=>d.open=teacher);$('#tBtn').classList.toggle('on',teacher);$('#tBtn').textContent=teacher?'🔒 교사용 닫기':'🔑 교사용';}
+const has=(id,re)=>re.test(norm($('#'+id).value));
+// ── 차시 채점 시작
+function fr(id){const s=norm($('#'+id).value).replace(/,/g,'').replace(/[−–]/g,'-');let m;if((m=s.match(/^(-?\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/)))return +m[1]/+m[2];return s===''?NaN:+s;}
+const near=(id,v,e)=>Math.abs(fr(id)-v)<(e||1e-6);
+const nearAll=(ids,vs)=>ids.every((id,i)=>near(id,vs[i]));
+function axes(c,x0,x1,y0,y1,L,B){const W=c.width,H=c.height,R=12,T=10;return {X:x=>L+(W-L-R)*(x-x0)/(x1-x0),Y:y=>H-B-(H-B-T)*(y-y0)/(y1-y0),W,H};}
+function fit(xs,ys){const n=xs.length,mx=xs.reduce((a,b)=>a+b,0)/n,my=ys.reduce((a,b)=>a+b,0)/n;let sxy=0,sxx=0;xs.forEach((x,i)=>{sxy+=(x-mx)*(ys[i]-my);sxx+=(x-mx)*(x-mx);});const a=sxy/sxx;return [a,my-a*mx];}
+const r2=v=>Math.round(v*100)/100;
+// ── 웹 오차 계산기 (교과서 146쪽 함께 하기 2의 네 선수)
+const WX=[1,2,3,4],WY=[1,3,3,5],WN=['A','B','C','D'];
+function erDraw(){const c=$('#erC');if(!c)return;const a=+$('#erA').value,b=+$('#erB').value;$('#erAv').textContent=a.toFixed(2);$('#erBv').textContent=b.toFixed(2);
+  const g=c.getContext('2d'),A=axes(c,0,5,0,7,30,24);g.clearRect(0,0,A.W,A.H);g.font='11px sans-serif';g.fillStyle='#667';g.strokeStyle='#e3e8f0';
+  for(let v=1;v<=6;v++){g.beginPath();g.moveTo(A.X(0),A.Y(v));g.lineTo(A.X(5),A.Y(v));g.stroke();g.fillText(v,12,A.Y(v)+4);}for(let v=1;v<=4;v++)g.fillText(v,A.X(v)-3,A.H-8);
+  g.strokeStyle='#d62728';g.lineWidth=1.8;g.beginPath();g.moveTo(A.X(0),A.Y(b));g.lineTo(A.X(5),A.Y(a*5+b));g.stroke();g.lineWidth=1;
+  let rows='',se=0,sa=0;WX.forEach((x,i)=>{const f=a*x+b,e=WY[i]-f;se+=e;sa+=Math.abs(e);g.strokeStyle='#e0621b';g.setLineDash([3,3]);g.beginPath();g.moveTo(A.X(x),A.Y(WY[i]));g.lineTo(A.X(x),A.Y(f));g.stroke();g.setLineDash([]);
+    g.fillStyle='#1e7fc9';g.beginPath();g.arc(A.X(x),A.Y(WY[i]),4,0,7);g.fill();g.fillStyle='#333';g.fillText(WN[i],A.X(x)-12,A.Y(WY[i])-6);
+    rows+='<tr><td>'+WN[i]+'</td><td>'+r2(f)+'</td><td>'+r2(e)+'</td><td>'+r2(Math.abs(e))+'</td></tr>';});
+  $('#erOut').innerHTML='<table class="tt"><tr><th>선수</th><th>예측값</th><th>오차</th><th>오차의 크기</th></tr>'+rows+'<tr><th>합</th><td></td><td><b>'+r2(se)+'</b></td><td><b>'+r2(sa)+'</b></td></tr></table><p style="margin:6px 0 0;font-size:13px;color:var(--muted)">오차의 합이 \\(0\\)에 가까워도 오차의 크기의 합이 크면 추세선이 점들과 멀 수 있어요. \\(a=1.2,\\ b=0\\)(교과서)과 비교해 보세요.</p>';mathAll($('#erOut'));}
+erDraw();
+// ── 탐구 활동: 데이터의 범위 바꾸기 (교과서 148~149쪽)
+const PY=[2011,2012,2013,2014,2015,2016,2017,2018,2019,2020],PD=[[4983,5654,5701,6037,6393,7272,8164,8848,11014,12052],[48.7,50.0,50.5,51.0,49.8,53.6,57.5,56.7,56.8,55.8]];
+function plDraw(){const c=$('#plC');if(!c)return;const k=+$('#plK').value,s=+$('#plS').value;$('#plSv').textContent=s;const D=PD[k],lo=k?40:0,hi=k?70:26000;
+  const g=c.getContext('2d'),A=axes(c,2010,2031,lo,hi,52,24);g.clearRect(0,0,A.W,A.H);g.font='11px sans-serif';g.fillStyle='#667';g.strokeStyle='#e3e8f0';
+  for(let y=2012;y<=2030;y+=2){g.fillText(y,A.X(y)-13,A.H-8);}const st=k?5:5000;for(let v=lo;v<=hi;v+=st){g.beginPath();g.moveTo(A.X(2010),A.Y(v));g.lineTo(A.X(2031),A.Y(v));g.stroke();g.fillText(v,4,A.Y(v)+4);}
+  const xs=PY.filter(y=>y>=s),ys=D.slice(PY.indexOf(s)),[a,b]=fit(xs,ys),p=a*2030+b;
+  g.strokeStyle='#d62728';g.lineWidth=1.8;g.beginPath();g.moveTo(A.X(s),A.Y(a*s+b));g.lineTo(A.X(2030),A.Y(p));g.stroke();g.lineWidth=1;
+  D.forEach((v,i)=>{g.fillStyle=PY[i]>=s?'#1e7fc9':'#c9d6e6';g.beginPath();g.arc(A.X(PY[i]),A.Y(v),4,0,7);g.fill();});
+  g.fillStyle='#d62728';g.beginPath();g.rect(A.X(2030)-4,A.Y(p)-4,8,8);g.fill();
+  $('#plOut').innerHTML=s+'~2020년 데이터 '+xs.length+'개로 구한 추세선 \\(f(x)='+a.toFixed(2)+'x'+(b<0?'-':'+')+Math.abs(b).toFixed(2)+'\\) → 2030년 예측 <b>'+p.toFixed(2)+'</b>'+(k?'%':'톤')+' <br><small>이 도구는 계수를 반올림하지 않고 계산해요. 교과서는 공학 도구가 보여 준 반올림한 식(예: 재활용률 \\(f_3(x)=x-1972.23\\), 실제 기울기는 약 \\(1.005\\))으로 계산하므로 2030년 예측값이 다를 수 있어요 — 반올림(근삿값)의 영향도 생각해 보세요.</small>';mathAll($('#plOut'));}
+plDraw();
+function chk1(){const ok=has('r1',/추세/)&&radio('r2')==='n';fb('fb1',ok,ok?'정답! 추세선은 모든 점을 전체적으로 가깝게 지나지만 모든 점을 동시에 지나지는 않아요.':'교과서 141쪽·144쪽 확인하기 1을 떠올려 보세요.');}
+function chkA(){const ok1=near('e1',14.43)&&near('e2',13.43)&&near('e3',-0.73,1e-6),ok2=has('d1',/예측/)&&has('d2',/실제|측정/)&&has('d3',/예측/)&&has('d4',/작/);
+  fb('fbA',ok1&&ok2,(ok1?'✔ \\(12.7-13.43=-0.73\\) ':'\\(f(2000)=0.02\\times2000-26.57=13.43\\), 오차는 (실제 측정값)−(예측값)이에요. ')+(ok2?'✔ 예측값, (실제 측정값)−(예측값), 작을수록':'교과서 145쪽: 예측값, 오차의 뜻을 확인해요.'));}
+function chkB(){const ok1=near('w0',4.2)&&nearAll(['wf1','wf2','wf3','wf4'],[1.2,2.4,3.6,4.8])&&nearAll(['we1','we2','we3','we4'],[-0.2,0.6,-0.6,0.2]),ok2=nearAll(['uf1','uf2','uf3'],[65,40,10])&&nearAll(['ue1','ue2','ue3'],[-5,10,0]);
+  fb('fbB',ok1&&ok2,(ok1?'함께 하기 2 ✔ ':'함께 하기 2: \\(f(x)=1.2x\\)에 대입하고 \\(y-f(x)\\)를 구해요(A는 \\(1-1.2=-0.2\\)). ')+(ok2?'확인하기 2 ✔ \\(-5,\\ 10,\\ 0\\)':'확인하기 2: \\(f(10)=-0.5\\times10+70=65\\).'));}
+function chkC(){const ok=has('s1',/기울기/)&&has('s2',/절편/)&&has('s3',/일반화/)&&has('s4',/오차/);fb('fbC',ok,ok?'정답! 직선 추세선은 해석이 쉽고, 일반화가 잘 되며, 오차 계산이 쉬워요(교과서 147쪽).':'교과서 147쪽: 기울기, \\(y\\)절편, 일반화, 오차.');}
+function chkD(){const ok1=near('p1',18521.95,0.5)&&near('p2',24362,0.5)&&near('p3',57.77,0.01)&&near('p4',50.95,0.01),ok2=has('pr',/달라|다르|바뀌|변/);
+  fb('fbD',ok1&&ok2,(ok1?'✔ 18521.95톤, 24362톤, 57.77%, 50.95% ':'각 식에 \\(x=2030\\)을 대입해요. ')+(ok2?'✔ 범위에 따라 예측이 달라져요 — 아래 도구로 시작 연도를 바꿔 보세요.':'두 발생량 예측(약 18522톤, 24362톤)을 비교해 보세요.'));}
+function chkF(){const ok1=radio('f1')==='4',ok2=num('g1')===1129&&num('g2')===160,ok3=Math.abs(num('h1'))<1e-9&&radio('h2')==='n';
+  fb('fbF',ok1&&ok2&&ok3,(ok1?'기초 ✔ \\(\\frac{117}{156}=\\frac{3}{4}\\) ':'기초: \\(\\frac{117}{156}\\)을 약분해요. ')+(ok2?'기본 ✔ \\(f(90)=1129.15\\), \\(12.5x+4.15=2000\\)에서 \\(x\\approx159.7\\) ':'기본: (1) \\(f(90)\\) (2) \\(12.5x+4.15=2000\\)을 풀어요. ')+(ok3?'발전 ✔ 오차의 합은 \\(0\\)이지만 양수와 음수가 서로 지워지므로 오차의 합만으로는 판단하기 어려워요.':'발전: \\(f(0)=0.55,\\ f(1)=0.91,\\ f(2)=1.27\\)로 오차를 구해 더해요.'));}
+// ── 차시 채점 끝
+function syncBefore(){const b=$('#beforeCopy');if(b)b.textContent=$('#before').value||'(①에서 쓴 내 생각이 여기에 보여요)';}
+$('#before').addEventListener('input',syncBefore);
+const FIELDS=()=>$$('input[type=text],input[type=number],input.blank-in,select,textarea');
+function saveAll(){const o={};FIELDS().forEach(e=>{if(e.id)o[e.id]=e.value;});$$('input[type=radio]:checked').forEach(r=>o['r:'+r.name]=r.value);try{localStorage.setItem('aimath_l26',JSON.stringify(o));alert('저장했습니다. 같은 브라우저에서 다시 열면 복원됩니다.');}catch(e){alert('이 환경에서는 브라우저 저장을 사용할 수 없습니다.');}}
+function loadAll(){try{const o=JSON.parse(localStorage.getItem('aimath_l26')||'null');if(!o)return;FIELDS().forEach(e=>{if(e.id&&o[e.id]!=null)e.value=o[e.id];});Object.keys(o).filter(k=>k.startsWith('r:')).forEach(k=>{const r=document.querySelector(`input[name="${k.slice(2)}"][value="${o[k]}"]`);if(r)r.checked=true;});}catch(e){}}
+function clearAll(){if(!confirm('모든 답안을 지울까요?'))return;try{localStorage.removeItem('aimath_l26');localStorage.removeItem('aimath_l26_cur');}catch(e){}location.reload();}
+document.querySelectorAll('.sb table').forEach(t=>{if(t.parentElement.classList.contains('tscroll'))return;const w=document.createElement('div');w.className='tscroll';t.parentNode.insertBefore(w,t);w.appendChild(t);});loadAll();buildNav();refreshGates();try{const c=Number(localStorage.getItem('aimath_l26_cur'));if(c>=0&&c<screens.length)cur=c;}catch(e){}render();
+function toggleRail(force){const off=force!==undefined?force:!document.body.classList.contains('rail-off');document.body.classList.toggle('rail-off',off);$('#railBtn').textContent=off?'▶ 왼쪽 메뉴 펼치기':'◀ 왼쪽 메뉴 접기';try{localStorage.setItem('aimath_rail_off',off?'1':'0');}catch(e){}}
+try{if(localStorage.getItem('aimath_rail_off')==='1')toggleRail(true);}catch(e){}
+</script>
+<!-- 자동 저장·답안 내려받기 시작 -->
+<script>
+/* 자동 저장 + 답안 내려받기 (2026-09-26 사용자 요청)
+   - 입력할 때마다 같은 브라우저에 자동 저장(기존 저장 키 그대로 사용 → 예전에 저장한 답도 이어서 복원)
+   - '💾 저장' 버튼 → '📄 답안 내려받기': 입력한 답을 A4 답안지로 정리해 새 창에 열고, 인쇄 창에서 'PDF로 저장'
+   add_credits.py가 각 차시 페이지 맨 끝에 넣는다. */
+(function () {
+  if (typeof FIELDS !== 'function') return;
+  var KEY = null;
+  try { KEY = (String(window.saveAll).match(/setItem\('([^']+)'/) || [])[1]; } catch (e) {}
+  if (!KEY) return;
+  var STU = 'aimath_student';
+
+  function silentSave() {
+    var o = {};
+    FIELDS().forEach(function (e) { if (e.id) o[e.id] = e.value; });
+    document.querySelectorAll('input[type=radio]:checked').forEach(function (r) { o['r:' + r.name] = r.value; });
+    try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {}
+  }
+  var t = null;
+  function later() { clearTimeout(t); t = setTimeout(silentSave, 400); }
+  document.addEventListener('input', later, true);
+  document.addEventListener('change', later, true);
+  window.addEventListener('pagehide', silentSave);
+  window.addEventListener('beforeunload', silentSave);
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  function fieldsOf(root) { return root.querySelectorAll('input, select, textarea'); }
+
+  function buildScreen(sc) {
+    var orig = fieldsOf(sc);
+    var has = Array.prototype.some.call(orig, function (e) { return e.type !== 'button' && e.type !== 'range' && e.type !== 'hidden'; });
+    if (!has) return '';
+    var cl = sc.cloneNode(true);
+    var cf = fieldsOf(cl);
+    for (var i = 0; i < orig.length; i++) {
+      var o = orig[i], c = cf[i];
+      if (!c) continue;
+      var tag = o.tagName.toLowerCase(), type = (o.type || '').toLowerCase();
+      if (type === 'radio' || type === 'checkbox') {
+        var lab = c.closest('label');
+        if (lab) { lab.classList.add(o.checked ? 'pick' : 'nopick'); if (o.checked) lab.insertAdjacentHTML('afterbegin', '✔ '); }
+        c.remove();
+      } else if (type === 'range' || type === 'button' || type === 'hidden' || type === 'file') {
+        c.remove();
+      } else if (tag === 'textarea') {
+        var d = document.createElement('div'); d.className = 'box';
+        d.textContent = o.value.trim() ? o.value : '(쓰지 않음)'; if (!o.value.trim()) d.classList.add('empty');
+        c.replaceWith(d);
+      } else if (tag === 'select') {
+        var s = document.createElement('span'); s.className = 'ans';
+        s.textContent = o.selectedIndex >= 0 && o.value ? o.options[o.selectedIndex].text : '(선택 안 함)';
+        c.replaceWith(s);
+      } else {
+        var sp = document.createElement('span'); sp.className = 'ans' + (o.value.trim() ? '' : ' empty');
+        sp.textContent = o.value.trim() ? o.value : '　　';
+        c.replaceWith(sp);
+      }
+    }
+    cl.querySelectorAll('details, .model, .acts, .fb, button, script, style, img, canvas, video, iframe, .links, .cvbar, .fq, .cap, .kicker .time').forEach(function (e) { e.remove(); });
+    cl.querySelectorAll('svg').forEach(function (e) { if (!e.closest('.katex')) e.remove(); });
+    var kick = cl.querySelector('.kicker'); var h2 = cl.querySelector('h2');
+    var head = '<div class="sh2"><b>' + esc(kick ? kick.textContent.trim() : '') + '</b> ' + esc(h2 ? h2.textContent.trim() : '') + '</div>';
+    var sh = cl.querySelector('.sh'); if (sh) sh.remove();
+    return '<section>' + head + cl.innerHTML + '</section>';
+  }
+
+  window.exportAnswers = function () {
+    silentSave();
+    var title = (document.querySelector('h1') || {}).textContent || document.title;
+    var stu = {}; try { stu = JSON.parse(localStorage.getItem(STU) || '{}'); } catch (e) {}
+    var body = Array.prototype.map.call(document.querySelectorAll('article.screen'), buildScreen).join('');
+    var now = new Date(); var date = now.getFullYear() + '. ' + (now.getMonth() + 1) + '. ' + now.getDate() + '.';
+    var css = 'body{font-family:Pretendard,"Noto Sans KR","Malgun Gothic",sans-serif;color:#1c2437;margin:0;padding:18px 22px;font-size:12.5px;line-height:1.55}'
+      + '.top{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 18px;border-bottom:2px solid #1c2b5a;padding-bottom:8px;margin-bottom:10px}'
+      + '.top h1{font-size:17px;margin:0;flex:1 1 100%}.top label{font-size:12.5px}.top input{font:inherit;border:0;border-bottom:1px solid #889;width:110px;padding:1px 4px}'
+      + '.bar{margin:0 0 12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.bar button{font:inherit;font-weight:700;padding:7px 14px;border-radius:8px;border:1px solid #3453d8;background:#3453d8;color:#fff;cursor:pointer}.bar small{color:#667}'
+      + 'section{border:1px solid #d8deea;border-radius:8px;padding:8px 12px;margin:0 0 10px;break-inside:avoid-page}.sh2{font-size:13.5px;color:#1c2b5a;margin:0 0 6px;border-bottom:1px dashed #cfd6e4;padding-bottom:4px}'
+      + '.ref,.src{display:none}.ans{display:inline-block;min-width:34px;padding:0 5px;margin:0 2px;border-bottom:1.5px solid #3453d8;color:#1d3fbf;font-weight:700}.ans.empty{border-bottom-color:#b8bfcc}'
+      + '.box{border:1px solid #c9d2e3;border-radius:6px;padding:6px 8px;margin:4px 0 8px;white-space:pre-wrap;min-height:24px;color:#1d3fbf}.box.empty{color:#99a}'
+      + 'label.nopick{color:#9aa3b5}label.pick{font-weight:700;color:#1d3fbf}table{border-collapse:collapse;margin:4px 0}td,th{border:1px solid #cfd6e4;padding:2px 6px}'
+      + 'p{margin:3px 0}.line{margin:4px 0}.tag,.tb-lab,.part-n{font-weight:700;margin-right:4px}.part-h small{display:none}.foot{color:#667;font-size:11px;margin-top:8px}'
+      + '@media print{.bar{display:none}body{padding:0}@page{size:A4;margin:12mm}}';
+    var html = '<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>' + esc(title) + ' 답안</title>'
+      + '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"><style>' + css + '</style></head><body>'
+      + '<div class="top"><h1>' + esc(title) + ' · 답안</h1><label>학번 <input id="sid" value="' + esc(stu.id || '') + '"></label><label>이름 <input id="snm" value="' + esc(stu.name || '') + '"></label><span>' + date + '</span></div>'
+      + '<div class="bar"><button onclick="window.print()">🖨 PDF로 저장 / 인쇄</button><small>인쇄 창의 ‘대상’에서 <b>PDF로 저장</b>을 고르면 파일로 받을 수 있어요. 학번·이름을 먼저 적어 주세요.</small></div>'
+      + body + '<div class="foot">『인공지능 수학』(씨마스) 차시별 학습 활동지 · 웹 활동지에서 내려받은 답안</div>'
+      + '<script>["sid","snm"].forEach(function(id){document.getElementById(id).addEventListener("input",function(){try{localStorage.setItem("' + STU + '",JSON.stringify({id:document.getElementById("sid").value,name:document.getElementById("snm").value}));}catch(e){}});});<\/script>'
+      + '</body></html>';
+    var w = window.open('', '_blank');
+    if (w) { w.document.open(); w.document.write(html); w.document.close(); return; }
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
+    a.download = title.replace(/[\\/:*?"<>|]/g, '').replace(/\s+/g, '_') + '_답안.html';
+    document.body.appendChild(a); a.click(); a.remove();
+  };
+  window.saveAll = window.exportAnswers;
+  document.querySelectorAll('[onclick="saveAll()"]').forEach(function (b) {
+    b.textContent = '📄 답안 내려받기';
+    b.title = '입력한 답은 자동 저장됩니다. 누르면 답안을 한 장으로 정리해 PDF로 저장할 수 있어요.';
+  });
+})();
+</script>
+<!-- 자동 저장·답안 내려받기 끝 -->
+</body>
+</html>

@@ -1,0 +1,9 @@
+25차시 이미지 출처
+- photo_history.jpg: Carl Friedrich Gauss, Christian Albrecht Jensen 그림(1840) — 퍼블릭 도메인
+  https://commons.wikimedia.org/wiki/File:Carl_Friedrich_Gauss_1840_by_Jensen.jpg
+- fig_winter.jpg: Higgsfield(gpt_image_2_5) 생성 삽화(1~9차시와 같은 평면 삽화 양식)
+- fig_lines.jpg, fig_seoul.jpg: 교과서 140·142~143쪽 데이터로 matplotlib 작성(기온 출처: 기상자료개방포털)
+- qr_ggb.png: 지오지브라 클래식 스프레드시트 주소(교과서 142쪽)
+- fig_climate.jpg: 씨마스 『인공지능 수학』(2022 개정) 교과서 140쪽 수록 삽화(교과서 PDF에서 추출)
+
+- card.jpg(메인 화면 차시 카드 그림): Higgsfield(gpt_image_2_5) 생성 삽화(1~9차시와 같은 평면 삽화 양식)

@@ -1,0 +1,11 @@
+2차시 이미지 출처
+
+photo_turing_test.jpg (합성)
+ - 앨런 튜링(16세 무렵): "Alan Turing Aged 16.jpg", 퍼블릭 도메인 (촬영자 미상, Arthur Reginald Chaffin 추정)
+   https://commons.wikimedia.org/wiki/File:Alan_Turing_Aged_16.jpg
+ - 튜링 테스트 장면: Higgsfield(GPT Image 2.5) 생성 삽화 (fig_turing_test.jpg)
+
+fig_neuron.jpg, fig_deep.jpg : Higgsfield(GPT Image 2.5) 생성 삽화
+fig_activation.png, fig_perceptron_calc.png, fig_sets.png : matplotlib로 그린 도식 (교과서 17·19쪽 내용)
+qr_playground.png : https://playground.tensorflow.org 로 연결되는 QR 코드 (segno)
+../thumbs/L02_02.jpg : YTN 사이언스 영상(xY1lwS381lM)의 유튜브 썸네일
