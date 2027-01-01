@@ -7,3 +7,4 @@
 - fig_circuit.jpg: Higgsfield(gpt_image_2_5) 생성 삽화
 - fig_classify.png, fig_xor_net.png: 교과서 24·25쪽 그림을 matplotlib로 다시 그림
 - qr_logic.png: https://hajinsu9951.github.io/AI_MATH/games/logic.html (AI_MATH 웹 교재 · 대전대신고 하진수)
+- fig_classify_web.png, fig_xor_net_web.png: 위 그림을 글자를 키워 다시 그린 웹 전용 그림 · fig_circuit_web.png: 위 생성 삽화의 스위치·전구와 글자를 고친 그림

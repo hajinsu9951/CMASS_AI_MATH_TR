@@ -1,7 +1,7 @@
 13차시 이미지 출처
 - photo_history.jpg: 최초의 디지털 스캔 이미지(1957, Russell A. Kirsch, 미국 국립표준국 NBS/NIST) — 퍼블릭 도메인
   https://commons.wikimedia.org/wiki/File:NBSFirstScanImage.jpg
-- fig_res.jpg, fig_heart.jpg, fig_h.jpg, fig_clock.jpg: 교과서 88~89쪽 그림을 matplotlib로 다시 그림
+- fig_res.jpg, web_res_org.png, web_res_40.png, web_res_20.png, fig_heart.jpg, fig_h.jpg, fig_clock.jpg: 교과서 88~89쪽 그림을 matplotlib로 다시 그림
 - qr_imgop.png: AI_MATH 14차시 「이미지는 행렬이다」(대전대신고 하진수) 주소
 
 - card.jpg(메인 화면 차시 카드 그림): Higgsfield(gpt_image_2_5) 생성 삽화(1~9차시와 같은 평면 삽화 양식)

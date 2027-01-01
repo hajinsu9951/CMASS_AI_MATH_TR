@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>[교사용] 9차시 텍스트 데이터 이해 | 인공지능 수학 차시별 학습 활동지</title>
 <meta name="description" content="씨마스 『인공지능 수학』 Ⅱ-1-2 텍스트 데이터 이해(교과서 56~65쪽) 9차시 학습 활동지 — TF, DF, IDF, TF-IDF, 단어 구름">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" media="print" onload="this.media='all'">
 <style>
   :root{
     --ink:#16181d; --ink2:#3c4150; --muted:#7a8194; --line:#e6e8ee; --line2:#d3d7e0;
@@ -204,9 +204,8 @@
   /* 9차시 */
   .tt td,.tt th{padding:6px 4px}
 </style>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="mathAll()"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" media="print" onload="this.media='all'" onerror="this.onerror=null;this.href='https://unpkg.com/katex@0.16.11/dist/katex.min.css'">
+
 <script>function mathAll(el){if(window.renderMathInElement)renderMathInElement(el||document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false});}</script>
 <style>.katex{font-size:1.08em}</style>
 <!-- 넓은 화면 시작 -->
@@ -219,8 +218,24 @@
   @media(min-width:1900px){body{zoom:1.5}}
   /* 푸는 방법·활동 순서 안내(2027-01-01) */
   .howto{background:#f3f6ff;border:1px solid #cfd9f7;border-radius:10px;padding:10px 14px;margin:8px 0;font-size:14.5px;line-height:1.75}.how-steps{margin:6px 0 10px;padding-left:22px;font-size:14.5px;line-height:1.7}.how-steps li{margin:3px 0}
+  /* 검토단 지적 반영(2027-01-01): 붙박이 막대, 글자 대비, 휴대폰 표·단추, 낱말 중간 줄바꿈 */
+  :root{--muted:#5b6275}.sh .kicker .time{color:#a83c00}.tag.lv2{background:#b84300}
+  html,body{overflow-x:clip}html{scroll-padding:86px 0 24px}aside{top:86px;max-height:calc(100vh - 98px);overflow-y:auto}
+  th{word-break:keep-all}td input[type=text]{padding-left:4px;padding-right:4px;text-align:center}.qr>*{min-width:0}.foot .nav{flex:none}.foot .btn{white-space:nowrap}
+  .rowline{display:flex;align-items:center;gap:8px;white-space:nowrap;margin:4px 0;max-width:100%}.nb{white-space:nowrap}
+  .model,.ans,.fb{line-height:2}.goalbox b{color:#ffd48a}
+  .tscroll{position:relative}.m2 input.short{width:100%;min-width:0;padding:8px 2px}
+  @media(min-width:1024px){.layout{padding-left:34px}}
+  @media(max-width:1600px){.topbar .tools a.ib[download],.topbar .tools a.ib[href$=".pdf"]{display:none}}
+  .nb .ak-split{max-width:calc(100% - 24px)}.bogi{display:inline-block;color:#5b6275;font-size:13.5px;line-height:1.7}.how-steps{text-align:left}
+  @media(max-width:900px){.brand strong{white-space:normal;line-height:1.25}}
+  @media(max-width:700px){.figscroll{overflow-x:auto;margin:8px 0}.figscroll img{width:680px!important;max-width:none!important;margin:0!important}.figscroll::after{content:"그림을 옆으로 밀어 보세요";display:block;position:sticky;left:0;width:max-content;font-size:12.5px;color:#5b6275}}
+  @media(max-width:900px){html{scroll-padding:12px 0 104px}.topbar{position:static}aside{max-height:none;overflow:visible}}
+  @media(max-width:600px){.tscroll>table{width:100%}.tscroll td,.tscroll th{white-space:normal;padding:7px 4px;word-break:keep-all}.tscroll td.l{min-width:110px}.tscroll td input[type=text],.tscroll td input[type=number]{width:100%;min-width:40px;padding:7px 2px}.tscroll td select{max-width:100%;padding:8px 2px}.tscroll tr>:first-child{position:sticky;left:0;background:#f6f7fb;z-index:1}.selfchk,.selfchk tbody,.selfchk tr,.selfchk td,.selfchk th{display:block;width:auto!important}.selfchk th:last-child{display:none}.selfchk td.l{border-bottom:0;padding-bottom:2px;background:#fff!important}.selfchk td label{display:inline-flex;align-items:center;gap:4px;padding:6px 10px;margin:0 4px}.foot .st-txt{min-width:0}}
+  @media print{.topbar,.rail-toggle,aside,.foot,.acts,nav[aria-label="차시 이동"]{display:none!important}.layout{display:block}}
 </style>
 <!-- 넓은 화면 끝 -->
+<script id="katexLoad">(function(){var B=["https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/","https://unpkg.com/katex@0.16.11/dist/"];function one(p,i,ok){var e=document.createElement("script"),t;e.src=B[i]+p;var nx=function(){clearTimeout(t);if(e.ak)return;e.ak=1;e.remove();if(i+1<B.length)one(p,i+1,ok);};t=setTimeout(nx,6000);e.onerror=nx;e.onload=function(){clearTimeout(t);if(!e.ak){e.ak=1;ok();}};document.head.appendChild(e);}function go(){one("katex.min.js",0,function(){one("contrib/auto-render.min.js",0,function(){mathAll();});});}document.readyState==="loading"?document.addEventListener("DOMContentLoaded",go):go();})();</script>
 </head>
 
 <body>
@@ -260,7 +275,7 @@
     <h2>자주 나오는 단어가 언제나 중요할까?</h2><div class="ref">8차시 복습 · 선수 학습(상대도수) · 교과서 56쪽 생각 열기</div></div>
   <div class="sb">
     <div class="line"><b>[8차시 복습]</b> 단어별 빈도수를 성분으로 하는 벡터는 <input class="blank-in" id="r1" style="width:110px" data-min="3">이다.</div>
-    <div class="line"><b>[선수 학습]</b> 후기 \(3\)개 중 \(2\)개에 나온 단어의 상대도수는 <input class="blank-in" id="r2" style="width:60px" data-min="3">, 그 역수는 <input class="blank-in" id="r3" style="width:60px" data-min="3"> (분수는 2/3처럼)</div>
+    <div class="line"><b>[선수 학습]</b> 후기 \(3\)개 중 \(2\)개에 나온 단어의 상대도수는 <input class="blank-in" id="r2" style="width:60px" data-min="3">, 그 역수는 <input class="blank-in" id="r3" style="width:60px" data-min="3"> (분수는 4/5처럼)</div>
     <div class="acts"><button class="btn p" onclick="chk1()">확인</button></div><div class="fb" id="fb1"></div>
     <div class="fig" style="margin-top:14px">
       <div><img src="assets/lesson09/photo_history.jpg" alt="캐런 스파크 존스 사진" style="max-width:260px;margin:0 auto">
@@ -280,15 +295,17 @@
   <div class="sb">
     <div class="part"><div class="part-h"><span class="part-n">1</span><div><b>빈도수 벡터의 한계</b><small>교과서 56쪽</small></div></div>
       <p style="margin:0 0 8px">“그 드라마를 보는 시간은 정말 <b>지루</b>했어요.” / “그 드라마를 보는 시간은 정말 <b>낭비</b>였어요.”</p>
-      <div class="line">\(2\)번씩 나온 단어: <input class="blank-in" id="d1" style="width:200px" data-min="4"> &nbsp; 평가를 나타내는 단어: <input class="blank-in" id="d2" style="width:100px" data-min="3"></div>
+      <div class="line">\(2\)번씩 나온 단어: <input class="blank-in" id="d1" style="width:200px" data-min="4"></div>
+      <div class="line">평가를 나타내는 단어: <input class="blank-in" id="d2" style="width:100px" data-min="3"></div>
       <div class="acts"><button class="btn p" onclick="chkD()">확인</button></div><div class="fb" id="fbD"></div>
     </div>
     <div class="part"><div class="part-h"><span class="part-n">2</span><div><b>치킨집 배달 애플리케이션 후기</b><small>교과서 57~59쪽 · 문서의 개수 \(n=3\)</small></div></div>
       <div class="fig">
         <div><img src="assets/lesson09/fig_review.jpg" alt="배달 앱의 후기 세 개와 치킨 삽화"></div>
         <div><p style="margin:0 0 6px;font-size:14px">후기 \(A\): 배달도 정말 빨랐고 양은 저한테 살짝 많은 편이었어요. 개인적으로 여기는 프라이드치킨을 추천합니다.<br>후기 \(B\): 배달 빠르고요. 프라이드치킨이 맛있어서 추천합니다.<br>후기 \(C\): 누가 프라이드치킨 먹고 싶다고 할 때마다 추천하는데 양도 많고 맛있습니다.</p>
-          <p style="margin:0;font-size:13.5px">단계 1 TF → 단계 2 DF(단어가 등장하는 문서의 개수)와 \(\dfrac{\mathrm{DF}}{n}\) → 단계 3 \(\mathrm{IDF}=\dfrac{n}{\mathrm{DF}}\) → 단계 4 \(\text{TF-IDF}=\mathrm{TF}\times\mathrm{IDF}\)</p></div>
+          <p style="margin:0;font-size:13.5px;line-height:3">단계 1 TF → 단계 2 DF(단어가 등장하는 문서의 개수)와 \(\dfrac{\mathrm{DF}}{n}\) → 단계 3 \(\mathrm{IDF}=\dfrac{n}{\mathrm{DF}}\) → 단계 4 \(\text{TF-IDF}=\mathrm{TF}\times\mathrm{IDF}\)</p></div>
       </div>
+      <p style="margin:10px 0 4px;font-size:14px">표의 빈칸을 채워 보자. (분수는 5/4처럼 써요.)</p>
       <table class="tt"><tr><th></th><th>프라이드치킨</th><th>추천</th><th>배달</th><th>빠르다</th><th>양</th><th>많다</th><th>맛있다</th></tr>
         <tr><th>\(\mathrm{TF}(A)\)</th><td>\(1\)</td><td>\(1\)</td><td>\(1\)</td><td>\(1\)</td><td>\(1\)</td><td>\(1\)</td><td>\(0\)</td></tr>
         <tr><th>\(\mathrm{TF}(B)\)</th><td>\(1\)</td><td>\(1\)</td><td>\(1\)</td><td>\(1\)</td><td>\(0\)</td><td>\(0\)</td><td>\(1\)</td></tr>
@@ -297,7 +314,7 @@
         <tr><th>\(\dfrac{\mathrm{DF}}{n}\)</th><td>\(1\)</td><td><input class="blank-in" id="q1" style="width:44px"></td><td><input class="blank-in" id="q2" style="width:44px"></td><td><input class="blank-in" id="q3" style="width:44px"></td><td><input class="blank-in" id="q4" style="width:44px"></td><td><input class="blank-in" id="q5" style="width:44px"></td><td><input class="blank-in" id="q6" style="width:44px"></td></tr>
         <tr><th>\(\mathrm{IDF}\)</th><td>\(1\)</td><td>\(1\)</td><td><input class="blank-in" id="g1" style="width:44px" data-min="1"></td><td><input class="blank-in" id="g2" style="width:44px" data-min="1"></td><td><input class="blank-in" id="g3" style="width:44px" data-min="1"></td><td><input class="blank-in" id="g4" style="width:44px" data-min="1"></td><td><input class="blank-in" id="g5" style="width:44px" data-min="1"></td></tr>
         <tr><th>\(\text{TF-IDF}(A)\)</th><td>\(1\)</td><td><input class="blank-in" id="h1" style="width:44px" data-min="1"></td><td><input class="blank-in" id="h2" style="width:44px" data-min="1"></td><td><input class="blank-in" id="h3" style="width:44px" data-min="1"></td><td><input class="blank-in" id="h4" style="width:44px" data-min="1"></td><td><input class="blank-in" id="h5" style="width:44px" data-min="1"></td><td><input class="blank-in" id="h6" style="width:44px" data-min="1"></td></tr></table>
-      <div class="line">후기 \(A\)에서 TF-IDF가 큰 단어: <input class="blank-in" id="w1" style="width:200px" data-min="4"> (분수는 3/2처럼)</div>
+      <div class="line">후기 \(A\)에서 TF-IDF가 큰 단어: <input class="blank-in" id="w1" style="width:200px" data-min="4"></div>
       <div class="acts"><button class="btn p" onclick="chkT()">확인</button></div><div class="fb" id="fbT"></div>
     </div>
   </div>
@@ -356,7 +373,7 @@
   <div class="sb">
     <p class="prompt"><span class="tag lv1">기초</span>배운 내용 정리하기</p>
     <div class="line">단어 빈도수 <input class="blank-in" id="e1" style="width:50px" data-min="1">와 역문서 빈도수 <input class="blank-in" id="e2" style="width:50px" data-min="1">를 곱하여 <input class="blank-in" id="e3" style="width:80px" data-min="1">를 구한다. 역문서 빈도수는 문서 빈도수 <input class="blank-in" id="e4" style="width:50px" data-min="1">를 전체 문서의 개수 \(n\)으로 나눈 상대도수의 <input class="blank-in" id="e5" style="width:50px" data-min="1">이다.</div>
-    <p class="prompt"><span class="tag lv2">기본</span>세 문서의 TF에서 IDF와 문서 \(C\)의 TF-IDF를 구하고, \(C\)에서 중요한 단어를 찾으시오. (분수는 3/2처럼)</p>
+    <p class="prompt"><span class="tag lv2">기본</span>세 문서의 TF에서 IDF와 문서 \(C\)의 TF-IDF를 구하고, \(C\)에서 중요한 단어를 찾으시오. (분수는 5/4처럼)</p>
     <table class="tt"><tr><th></th><th>내일</th><th>맑다</th><th>하늘</th><th>화창</th><th>날씨</th><th>예상</th><th>햇볕</th><th>따뜻하다</th></tr>
       <tr><th>\(\mathrm{TF}(A)\)</th><td>\(2\)</td><td>\(1\)</td><td>\(1\)</td><td>\(1\)</td><td>\(1\)</td><td>\(1\)</td><td>\(0\)</td><td>\(0\)</td></tr>
       <tr><th>\(\mathrm{TF}(B)\)</th><td>\(1\)</td><td>\(1\)</td><td>\(1\)</td><td>\(1\)</td><td>\(1\)</td><td>\(1\)</td><td>\(0\)</td><td>\(0\)</td></tr>
@@ -373,7 +390,7 @@
       <tr><td class="l">역문서 빈도수(IDF)와 TF-IDF를 구할 수 있다.</td><td><label><input type="radio" name="sc2" value="3">○</label><label><input type="radio" name="sc2" value="2">△</label><label><input type="radio" name="sc2" value="1">×</label></td></tr>
       <tr><td class="l">TF-IDF로 문서에서 중요한 단어를 찾아 요약할 수 있다.</td><td><label><input type="radio" name="sc3" value="3">○</label><label><input type="radio" name="sc3" value="2">△</label><label><input type="radio" name="sc3" value="1">×</label></td></tr></table>
     <details class="teacher"><summary>🔑 교사용 — 정답과 지도 포인트 (지도서 근거)</summary><div class="ans">
-      <b>정답</b> ① 빈도수 벡터, \(\dfrac{2}{3}\), \(\dfrac{3}{2}\) ② 그, 드라마, 보는, 시간, 정말 / 지루, 낭비 / DF: \(2,\ 2,\ 2,\ 2,\ 2\), \(\dfrac{\mathrm{DF}}{n}\): \(1,\ \dfrac{2}{3},\ \dfrac{2}{3},\ \dfrac{2}{3},\ \dfrac{2}{3},\ \dfrac{2}{3}\), IDF: 모두 \(\dfrac{3}{2}\), TF-IDF\((A)\): \(1,\ \dfrac{3}{2},\ \dfrac{3}{2},\ \dfrac{3}{2},\ \dfrac{3}{2},\ 0\) / 배달, 빠르다, 양, 많다 ③ 높게, 낮게, 상대적 ⑤ TF, IDF, TF-IDF, DF, 역수 / IDF: \(1,\ 1,\ 1,\ \dfrac{3}{2},\ \dfrac{3}{2},\ \dfrac{3}{2},\ 3,\ 3\), TF-IDF\((C)\): \(1,\ 1,\ 1,\ 0,\ 0,\ 0,\ 3,\ 3\) → 햇볕, 따뜻하다 / \(\log 10^{15}=15\), \(\log 1=0\) — 로그를 쓰면 매우 큰 IDF(\(10^{15}\))가 작아져 TF-IDF 계산이 편리하고, 모든 문서에 나오는 단어는 IDF가 \(0\)이어서 TF-IDF도 \(0\)(중요도가 가장 낮음)<br>
+      <div style="line-height:2.8"><b>정답</b> ① 빈도수 벡터, \(\dfrac{2}{3}\), \(\dfrac{3}{2}\) ② 그, 드라마, 보는, 시간, 정말 / 지루, 낭비 / DF: \(2,\ 2,\ 2,\ 2,\ 2\), \(\dfrac{\mathrm{DF}}{n}\): \(1,\ \dfrac{2}{3},\ \dfrac{2}{3},\ \dfrac{2}{3},\ \dfrac{2}{3},\ \dfrac{2}{3}\), IDF: 모두 \(\dfrac{3}{2}\), TF-IDF\((A)\): \(1,\ \dfrac{3}{2},\ \dfrac{3}{2},\ \dfrac{3}{2},\ \dfrac{3}{2},\ 0\) / 배달, 빠르다, 양, 많다 ③ 높게, 낮게, 상대적 ⑤ TF, IDF, TF-IDF, DF, 역수 / IDF: \(1,\ 1,\ 1,\ \dfrac{3}{2},\ \dfrac{3}{2},\ \dfrac{3}{2},\ 3,\ 3\), TF-IDF\((C)\): \(1,\ 1,\ 1,\ 0,\ 0,\ 0,\ 3,\ 3\) → 햇볕, 따뜻하다 / \(\log 10^{15}=15\), \(\log 1=0\) — 로그를 쓰면 매우 큰 IDF(\(10^{15}\))가 작아져 TF-IDF 계산이 편리하고, 모든 문서에 나오는 단어는 IDF가 \(0\)이어서 TF-IDF도 \(0\)(중요도가 가장 낮음)</div>
       <b>지도상의 유의점</b> TF, DF, IDF, TF-IDF를 단계별로 구하게 한다. 『대수』를 이수한 학생은 로그를 이용하여 IDF를 표현할 수 있게 한다. TF-IDF의 크고 작음은 분석 목적에 따라 문서 안에서 상대적인 기준으로 판단함을 안내한다.
     </div></details>
   </div>
@@ -438,7 +455,7 @@ function chkT(){const r=[1,2,3,4,5].every(i=>num('f'+i)===2)&&near(fv('q1'),1)&&
 function chkK(){const ok=radio('k1')==='높게'&&radio('k2')==='낮게'&&radio('k3')==='상대';fb('fbK',ok,ok?'정답! 흔한 단어는 낮게, 특정 문서에만 나오는 단어는 높게 — 기준은 분석 목적에 따라 정해요.':'교과서 59쪽 TF-IDF 설명과 정보 Plus를 보세요.');}
 function chkE(){const ok1=has('e1',/TF/i)&&!has('e1',/IDF/i)&&has('e2',/IDF/i)&&has('e3',/TF-?IDF/i)&&has('e4',/DF/i)&&has('e5',/역수/),
   I=[1,1,1,1.5,1.5,1.5,3,3],J=[1,1,1,0,0,0,3,3],ok2=I.every((v,i)=>near(fv('i'+(i+1)),v))&&J.every((v,i)=>near(fv('j'+(i+1)),v))&&has('e6',/햇볕/)&&has('e6',/따뜻/),ok3=num('e7')===15&&num('e8')===0;
-  fb('fbE',ok1&&ok2&&ok3,(ok1?'기초 ✔ ':'기초: 교과서 64쪽 배운 내용 정리하기. ')+(ok2?'기본 ✔ ':'기본: DF를 먼저 세고 \\(\\mathrm{IDF}=\\dfrac{3}{\\mathrm{DF}}\\). ')+(ok3?'발전 ✔ \\(\\log 10^{15}=15,\\ \\log 1=0\\) — 모든 문서에 나오는 단어의 중요도는 \\(0\\)':'발전: \\(\\dfrac{10^{20}}{10^{5}}=10^{15}\\), \\(\\dfrac{n}{n}=1\\)'));}
+  fb('fbE',ok1&&ok2&&ok3,(ok1?'기초 ✔ ':'기초: 교과서 64쪽 배운 내용 정리하기. ')+(ok2?'기본 ✔ ':'기본: DF를 먼저 세고 \\(\\mathrm{IDF}=\\dfrac{3}{\\mathrm{DF}}\\). ')+(ok3?'발전 ✔ \\(\\log 10^{15}=15,\\ \\log 1=0\\) — 모든 문서에 나오는 단어의 중요도는 \\(0\\)':'발전: \\(\\dfrac{10^{20}}{10^{5}}\\)은 지수끼리 빼고, \\(\\dfrac{n}{n}\\)은 약분한 다음 \\(\\log\\)를 구해요.'));}
 // ── 차시 채점 끝
 function syncBefore(){const b=$('#beforeCopy');if(b)b.textContent=$('#before').value||'(①에서 쓴 내 생각이 여기에 보여요)';}
 $('#before').addEventListener('input',syncBefore);
@@ -513,7 +530,14 @@ try{if(localStorage.getItem('aimath_rail_off')==='1')toggleRail(true);}catch(e){
         c.replaceWith(sp);
       }
     }
-    cl.querySelectorAll('.ak-split, .ak-b, .ak-bar, .ak-top, .ak-btn, details, .model, .acts, .fb, button, script, style, img, canvas, video, iframe, .links, .cvbar, .fq, .cap, .kicker .time').forEach(function (e) { e.remove(); });
+    ['gOne', 'gFree', 'g6', 'g8'].forEach(function (id) {      // 눌러서 칠한 격자는 표로 바꾸어 넣는다
+      var g = sc.querySelector('#' + id), h = cl.querySelector('#' + id); if (!g || !h) return;
+      var bs = g.querySelectorAll('b'), c = { gOne: 0, gFree: 0, g6: 6, g8: 8 }[id] || Math.round(Math.sqrt(bs.length)), t = '<table class="gr">';
+      var cols = getComputedStyle(g).gridTemplateColumns.split(' ').length; if (cols > 1) c = cols;
+      for (var i = 0; i < bs.length; i++) { if (i % c === 0) t += '<tr>'; t += '<td style="background:' + getComputedStyle(bs[i]).backgroundColor + ';-webkit-print-color-adjust:exact;print-color-adjust:exact">' + esc(bs[i].textContent) + '</td>'; if (i % c === c - 1) t += '</tr>'; }
+      var d = document.createElement('div'); d.innerHTML = t + '</table>'; h.replaceWith(d);
+    });
+    cl.querySelectorAll('.ak-gate, .ak-split, .ak-b, .ak-bar, .ak-top, .ak-btn, details, .model, .acts, .fb, button, script, style, img, canvas, video, iframe, .links, .cvbar, .fq, .cap, .kicker .time').forEach(function (e) { e.remove(); });
     cl.querySelectorAll('svg').forEach(function (e) { if (!e.closest('.katex')) e.remove(); });
     var kick = cl.querySelector('.kicker'); var h2 = cl.querySelector('h2');
     var head = '<div class="sh2"><b>' + esc(kick ? kick.textContent.trim() : '') + '</b> ' + esc(h2 ? h2.textContent.trim() : '') + '</div>';
@@ -535,7 +559,7 @@ try{if(localStorage.getItem('aimath_rail_off')==='1')toggleRail(true);}catch(e){
       + '.ref,.src{display:none}.ans{display:inline-block;min-width:34px;padding:0 5px;margin:0 2px;border-bottom:1.5px solid #3453d8;color:#1d3fbf;font-weight:700}.ans.empty{border-bottom-color:#b8bfcc}'
       + '.box{border:1px solid #c9d2e3;border-radius:6px;padding:6px 8px;margin:4px 0 8px;white-space:pre-wrap;min-height:24px;color:#1d3fbf}.box.empty{color:#99a}'
       + 'label.nopick{color:#9aa3b5}label.pick{font-weight:700;color:#1d3fbf}table{border-collapse:collapse;margin:4px 0}td,th{border:1px solid #cfd6e4;padding:2px 6px}'
-      + 'p{margin:3px 0}.line{margin:4px 0}.tag,.tb-lab,.part-n{font-weight:700;margin-right:4px}.part-h small{display:none}.foot{color:#667;font-size:11px;margin-top:8px}'
+      + '.gr{border-collapse:collapse}.gr td{width:16px;height:16px;padding:0;border:1px solid #99a;text-align:center;font-size:9px}p{margin:3px 0}.line{margin:4px 0}.tag,.tb-lab,.part-n{font-weight:700;margin-right:4px}.part-h small{display:none}.foot{color:#667;font-size:11px;margin-top:8px}'
       + '@media print{.bar{display:none}body{padding:0}@page{size:A4;margin:12mm}}';
     var html = '<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>' + esc(title) + ' 답안</title>'
       + '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"><style>' + css + '</style></head><body>'
@@ -560,21 +584,22 @@ try{if(localStorage.getItem('aimath_rail_off')==='1')toggleRail(true);}catch(e){
 </script>
 <!-- 자동 저장·답안 내려받기 끝 -->
 <!-- 칸별 채점·교사용 정답 시작 -->
-<script>window.AK={t:1,d:"eyJrIjp7ImU3IjoiMTUiLCJlOCI6IjAiLCJyMiI6IjIvMyIsInIzIjoiMy8yIiwiaDEiOiIxIiwiaDYiOiIwIiwicjprMSI6IuuGkuqyjCIsInI6azIiOiLrgq7qsowiLCJyOmszIjoi7IOB64yAIiwicjEiOiLruYjrj4TsiJgg67Kh7YSwIiwiZDEiOiLqt7gsIOuTnOudvOuniCwg67O064qULCDsi5zqsIQsIOygleunkCIsImQyIjoi7KeA66OoLCDrgq3ruYQiLCJmMSI6IjIiLCJmMiI6IjIiLCJmMyI6IjIiLCJmNCI6IjIiLCJmNSI6IjIiLCJxMSI6IjEiLCJxMiI6IjIvMyIsInEzIjoiMi8zIiwicTQiOiIyLzMiLCJxNSI6IjIvMyIsImcxIjoiMy8yIiwiZzIiOiIzLzIiLCJnMyI6IjMvMiIsImc0IjoiMy8yIiwiZzUiOiIzLzIiLCJoMiI6IjMvMiIsImgzIjoiMy8yIiwiaDQiOiIzLzIiLCJoNSI6IjMvMiIsIncxIjoi67Cw64usLCDruaDrpbTri6QsIOyWkSwg66eO64ukIiwiZTEiOiJURiIsImUyIjoiSURGIiwiZTMiOiJURi1JREYiLCJlNCI6IkRGIiwiZTUiOiLsl63siJgiLCJpMSI6IjEiLCJpMiI6IjEiLCJpMyI6IjEiLCJpNCI6IjMvMiIsImk1IjoiMy8yIiwiaTYiOiIzLzIiLCJpNyI6IjMiLCJpOCI6IjMiLCJqMSI6IjEiLCJqMiI6IjEiLCJqMyI6IjEiLCJqNCI6IjAiLCJqNSI6IjAiLCJqNiI6IjAiLCJqNyI6IjMiLCJqOCI6IjMiLCJlNiI6Iu2Wh+uzlSwg65Sw65y77ZWY64ukIiwicTYiOiIyLzMiLCJlOSI6IuuqqOuToCDrrLjshJzsl5Ag64KY7Jik64qUIOuLqOyWtOydmCDspJHsmpTrj4TripQgMCjqsIDsnqUg64Ku7J2MKSJ9LCJtIjp7ImNoazEiOlsicjIiLCJyMyIsInIxIl0sImNoa0QiOlsiZDEiLCJkMiJdLCJjaGtUIjpbImgxIiwiaDYiLCJmMSIsImYyIiwiZjMiLCJmNCIsImY1IiwicTEiLCJxMiIsInEzIiwicTQiLCJxNSIsImcxIiwiZzIiLCJnMyIsImc0IiwiZzUiLCJoMiIsImgzIiwiaDQiLCJoNSIsIncxIiwicTYiXSwiY2hrSyI6WyJyOmsxIiwicjprMiIsInI6azMiXSwiY2hrRSI6WyJlNyIsImU4IiwiZTEiLCJlMiIsImUzIiwiZTQiLCJlNSIsImkxIiwiaTIiLCJpMyIsImk0IiwiaTUiLCJpNiIsImk3IiwiaTgiLCJqMSIsImoyIiwiajMiLCJqNCIsImo1IiwiajYiLCJqNyIsImo4IiwiZTYiXX0sInMiOnsiZDEiOiJzZXQiLCJkMiI6InNldCIsIncxIjoic2V0IiwiZTYiOiJzZXQifX0="};</script>
+<script>window.AK={t:1,d:"eyJrIjp7ImU3IjoiMTUiLCJlOCI6IjAiLCJyMiI6IjIvMyIsInIzIjoiMy8yIiwiaDEiOiIxIiwiaDYiOiIwIiwicjprMSI6IuuGkuqyjCIsInI6azIiOiLrgq7qsowiLCJyOmszIjoi7IOB64yAIiwicjEiOiLruYjrj4TsiJgg67Kh7YSwIiwiZDEiOiLqt7gsIOuTnOudvOuniCwg67O064qULCDsi5zqsIQsIOygleunkCIsImQyIjoi7KeA66OoLCDrgq3ruYQiLCJmMSI6IjIiLCJmMiI6IjIiLCJmMyI6IjIiLCJmNCI6IjIiLCJmNSI6IjIiLCJxMSI6IjEiLCJxMiI6IjIvMyIsInEzIjoiMi8zIiwicTQiOiIyLzMiLCJxNSI6IjIvMyIsImcxIjoiMy8yIiwiZzIiOiIzLzIiLCJnMyI6IjMvMiIsImc0IjoiMy8yIiwiZzUiOiIzLzIiLCJoMiI6IjMvMiIsImgzIjoiMy8yIiwiaDQiOiIzLzIiLCJoNSI6IjMvMiIsIncxIjoi67Cw64usLCDruaDrpbTri6QsIOyWkSwg66eO64ukIiwiZTEiOiJURiIsImUyIjoiSURGIiwiZTMiOiJURi1JREYiLCJlNCI6IkRGIiwiZTUiOiLsl63siJgiLCJpMSI6IjEiLCJpMiI6IjEiLCJpMyI6IjEiLCJpNCI6IjMvMiIsImk1IjoiMy8yIiwiaTYiOiIzLzIiLCJpNyI6IjMiLCJpOCI6IjMiLCJqMSI6IjEiLCJqMiI6IjEiLCJqMyI6IjEiLCJqNCI6IjAiLCJqNSI6IjAiLCJqNiI6IjAiLCJqNyI6IjMiLCJqOCI6IjMiLCJlNiI6Iu2Wh+uzlSwg65Sw65y77ZWY64ukIiwicTYiOiIyLzMiLCJlOSI6IuuqqOuToCDrrLjshJzsl5Ag64KY7Jik64qUIOuLqOyWtOydmCDspJHsmpTrj4TripQgMCjqsIDsnqUg64Ku7J2MKSJ9LCJtIjp7ImNoazEiOlsicjIiLCJyMyIsInIxIl0sImNoa0QiOlsiZDEiLCJkMiJdLCJjaGtUIjpbImgxIiwiaDYiLCJmMSIsImYyIiwiZjMiLCJmNCIsImY1IiwicTEiLCJxMiIsInEzIiwicTQiLCJxNSIsImcxIiwiZzIiLCJnMyIsImc0IiwiZzUiLCJoMiIsImgzIiwiaDQiLCJoNSIsIncxIiwicTYiXSwiY2hrSyI6WyJyOmsxIiwicjprMiIsInI6azMiXSwiY2hrRSI6WyJlNyIsImU4IiwiZTEiLCJlMiIsImUzIiwiZTQiLCJlNSIsImkxIiwiaTIiLCJpMyIsImk0IiwiaTUiLCJpNiIsImk3IiwiaTgiLCJqMSIsImoyIiwiajMiLCJqNCIsImo1IiwiajYiLCJqNyIsImo4IiwiZTYiXX0sInMiOnsiZDEiOiJzZXQiLCJkMiI6InNldCIsIncxIjoic2V0IiwiZTYiOiJzZXQifSwiciI6eyJyMSI6Iuu5iOuPhOyImOuyoe2EsHzruYjrj4TrsqHthLAiLCJkMSI6WyLqt7giLCLrk5zrnbzrp4giLCLrs7TripR867O064ukfOuztHzrs7giLCLsi5zqsIQiLCLsoJXrp5AiXSwiZDIiOlsi7KeA66OoKD867ZWY64ukfO2VnHztlojslrTsmpR87ZW07JqUfOydtOuLpHzsmIDslrTsmpR87J207JeQ7JqUKT8iLCLrgq3ruYQoPzrtlZjri6R87ZWcfO2WiOyWtOyalHztlbTsmpR87J2064ukfOyYgOyWtOyalHzsnbTsl5DsmpQpPyJdLCJ3MSI6WyLrsLDri6wiLCLruaDrpbTri6R867mg66W4fOu5oOultOqzoHzruaDrpbR867mo65287JqUIiwi7JaRIiwi66eO64ukfOunjuydgHzrp47qs6B866eO7JWE7JqUfOunjuydtCJdLCJlMSI6InRmfOuLqOyWtOu5iOuPhOyImFxcKHRmXFwpIiwiZTIiOiJpZGZ87Jet66y47ISc67mI64+E7IiYXFwoaWRmXFwpIiwiZTMiOiJ0Zi0/aWRmfHRmW8OXKl1pZGZ8aWRmW8OXKl10ZiIsImU0IjoiZGZ866y47ISc67mI64+E7IiYXFwoZGZcXCkiLCJlNSI6IuyXreyImCIsImU2IjpbIu2Wh+uzlXztlofruZt87ZaH67OV7J20Iiwi65Sw65y7KD867ZWY64ukfO2VnHztlojslrTsmpR87ZW07JqUfOydtOuLpHzsmIDslrTsmpR87J207JeQ7JqUKT8iXX19"};</script>
 <script>
 /* 한 칸에 값 하나 + 칸별 채점(학생용) / 누르면 정답(교사용) — 2027-01-01 사용자 요청
    정답표는 _도구/answer_keys.json. add_credits.py가 각 차시 페이지 맨 끝(answer_export.js 뒤)에 넣는다.
+   D.r 칸마다 맞는 답의 범위(answer_rules.json): 글은 전체 일치, '=' 같은 식, '#' 값 목록, '~' 허용 차, 배열은 나눈 칸마다
    D.k 칸 정답(r: 라디오, c: 체크박스, g: 격자) · D.m 확인 함수별 칸 · D.s 나눌 칸 · D.u 순서가 바뀌어도 되는 칸 · D.x 확인 함수가 없는 칸의 정규식 */
 (function () {
   var A = window.AK; if (!A) return;
-  var D = JSON.parse(decodeURIComponent(escape(atob(A.d)))), K = D.k, M = D.m, SP = D.s, X = D.x || {}, T = !!A.t;
+  var D = JSON.parse(decodeURIComponent(escape(atob(A.d)))), K = D.k, M = D.m, SP = D.s, X = D.x || {}, R = D.r || {}, T = !!A.t;
   var $id = function (i) { return document.getElementById(i); };
   var all = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var fire = function (e) { e.dispatchEvent(new Event('input', { bubbles: true })); };
   var math = function (e) { if (typeof mathAll === 'function') mathAll(e); };
 
   /* ── 입력값 읽기: 분수·루트·천 단위 쉼표·특수 기호도 알아듣게 */
-  function clean(s) { return String(s == null ? '' : s).replace(/[−–—]/g, '-').replace(/[’‘`′]/g, "'").replace(/²/g, '^2').replace(/³/g, '^3').replace(/₀/g, '0').replace(/₁/g, '1').replace(/₂/g, '2').replace(/₃/g, '3').replace(/／/g, '/'); }
+  function clean(s) { return String(s == null ? '' : s).replace(/[！-～]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 65248); }).replace(/[①-⑨]/g, function (c) { return c.charCodeAt(0) - 9311; }).replace(/[−–—]/g, '-').replace(/[’‘`′]/g, "'").replace(/²/g, '^2').replace(/³/g, '^3').replace(/₀/g, '0').replace(/₁/g, '1').replace(/₂/g, '2').replace(/₃/g, '3').replace(/／/g, '/'); }
   window.norm = function (s) { return clean(s).replace(/\s/g, ''); };
   function toNum(s) {
     s = clean(s).replace(/\s/g, ''); if (s === '') return null;
@@ -586,6 +611,70 @@ try{if(localStorage.getItem('aimath_rail_off')==='1')toggleRail(true);}catch(e){
     try { var v = Function('return (' + e + ')')(); return typeof v === 'number' ? v : NaN; } catch (x) { return NaN; }
   }
   window.num = function (id) { return toNum($id(id).value); };
+
+  /* ── 식 비교: 문자에 수를 몇 가지 넣어 값이 같으면 같은 식으로 본다 */
+  function calc(src, env) {
+    var t = src.match(/\d+(?:\.\d+)?|\.\d+|[a-zλ]'?|[-+*\/^()√]/g) || [], i = 0, divVar = false;
+    if (t.join('') !== src) return null;
+    function atom() {
+      var x = t[i++], v, vr = false;
+      if (x === '(') { v = sum(); if (t[i++] !== ')') throw 0; }
+      else if (x === '√') { v = atom(); v = { v: v.v < 0 ? -1.7 * Math.sqrt(-v.v) : Math.sqrt(v.v), x: v.x }; }   /* 넣어 본 수에서 근호 안이 음수여도 견줄 수 있게 */
+      else if (/^[\d.]/.test(x || '')) v = { v: +x, x: false };
+      else if (/^[a-zλ]/.test(x || '')) { if (!(x in env)) env[x] = 0.7 + Math.random() * 2; v = { v: env[x], x: true }; }
+      else throw 0;
+      if (t[i] === '^') { i++; var g = 1; if (t[i] === '-') { g = -1; i++; } var e = atom(); v = { v: Math.pow(v.v, g * e.v), x: v.x || e.x }; }
+      return v;
+    }
+    function prod() {
+      var g = 1; while (t[i] === '-' || t[i] === '+') if (t[i++] === '-') g = -g;
+      var a = atom(); a = { v: g * a.v, x: a.x };
+      while (i < t.length && !/^[-+)]$/.test(t[i])) {
+        var o = /^[*\/]$/.test(t[i]) ? t[i++] : '*', s = 1; if (t[i] === '-') { s = -1; i++; }
+        var b = atom(); if (o === '/' && b.x) divVar = true;
+        a = { v: o === '*' ? a.v * b.v * s : a.v / b.v * s, x: a.x || b.x };
+      }
+      return a;
+    }
+    function sum() { var a = prod(); while (t[i] === '+' || t[i] === '-') { var o = t[i++], b = prod(); a = { v: o === '+' ? a.v + b.v : a.v - b.v, x: a.x || b.x }; } return a; }
+    try { var r = sum(); return i === t.length && isFinite(r.v) ? { v: r.v, d: divVar } : null; } catch (e) { return null; }
+  }
+  function expr(s) {
+    return clean(s).replace(/\s/g, '').toLowerCase().replace(/[{[]/g, '(').replace(/[}\]]/g, ')').replace(/[×·∙⋅]/g, '*').replace(/÷/g, '/').replace(/루트|sqrt/g, '√')
+      .replace(/^(?:[a-z]'?\([a-z]?\d*\)|y|[a-z]_?\d)=/, '').replace(/l'\(a\)/g, 'λ');
+  }
+  function sameExpr(a, b) {
+    a = expr(a); b = expr(b);
+    for (var n = 0; n < 4; n++) { var env = {}, y = calc(b, env), ks = Object.keys(env), x = calc(a, env); if (!x || !y || Object.keys(env).length > ks.length || (x.d && !y.d) || Math.abs(x.v - y.v) > 1e-7 * Math.max(1, Math.abs(y.v))) return false; }
+    return true;
+  }
+  /* 수로 답하는 칸: 천 단위 쉼표, 뒤에 붙인 단위(개·회·번·점 …), 분수·소수·%를 알아듣는다 */
+  function numOf(s) {
+    s = clean(s).replace(/\s/g, '').replace(/(\d),(?=\d{3}(?!\d))/g, '$1');
+    s = s.replace(/^(약|총|=|≈)/, '').replace(/(개|회|번|점|배|명|장|행|열|원|톤|차원|가지|도|°|시간|분|초|위|대|일|일\s?차|번째|℃|°\s?[Cc]|[Kk][Bb]|킬로바이트)$/, '');
+    var pc = /%$|퍼센트$/.test(s); s = s.replace(/%$|퍼센트$/, '');
+    if (!s || /[a-zλ]/i.test(s)) return null;
+    var v = calc(expr(s), {}); return v && { v: v.v, pc: pc, s: s };
+  }
+  function near0(a, b) { return Math.abs(a - b) <= 1e-9 * Math.max(1, Math.abs(b)); }
+  function sameNum(x, key) {
+    var a = numOf(x), b = numOf(key); if (!a || !b) return false;
+    if (a.pc && !b.pc && Math.abs(b.v) <= 1) a = { v: a.v / 100, s: a.s, pc: 1 };
+    if (near0(a.v, b.v)) return true;
+    var m = /^-?\d*\.?(\d*)$/.exec(a.s), d = (/\./.test(a.s) ? m && m[1].length : 0) + (a.pc ? 2 : 0);   /* 나누어떨어지지 않는 분수는 바르게 반올림한 소수(둘째 자리 이상)도 맞음 */
+    return !!m && /\//.test(b.s) && !near0(b.v * 1e6, Math.round(b.v * 1e6)) && d >= 2 && Math.abs(b.v) >= 0.095 && Math.abs(a.v - b.v) <= 0.5001 * Math.pow(10, -d);
+  }
+  function word(s) { return clean(s).replace(/[\s.。!?？“”"「」『』~]/g, '').toLowerCase(); }
+  var JOSA = '(?:이|가|을|를|은|는|의|와|과|로|으로|이다|입니다|이에요|예요|임)?';
+  function rule(ru, v, key) {
+    if (ru === '=') return sameExpr(v, key);
+    if (ru[0] === '#') return ru.slice(1).split(',').some(function (x) { var a = numOf(v), b = numOf(x); return a && b && near0(a.pc && Math.abs(b.v) <= 1 ? a.v / 100 : a.v, b.v) && (/\//.test(a.s) === /\//.test(x)); });
+    if (ru[0] === '~') { var a = numOf(v), b = numOf(key); return !!a && !!b && Math.abs(a.v - b.v) <= +ru.slice(1) + 1e-9; }
+    if (ru === '±') { var h = function (x, g) { return clean(x).replace(/\s/g, '').replace(/^x=/i, '').replace(/[\/÷]2a$/i, '/(2a)').replace(/±/g, g); }; return /±/.test(clean(v)) && sameExpr(h(v, '+'), h(key, '+')) && sameExpr(h(v, '-'), h(key, '-')); }
+    var w = word(v), re = new RegExp('^(?:' + ru + ')' + JOSA + '$');
+    return re.test(w) || re.test(w.replace(/\([a-z ]+\)/g, '')) || w === word(key);   /* 픽셀(pixel)처럼 덧붙인 영어는 봐준다 */
+  }
+  var NEG = /않|아니|아닌|없|못/;
 
   /* ── 칸 읽고 쓰기 */
   function raw(e, v) { Object.getOwnPropertyDescriptor(Object.getPrototypeOf(e), 'value').set.call(e, v); }
@@ -621,7 +710,7 @@ try{if(localStorage.getItem('aimath_rail_off')==='1')toggleRail(true);}catch(e){
     if (t === '') return v.split('').filter(function (c) { return !/[\s,]/.test(c); });
     if (t === '×') return v.split(/\s*[×xX*]\s*/).filter(Boolean);
     if (t === '=') return v.split(/\s*=\s*/).filter(Boolean);
-    return v.split(/[,，、·\s]+/).filter(Boolean);
+    return v.split(t === 'set' ? /[,，、·\s]+|(?:이거나|또는)\s*/ : /[,，、·\s]+/).filter(Boolean);
   }
   function splitOne(k) {
     var src = $id(k), sep = SP[k], isSet = sep === 'set', ans = toks(k, K[k]), box = document.createElement('span'), cells = [];
@@ -643,11 +732,11 @@ try{if(localStorage.getItem('aimath_rail_off')==='1')toggleRail(true);}catch(e){
       if (i && !isSet && /[×=,]/.test(sep)) { var s = document.createElement('span'); s.className = 'ak-sep'; s.textContent = sep.trim(); box.appendChild(s); }
       cells.push(c); box.appendChild(c);
       c.addEventListener('input', function () {
-        var t = toks(k, c.value), i = cells.indexOf(c), more = sep === '' ? c.value.length > 1 : /[,，、·\s×=]\s*\S/.test(c.value.trim());
+        if (sep === '' && /[,，、·]/.test(c.value)) c.value = c.value.replace(/[,，、·]/g, ''); var t = toks(k, c.value), i = cells.indexOf(c), more = sep === '' ? c.value.length > 1 : /[,，、·\s×=]\s*\S/.test(c.value.trim());
         if (more) {                                  /* 여러 값을 한꺼번에 쓰거나 붙여 넣으면 다음 칸으로 나눠 담는다 */
           t.forEach(function (x, j) { if (isSet && i + j >= cells.length) addCell(); if (cells[i + j]) cells[i + j].value = x; });
           var nx = cells[Math.min(cells.length - 1, i + t.length - 1)]; nx.focus();
-        } else if (sep !== '' && /[,，、\s]$/.test(c.value)) { c.value = c.value.replace(/[,，、\s]+$/, ''); if (c.value && cells[i + 1]) cells[i + 1].focus(); }
+        } else if (sep !== '' && /[,，、\s]$/.test(c.value)) { c.value = c.value.replace(/[,，、\s]+$/, ''); if (c.value && !cells[i + 1] && isSet) addCell(); if (c.value && cells[i + 1]) cells[i + 1].focus(); }
         else if (sep === '' && c.value && cells[i + 1]) { cells[i + 1].focus(); cells[i + 1].select(); }
         grow(); raw(src, pull());
       });
@@ -657,7 +746,7 @@ try{if(localStorage.getItem('aimath_rail_off')==='1')toggleRail(true);}catch(e){
       });
       return c;
     }
-    function grow() { if (isSet) while (cells.length < 3 || cells[cells.length - 1].value.trim()) addCell(); }
+    function grow() { if (isSet) while (cells.length < ans.length) addCell(); }   /* 칸 수 = 답의 수 */
     function push(v) {
       var t = toks(k, v); if (isSet) while (cells.length < t.length) addCell();
       cells.forEach(function (c, i) { c.value = t[i] && t[i] !== '_' ? t[i] : ''; }); grow();
@@ -667,12 +756,13 @@ try{if(localStorage.getItem('aimath_rail_off')==='1')toggleRail(true);}catch(e){
     src.style.display = 'none'; src.tabIndex = -1; src.parentNode.insertBefore(box, src.nextSibling);
     Object.defineProperty(src, 'value', { configurable: true, get: function () { return Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').get.call(src); }, set: function (v) { raw(src, v); push(v); } });
     src.focus = function () { cells[0].focus(); };
-    CELLS[k] = { cells: cells, ans: ans, set: isSet, join: joiner, box: box };
+    CELLS[k] = { cells: cells, ans: ans, set: isSet, any: isSet || sep === '=', join: joiner, box: box };   /* any: 쓰는 차례가 달라도 됨 */
   }
   KEYS.forEach(function (k) {
     var e = el(k);
     if (e.type === 'number') { var v = e.value; e.type = 'text'; e.inputMode = 'decimal'; e.value = v; e.autocomplete = 'off'; }
     if (k in SP) splitOne(k);
+    if (e.dataset && e.dataset.min && e.tagName !== 'TEXTAREA') e.dataset.min = '1';
     if (k.slice(0, 2) === 'g:') GRID0[k] = get(k);   /* 손대지 않은 격자는 빈칸으로 본다 */
   });
 
@@ -684,7 +774,26 @@ try{if(localStorage.getItem('aimath_rail_off')==='1')toggleRail(true);}catch(e){
     try { ORIG[f](); } catch (e) { r = null; }
     window.fb = real; return r;
   }
-  function pass(f, k) { if (k in X) return new RegExp(X[k]).test(norm(get(k))); var r = run(f); return !!(r && r.ok); }
+  /* 칸 하나 판정: 칸별 규칙 → 수 → 자체 채점식 → 그 차시의 확인 함수 */
+  function pass(f, k) {
+    var v = get(k);
+    if (typeof v === 'string' && k[1] !== ':' && el(k).tagName !== 'SELECT' && !(k in SP)) {
+      if (k in R) return rule(R[k], v, K[k]);
+      if (sameNum(v, K[k])) return true;
+      if (word(v) === word(K[k])) return true;
+      if (/[가-힣]/.test(K[k]) && NEG.test(v) && !NEG.test(K[k])) return false;
+      if (numOf(K[k]) && numOf(v)) { raw(el(k), String(numOf(v).s) + (numOf(v).pc && Math.abs(numOf(K[k]).v) <= 1 ? '%' : '')); }
+    }
+    if (k in X) return new RegExp(X[k]).test(norm(v));
+    var r = run(f); return !!(r && r.ok);
+  }
+  function passCell(f, k, j, x) {            /* 나눈 칸 k의 j번째 자리에 x를 쓴 것이 맞는가 */
+    var C = CELLS[k], a = C.ans[j];
+    if (R[k] instanceof Array) return rule(R[k][j], x, a);
+    if (numOf(a)) return sameNum(x, a);
+    if (word(x) === word(a)) return true;
+    var t = C.ans.slice(); t[j] = x; set(k, t.join(C.join)); var ok = pass(f, k); set(k, K[k]); return ok;
+  }
   function fnOf(k) { for (var f in M) if (M[f].indexOf(k) >= 0) return f; return null; }
   /* 나머지 칸은 모두 정답으로 두고 그 칸만 학생 값으로 바꾸어 확인 함수를 돌린다 → 칸마다 맞고 틀림 */
   function grade(f0, keys) {
@@ -698,15 +807,14 @@ try{if(localStorage.getItem('aimath_rail_off')==='1')toggleRail(true);}catch(e){
         var vals = C.cells.map(function (c) { return c.value.trim(); }), used = [], out;
         out = vals.map(function (x, i) {
           if (!x) return 'emp';
-          for (var j = C.set ? 0 : i; j < (C.set ? C.ans.length : i + 1); j++) {
-            if (used.indexOf(j) >= 0) continue;
-            var t = C.ans.slice(); t[j] = x; set(k, t.join(C.join));
-            if (pass(f, k)) { used.push(j); set(k, K[k]); return 'ok'; }
+          for (var j = C.any ? 0 : i; j < (C.any ? C.ans.length : i + 1); j++) {
+            if (used.indexOf(j) >= 0 || j >= C.ans.length) continue;
+            if (passCell(f, k, j, x)) { used.push(j); return 'ok'; }
           }
-          set(k, K[k]); return 'bad';
+          return 'bad';
         });
         var good = out.filter(function (x) { return x === 'ok'; }).length, bad = out.indexOf('bad') >= 0;
-        res[k] = { s: !v ? 'emp' : good === C.ans.length && !bad ? 'ok' : 'bad', cells: out, less: C.set && v && !bad && good < C.ans.length };
+        res[k] = { s: vals.every(function (x) { return !x; }) ? 'emp' : good === C.ans.length && !bad ? 'ok' : bad ? 'bad' : 'part', cells: out };
       } else if (grp) {
         var used2 = [];
         grp.forEach(function (a) {
@@ -732,7 +840,9 @@ try{if(localStorage.getItem('aimath_rail_off')==='1')toggleRail(true);}catch(e){
     unmark(e); if (s === 'more') return;
     e.classList.add('ak-' + s); if (s === 'emp') return;
     var b = document.createElement('span'); b.className = 'ak-b ' + s; b.setAttribute('aria-label', s === 'ok' ? '맞음' : '틀림'); b.innerHTML = '<i>' + (s === 'ok' ? '✓' : '✗') + '</i>';
-    e.parentNode.insertBefore(b, e.nextSibling);
+    var h = e.parentNode, gd = getComputedStyle(h);
+    if (/grid|flex/.test(gd.display)) { if (gd.position === 'static') h.style.position = 'relative'; b.style.cssText = 'position:absolute;left:' + (e.offsetLeft + e.offsetWidth) + 'px;top:' + (e.offsetTop + e.offsetHeight / 2) + 'px'; }   /* 행렬 칸 배치가 흐트러지지 않게 */
+    h.insertBefore(b, e.nextSibling);
   }
   function tgt(k) { var p = k.slice(0, 2), e = p === 'r:' ? document.querySelector('input[name="' + k.slice(2) + '"]:checked') || el(k) : el(k); return p === 'r:' || p === 'c:' ? e.closest('label') || e : e; }
   function wipe(k) {
@@ -746,7 +856,7 @@ try{if(localStorage.getItem('aimath_rail_off')==='1')toggleRail(true);}catch(e){
       if (r.s === 'emp' && k.slice(0, 2) === 'r:') return all('input[name="' + k.slice(2) + '"]').forEach(function (e) { mark(e.closest('label') || e, 'emp'); });
       if (!CELLS[k]) return mark(tgt(k), r.s);
       var need = CELLS[k].ans.length, set = CELLS[k].set;
-      CELLS[k].cells.forEach(function (c, i) { var s = r.cells ? r.cells[i] : c.value.trim() ? r.s : 'emp'; if (set && s === 'emp' && (i >= 1 || r.s === 'ok')) return; if (i < need || c.value.trim()) mark(c, s); });
+      CELLS[k].cells.forEach(function (c, i) { var s = r.cells ? r.cells[i] : c.value.trim() ? r.s : 'emp'; if (i < need || c.value.trim()) mark(c, s); });
     });
   }
   function owner(t) {
@@ -763,6 +873,7 @@ try{if(localStorage.getItem('aimath_rail_off')==='1')toggleRail(true);}catch(e){
   function esc(s) { return String(s).replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); }
   function tex(v) {
     if (/[가-힣㉠-㉻ㄱ-ㅎ]/.test(v) || !window.renderMathInElement) return esc(v);
+    if (/^(TF-IDF|TF|IDF|DF|AND|OR|AI|ML|DL)$/.test(v)) return esc(v);   /* 줄임말은 수식이 아니라 글자로 */
     var s = v.replace(/−/g, '-').replace(/²/g, '^2').replace(/₁/g, '_1').replace(/₂/g, '_2'), i;
     while ((i = s.indexOf('√(')) >= 0) { var d = 0, j = i + 1; for (; j < s.length; j++) { if (s[j] === '(') d++; if (s[j] === ')' && !--d) break; } s = s.slice(0, i) + '\\sqrt{' + s.slice(i + 2, j) + '}' + s.slice(j + 1); }
     s = s.replace(/√(\d+)/g, '\\sqrt{$1}');
@@ -782,13 +893,13 @@ try{if(localStorage.getItem('aimath_rail_off')==='1')toggleRail(true);}catch(e){
     }).join(' <span class="ak-sl">/</span> ');
   }
   function summary(res) {
-    var ks = Object.keys(res), n = 0, ok = 0, emp = 0, less = 0, more = 0;
+    var ks = Object.keys(res), n = 0, ok = 0, emp = 0, more = 0;
     ks.forEach(function (k) {
       var r = res[k], C = CELLS[k];
-      if (C && !C.set) { n += C.ans.length; (r.cells || []).slice(0, C.ans.length).forEach(function (s) { if (s === 'ok') ok++; if (s === 'emp') emp++; }); }
-      else { n++; if (r.s === 'ok') ok++; if (r.s === 'emp') emp++; if (r.less) less++; if (r.s === 'more') more++; }
+      if (C) { n += C.ans.length; (r.cells || []).slice(0, C.ans.length).forEach(function (s) { if (s === 'ok') ok++; if (s === 'emp') emp++; }); }
+      else { n++; if (r.s === 'ok') ok++; if (r.s === 'emp') emp++; if (r.s === 'more') more++; }
     });
-    return { n: n, ok: ok, bad: ks.some(function (k) { return res[k].s === 'bad' && !res[k].cells || (res[k].cells || []).indexOf('bad') >= 0; }), txt: '맞은 칸 ' + ok + ' / ' + n + (emp ? ' · 아직 빈칸 ' + emp + '개' : '') + (less ? ' · 아직 덜 쓴 원소가 있어요' : '') + (more ? ' · 더 고를 것이 있어요' : '') };
+    return { n: n, ok: ok, emp: emp, bad: ks.some(function (k) { return res[k].s === 'bad' && !res[k].cells || (res[k].cells || []).indexOf('bad') >= 0; }), txt: '맞은 칸 ' + ok + ' / ' + n + (emp ? ' · 아직 빈칸 ' + emp + '개' : '') + (more ? ' · 더 고를 것이 있어요' : '') };
   }
   function box(e, res, allOk, keys) {
     var s = summary(res);
@@ -800,10 +911,19 @@ try{if(localStorage.getItem('aimath_rail_off')==='1')toggleRail(true);}catch(e){
     if (typeof window[f] !== 'function') return;
     ORIG[f] = window[f];
     window[f] = function () {
-      var r = run(f), ok = !!(r && r.ok), keys = M[f], res = {};
-      if (ok) keys.forEach(function (k) { res[k] = { s: 'ok' }; }); else res = grade(f, keys);
-      show(res); ORIG[f]();
-      if (r && $id(r.id)) box($id(r.id), res, ok, keys);
+      var keys = M[f], res = grade(f, keys), s = summary(res), ok = s.ok === s.n && !s.bad, mine = {}, r0 = run(f), e0 = r0 && $id(r0.id);
+      show(res);
+      if (!ok && e0 && s.emp) {                      /* 빈칸이 남아 있으면 답이 들어 있는 도움말은 보여 주지 않는다 */
+        e0.className = 'fb bad';
+        e0.innerHTML = s.emp >= s.n ? '<b>먼저 빈칸을 채워 보세요.</b> 노란 칸이 답을 쓸 곳이에요.' : '<div class="ak-sum">' + s.txt + '</div>' + (s.bad ? '✗ 표시가 있는 칸을 고치고 ' : '') + '노란 칸을 모두 채우면 도움말이 나와요.';
+        return;
+      }
+      /* 도움말은 칸별 판정에 맞추어: 맞은 칸은 정답으로, 틀린 칸은 틀린 값으로 두고 그 차시의 확인 함수를 부른다 */
+      keys.forEach(function (k) { mine[k] = get(k); if (k[1] === ':' || el(k).tagName === 'SELECT') return; if (res[k].s === 'ok') set(k, K[k]); });
+      keys.forEach(function (k) { if (k[1] === ':' || el(k).tagName === 'SELECT' || res[k].s !== 'bad') return; var others = {}; keys.forEach(function (j) { others[j] = get(j); if (j !== k) set(j, K[j]); }); var t = run(f); keys.forEach(function (j) { set(j, others[j]); }); if (t && t.ok) set(k, '¤'); });
+      var r = run(f); ORIG[f]();
+      keys.forEach(function (k) { set(k, mine[k]); });
+      if (r && $id(r.id)) { if (!ok) $id(r.id).className = 'fb bad'; box($id(r.id), res, ok, keys); }
     };
   });
 
@@ -827,7 +947,7 @@ try{if(localStorage.getItem('aimath_rail_off')==='1')toggleRail(true);}catch(e){
 
   /* ── 수식 기호 버튼: 답이 수식인 칸을 누르면 바로 아래에 나온다 */
   var bar = document.createElement('div'), cur = null; bar.className = 'ak-bar';
-  bar.innerHTML = '<span>기호</span>' + ['/', '√', '(', ')', '^', '±', '×', '−', "'", '<', '>'].map(function (c) { return '<button type="button">' + esc(c) + '</button>'; }).join('') + '<small>분수 3/2 · 루트 √13 · 제곱 x^2 처럼 써요</small>';
+  bar.innerHTML = '<span>기호</span>' + ['/', '√', '(', ')', '^', '±', '×', '−', "'", '<', '>'].map(function (c) { return '<button type="button" tabindex="-1" aria-label="' + ({ '/': '나누기', '√': '루트', '(': '여는 괄호', ')': '닫는 괄호', '^': '거듭제곱', '±': '플러스마이너스', '×': '곱하기', '−': '빼기', "'": '프라임', '<': '작다', '>': '크다' })[c] + '">' + esc(c) + '</button>'; }).join('') + '<small>분수 5/7 · 루트 √23 · 제곱 x^2 처럼 써요</small>';
   bar.addEventListener('mousedown', function (e) {
     e.preventDefault(); if (e.target.tagName !== 'BUTTON' || !cur) return;
     var a = cur.selectionStart, z = cur.selectionEnd, v = cur.value, c = e.target.textContent; cur.value = v.slice(0, a) + c + v.slice(z); cur.setSelectionRange(a + c.length, a + c.length); fire(cur);
@@ -841,8 +961,9 @@ try{if(localStorage.getItem('aimath_rail_off')==='1')toggleRail(true);}catch(e){
   /* ── 모두 지우기: 지운 뒤 자동 저장이 옛 답을 다시 써넣지 않게 한다 */
   window.clearAll = function () {
     if (!confirm('모든 답안을 지울까요?')) return;
-    FIELDS().forEach(function (e) { if (e.id) e.value = e.tagName === 'SELECT' ? (e.options[0] || {}).value : ''; });
-    all('.stage input[type=radio],.stage input[type=checkbox]').forEach(function (e) { e.checked = false; });
+    FIELDS().forEach(function (e) { if (!e.id) return; if (e.tagName === 'SELECT') { var o = Array.prototype.filter.call(e.options, function (o) { return o.defaultSelected; })[0] || e.options[0]; e.value = (o || {}).value; } else e.value = e.id in K ? '' : e.defaultValue; });
+    try { localStorage.removeItem(GKEY); } catch (e) {}
+    all('.stage input[type=radio],.stage input[type=checkbox]').forEach(function (e) { e.checked = e.type === 'checkbox' && !('c:' + e.id in K) && e.defaultChecked; });
     location.reload();
   };
 
@@ -876,10 +997,81 @@ try{if(localStorage.getItem('aimath_rail_off')==='1')toggleRail(true);}catch(e){
     all('.part').forEach(function (p) { var b = toggler(p, false), h = p.querySelector('.part-h'); if (b && h) { b.classList.add('ak-pb'); h.appendChild(b); } });
     all('article.screen').forEach(function (s) {
       var b = toggler(s, true), sb = s.querySelector('.sb'); if (!b || !sb) return;
-      var w = document.createElement('div'); w.className = 'ak-top'; w.appendChild(b); w.insertAdjacentHTML('beforeend', '<small>빈칸을 누르면 정답이 나오고, 한 번 더 누르면 지워져요. 서술형 칸을 누르면 예시 답안이 열려요.</small>'); sb.insertBefore(w, sb.firstChild);
+      var w = document.createElement('div'); w.className = 'ak-top'; w.appendChild(b); w.insertAdjacentHTML('beforeend', '<small>빈칸을 누르면 정답이 나오고, 한 번 더 누르면 지워져요. ' + (s.querySelector('button[data-need][data-model]') ? '서술형 칸을 누르면 예시 답안이 열려요.' : '') + '</small>'); sb.insertBefore(w, sb.firstChild);
     });
     all('[onclick="saveAll()"]').forEach(function (b) { b.title = '지금 화면에 채운 내용을 답안지로 열어요. 교사용에서는 답이 자동 저장되지 않아요.'; });
   }
+
+  /* ── 눌러서 칠하는 격자: 자동 저장·되살리기, 키보드로 칠하기, 답안지에 그림으로 넣기 */
+  var GKEY = 'aimath_grid_' + location.pathname.replace(/.*\//, ''), GRIDS = all('.stage [id]').filter(function (g) { return /^(gOne|gFree|g6|g8)$/.test(g.id) && g.querySelector('b'); });
+  function gridSave() { if (T) return; var o = {}; GRIDS.forEach(function (g) { o[g.id] = all('b', g).map(function (b) { return b.className; }); }); try { localStorage.setItem(GKEY, JSON.stringify(o)); } catch (e) {} }
+  if (!T) try { var go0 = JSON.parse(localStorage.getItem(GKEY) || '{}'); GRIDS.forEach(function (g) { var bs = all('b', g), o = go0[g.id]; if (!o || o.length !== bs.length) return; bs.forEach(function (b, i) { if (b.className !== o[i]) b.click(); if (b.className !== o[i]) b.className = o[i]; }); }); } catch (e) {}
+  GRIDS.forEach(function (g) {
+    g.setAttribute('role', 'group'); g.setAttribute('aria-label', '눌러서 칠하는 격자');
+    all('b', g).forEach(function (b, i) { b.tabIndex = i ? -1 : 0; b.setAttribute('role', 'button'); b.setAttribute('aria-label', (i + 1) + '번째 칸'); });
+    g.addEventListener('click', function () { setTimeout(gridSave, 0); });
+    g.addEventListener('keydown', function (e) {
+      var bs = all('b', g), i = bs.indexOf(e.target), c = getComputedStyle(g).gridTemplateColumns.split(' ').length, d = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: c, ArrowUp: -c }[e.key]; if (i < 0) return;
+      if (d && bs[i + d]) { e.preventDefault(); e.stopPropagation(); bs[i + d].focus(); } else if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); e.target.click(); }
+    });
+  });
+
+  /* ── 답이 잘리지 않게 칸 너비를 답 길이에 맞춘다 */
+  var cv = document.createElement('canvas').getContext('2d');
+  KEYS.forEach(function (k) {
+    var e = el(k); if (k[1] === ':' || e.tagName !== 'INPUT' || k in SP || /grid/.test(getComputedStyle(e.parentNode).display)) return;
+    cv.font = '700 17px Pretendard,"Malgun Gothic",sans-serif'; e.style.minWidth = Math.min(240, Math.ceil(cv.measureText(String(K[k])).width) + (e.closest('td') ? 14 : 12)) + 'px';
+  });
+
+  /* ── 화면 낭독기용 이름: 표 칸은 줄·열 제목, 줄 속 칸은 바로 앞 글 */
+  function txt(n) { n = n.cloneNode(true); all('.katex-html,annotation,.ak-b,select,script', n).forEach(function (x) { x.remove(); }); return n.textContent.replace(/\s+/g, ' ').trim(); }
+  setTimeout(function () {
+    all('.stage input:not([type=radio]):not([type=checkbox]):not([type=range]),.stage select,.stage textarea').forEach(function (e) {
+      if (e.style.display === 'none' || e.title || e.placeholder && !e.classList.contains('ak-cell') || e.labels && e.labels.length) return;
+      var own = e.getAttribute('aria-label'); if (own && !e.classList.contains('ak-cell')) return;
+      var td = e.closest('td'), name = '', p;
+      if (td) { var tr = td.parentNode, h = tr.closest('table').rows[0].cells[td.cellIndex]; name = (tr.cells[0] !== td ? txt(tr.cells[0]) : '') + ' ' + (h && h !== td ? txt(h) : ''); }
+      if (!name.trim() && e.tagName === 'TEXTAREA') { for (p = e.previousElementSibling; p && !txt(p); p = p.previousElementSibling); name = p ? txt(p) : ''; }
+      if (!name.trim()) { var q = e.closest('.line,p,li,.opt,div'), rg = document.createRange(); rg.setStart(q, 0); rg.setEndBefore(e.closest('.ak-split') || e); var d = document.createElement('div'); d.appendChild(rg.cloneContents()); name = txt(d).slice(-26); }
+      e.setAttribute('aria-label', (name.trim().slice(0, 60) || '답 쓰는 칸') + (own ? ' ' + own : ''));
+    });
+  }, 900);
+  all('.fb').forEach(function (e) { e.setAttribute('role', 'status'); });
+
+  /* ── 예시 답안 단추가 잠긴 까닭을 보여 준다 */
+  if (!T) {
+    var gate0 = window.refreshGates;
+    window.refreshGates = function () {
+      gate0(); all('button[data-need][data-model]').forEach(function (b) {
+        var n = b.nextElementSibling; if (!n || !n.classList.contains('ak-gate')) { n = document.createElement('small'); n.className = 'ak-gate'; b.parentNode.insertBefore(n, b.nextSibling); }
+        var pre = b.dataset.need.split(',').some(function (id) { var e = $id(id); return e.tagName !== 'TEXTAREA' && e.value.trim().length < (+e.dataset.min || 8); });
+        var left = b.dataset.need.split(',').reduce(function (m, id) { var e = $id(id); return Math.max(m, (+e.dataset.min || 8) - e.value.trim().length); }, 0);
+        n.textContent = b.disabled ? (left > 0 ? pre ? '위의 빈칸을 먼저 쓰면 열려요' : '내 생각을 ' + left + '글자 더 쓰면 열려요' : '') : '';
+      });
+    }; refreshGates();
+  }
+
+  /* ── 단계 표시: 형성 평가는 답을 모두 쓴 뒤에만 완료. 휴대폰에서는 새 활동 제목으로 바로 간다 */
+  function full(s) { var ks = unitsIn(s); return ks.length > 0 && ks.every(function (k) { return k.slice(0, 2) === 'c:' ? true : k.slice(0, 2) === 'g:' ? get(k) !== GRID0[k] : k in SP ? CELLS[k].cells.every(function (c) { return c.value.trim(); }) : String(get(k)).trim(); }); }
+  if (typeof stats === 'function') {
+    var stats0 = window.stats, render0 = window.render, scr = all('article.screen');
+    window.stats = function () {
+      stats0();
+      all('#stepNav .st').forEach(function (d) {
+        var s = scr.filter(function (x) { return x.dataset.step === d.dataset.step; }), ok = s.every(function (x) { return x.dataset.need ? isDone(scr.indexOf(x)) : full(x); }), c = d.classList.contains('cur');
+        d.classList.toggle('done', ok); d.tabIndex = 0; d.setAttribute('role', 'button'); c ? d.setAttribute('aria-current', 'step') : d.removeAttribute('aria-current');
+        d.setAttribute('aria-label', d.dataset.step + '단계 ' + (s[0] ? s[0].dataset.stitle : '') + (ok ? ' 완료' : ''));
+      });
+    };
+    window.render = function () {
+      render0(); wide(); var n = document.querySelector('.steps'), c = document.querySelector('.st.cur'); if (n && c) n.scrollLeft = c.offsetLeft - n.offsetLeft - 12;
+      if (innerWidth <= 900) { var s = document.querySelector('.screen.cur'); setTimeout(function () { window.scrollTo({ top: s.getBoundingClientRect().top + scrollY - 8 }); }, 0); }
+    };
+    $id('stepNav').addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('st')) { e.preventDefault(); e.target.click(); } });
+  }
+  /* 옆으로 밀어야 하는 표에는 안내를 붙인다 */
+  function wide() { all('.screen.cur .tscroll').forEach(function (w) { w.classList.toggle('ak-wide', w.scrollWidth > w.clientWidth + 6); }); }
+  window.addEventListener('resize', wide); window.addEventListener('load', wide); setTimeout(function () { if (window.stats) { stats(); } wide(); }, 600);
 
   var st = document.createElement('style');
   st.textContent = '.ak-split{display:inline-flex;flex-wrap:wrap;gap:3px;align-items:center;vertical-align:middle;max-width:100%}'
@@ -889,6 +1081,7 @@ try{if(localStorage.getItem('aimath_rail_off')==='1')toggleRail(true);}catch(e){
     + '.ak-b{display:inline-block;width:0;height:0;position:relative;vertical-align:middle}.ak-b i{position:absolute;left:-10px;top:-22px;width:15px;height:15px;border-radius:50%;font:700 10px/15px sans-serif;text-align:center;color:#fff;pointer-events:none;z-index:2}.ak-b.ok i{background:#178a50}.ak-b.bad i{background:#d33}'
     + 'input.ak-ok,select.ak-ok{border-color:#178a50!important;background:#eaf8f0!important}input.ak-bad,select.ak-bad{border-color:#d33!important;background:#fdeeee!important}input.ak-emp,select.ak-emp{border-color:#e6a100!important;background:#fff8e1!important}'
     + 'label.ak-ok{outline:2px solid #178a50;border-radius:8px}label.ak-bad{outline:2px solid #d33;border-radius:8px}label.ak-emp,label.ak-more{outline:2px dashed #e6a100;border-radius:8px}div.ak-ok{outline:3px solid #178a50}div.ak-bad{outline:3px solid #d33}div.ak-emp{outline:3px dashed #e6a100}'
+    + '.ak-gate{color:#5b6275;font-size:12.5px}.ak-wide::before{content:"표를 옆으로 밀어 보세요 →";position:sticky;left:0;display:block;width:max-content;font-size:12.5px;font-weight:700;color:#3453d8;padding:2px 2px 4px}.st:focus-visible,[role=group] b:focus-visible{outline:3px solid #3453d8;outline-offset:1px}'
     + '.ak-sum{font-weight:700;margin-bottom:4px}.ak-sum small{font-weight:400}.ak-ans{margin-top:6px;padding-top:6px;border-top:1px dashed currentColor;line-height:2}.ak-sl{opacity:.45;margin:0 3px}'
     + '.ak-bar{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:6px 0;padding:6px 8px;border-radius:10px;background:#f3f6ff;border:1px solid #cfd9f7;font-size:13px}.ak-bar button{min-width:32px;height:32px;border:1px solid #c3cdea;border-radius:7px;background:#fff;font:700 15px sans-serif;cursor:pointer}.ak-bar small{color:#556}'
     + '.ak-top{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:0 0 14px;padding:8px 12px;border-radius:10px;background:#fff6ec;border:1px solid #ffd9ad}.ak-top small{color:#8a5a1c}.ak-pb{margin-left:auto;padding:5px 12px!important;flex:none}input.ak-t,select.ak-t,.ak-split .ak-cell.ak-t{color:#c02626!important;font-weight:700}';

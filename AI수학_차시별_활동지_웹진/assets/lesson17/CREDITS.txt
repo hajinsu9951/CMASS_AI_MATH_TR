@@ -1,7 +1,7 @@
 17차시 이미지 출처
 - photo_history.jpg: Sergei Prokudin-Gorskii, Alim Khan(1911) — 세 장의 흑백 원판(빨강·초록·파랑 필터)과 컬러 합성, 퍼블릭 도메인
   https://commons.wikimedia.org/wiki/File:Rgb-compose-Alim_Khan.jpg
-- fig_overlap.jpg, fig_q5.jpg, fig_part.jpg: 교과서 99쪽 사진 X, Y(base_x.jpg, base_y.jpg)에 αX+(1−α)Y, X∘P+Y∘(J-P)를 실제로 계산해 만든 그림
+- fig_overlap.jpg, fig_q5.jpg, q5_1.jpg, q5_2.jpg, q5_3.jpg, fig_part.jpg: 교과서 99쪽 사진 X, Y(base_x.jpg, base_y.jpg)에 αX+(1−α)Y, X∘P+Y∘(J-P)를 실제로 계산해 만든 그림
 - fig_boki.jpg, fig_q4.jpg, fig_ab.jpg: 교과서 98쪽·101쪽 그림을 matplotlib로 다시 그림
 - qr_colorize.png: Image Colorizer(흑백 사진 컬러 변환) 주소 — 지도서 170쪽 보충 자료
 - base_x.jpg: 씨마스 『인공지능 수학』(2022 개정) 교과서 99쪽 수록 이미지(교과서 PDF에서 추출), 원출처 셔터스톡(교과서 214쪽 사진 자료 출처)

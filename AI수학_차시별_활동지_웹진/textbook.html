@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>교과서 쪽 보기 | 인공지능 수학 차시별 학습 활동지</title>
 <meta name="description" content="씨마스 『인공지능 수학』 교과서의 해당 쪽을 휴대폰·패드·컴퓨터에서 바로 봅니다.">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" media="print" onload="this.media='all'">
 <style>
-  :root{--ink:#16181d;--muted:#7a8194;--line:#e6e8ee;--bg:#eef0f5;--navy:#1c2b5a;--p:#3453d8}
+  :root{--ink:#16181d;--muted:#5b6275;--line:#e6e8ee;--bg:#eef0f5;--navy:#1c2b5a;--p:#3453d8}
   *{box-sizing:border-box}
   body{margin:0;font-family:Pretendard,"Noto Sans KR","Malgun Gothic",sans-serif;color:var(--ink);background:var(--bg)}
   .bar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
@@ -23,7 +23,7 @@
   .page{background:#fff;border-radius:10px;box-shadow:0 10px 30px -16px rgba(20,25,50,.35);overflow:hidden;aspect-ratio:1270/1654;margin:0 0 14px;position:relative;scroll-margin-top:64px}
   .page img{display:block;width:100%;height:auto}
   .page .pn{position:absolute;right:10px;bottom:8px;background:rgba(28,43,90,.8);color:#fff;font-size:12px;font-weight:700;border-radius:8px;padding:3px 8px}
-  .z1 main{max-width:1100px} .z2 main{max-width:1600px} .z0 main{max-width:720px}
+  .z0 main{max-width:720px} .z2 main{max-width:none;width:150%} .z3 main{max-width:none;width:200%} .bar{position:sticky;left:0}
   .note{color:var(--muted);font-size:12.5px;text-align:center;margin-top:12px}
   .note a{color:var(--p)}
   .miss{padding:40px 20px;text-align:center;color:var(--muted)}
@@ -39,7 +39,7 @@
   <div class="pg"><button class="b" id="prev" onclick="go(-1)" aria-label="이전 쪽">‹</button>
     <select id="sel" onchange="show(+this.value,true)" aria-label="쪽 고르기"></select>
     <button class="b" id="next" onclick="go(1)" aria-label="다음 쪽">›</button></div>
-  <div class="pg zoom"><button class="b" onclick="zoom(-1)" aria-label="작게">－</button><button class="b" onclick="zoom(1)" aria-label="크게">＋</button></div>
+  <div class="pg zoom"><button class="b" id="zo" onclick="zoom(-1)" aria-label="작게">－</button><button class="b" id="zi" onclick="zoom(1)" aria-label="크게">＋</button></div>
 </div></div>
 <main>
   <div id="pages"></div>
@@ -62,7 +62,7 @@ function mark(i){if(i<0||i===cur&&document.getElementById('sel').value==P[i])ret
 function show(n,smooth){const i=Math.max(0,P.indexOf(n));const el=document.getElementById('p'+P[i]);if(!el)return;
   load(el);load(el.nextElementSibling);lock=Date.now();mark(i);el.scrollIntoView({behavior:smooth?'smooth':'auto',block:'start'});}
 function go(d){if(P[cur+d]!==undefined)show(P[cur+d],true);}
-function zoom(d){const p=P[cur];z=Math.max(0,Math.min(2,z+d));document.body.className='z'+z;show(p);}
+function zoom(d){const p=P[cur];z=Math.max(0,Math.min(3,z+d));document.body.className='z'+z;zo.disabled=z<=0;zi.disabled=z>=3;show(p);scrollTo({left:(document.documentElement.scrollWidth-innerWidth)/2});}
 // 스크롤 위치로 지금 보는 쪽을 찾음(화면 위에서 1/3 지점에 걸친 쪽)
 let tk=0;window.addEventListener('scroll',()=>{if(tk)return;tk=requestAnimationFrame(()=>{tk=0;if(Date.now()-lock<700)return;
   const y=innerHeight/3;const els=box.children;let lo=0,hi=els.length-1;

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>1차시 인공지능의 개념과 역사 | 인공지능 수학 차시별 학습 활동지</title>
 <meta name="description" content="씨마스 『인공지능 수학』 Ⅰ-1-1 인공지능의 개념(교과서 10~15쪽) 1차시 학습 활동지 — 교과서 삽화와 빈칸으로 핵심 개념 익히기">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" media="print" onload="this.media='all'">
 <style>
   :root{
     --ink:#16181d; --ink2:#3c4150; --muted:#7a8194; --line:#e6e8ee; --line2:#d3d7e0;
@@ -194,6 +194,9 @@
   .home:hover{background:var(--p);transform:translateY(-1px)}
   @media(max-width:600px){.home span{display:none}.home{padding:8px}}
 </style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" media="print" onload="this.media='all'" onerror="this.onerror=null;this.href='https://unpkg.com/katex@0.16.11/dist/katex.min.css'">
+<style>.katex{font-size:1.08em}</style>
+<script>function mathAll(el){if(window.renderMathInElement)renderMathInElement(el||document.body,{delimiters:[{left:"\\(",right:"\\)",display:false},{left:"\\[",right:"\\]",display:true}],throwOnError:false});}</script>
 <!-- 넓은 화면 시작 -->
 <style>
   @media(min-width:1500px){.topbar .in,.layout,.site-foot{max-width:1720px}.links{grid-template-columns:repeat(auto-fill,minmax(max(200px,calc((100% - 48px)/5)),1fr))}}
@@ -204,8 +207,24 @@
   @media(min-width:1900px){body{zoom:1.5}}
   /* 푸는 방법·활동 순서 안내(2027-01-01) */
   .howto{background:#f3f6ff;border:1px solid #cfd9f7;border-radius:10px;padding:10px 14px;margin:8px 0;font-size:14.5px;line-height:1.75}.how-steps{margin:6px 0 10px;padding-left:22px;font-size:14.5px;line-height:1.7}.how-steps li{margin:3px 0}
+  /* 검토단 지적 반영(2027-01-01): 붙박이 막대, 글자 대비, 휴대폰 표·단추, 낱말 중간 줄바꿈 */
+  :root{--muted:#5b6275}.sh .kicker .time{color:#a83c00}.tag.lv2{background:#b84300}
+  html,body{overflow-x:clip}html{scroll-padding:86px 0 24px}aside{top:86px;max-height:calc(100vh - 98px);overflow-y:auto}
+  th{word-break:keep-all}td input[type=text]{padding-left:4px;padding-right:4px;text-align:center}.qr>*{min-width:0}.foot .nav{flex:none}.foot .btn{white-space:nowrap}
+  .rowline{display:flex;align-items:center;gap:8px;white-space:nowrap;margin:4px 0;max-width:100%}.nb{white-space:nowrap}
+  .model,.ans,.fb{line-height:2}.goalbox b{color:#ffd48a}
+  .tscroll{position:relative}.m2 input.short{width:100%;min-width:0;padding:8px 2px}
+  @media(min-width:1024px){.layout{padding-left:34px}}
+  @media(max-width:1600px){.topbar .tools a.ib[download],.topbar .tools a.ib[href$=".pdf"]{display:none}}
+  .nb .ak-split{max-width:calc(100% - 24px)}.bogi{display:inline-block;color:#5b6275;font-size:13.5px;line-height:1.7}.how-steps{text-align:left}
+  @media(max-width:900px){.brand strong{white-space:normal;line-height:1.25}}
+  @media(max-width:700px){.figscroll{overflow-x:auto;margin:8px 0}.figscroll img{width:680px!important;max-width:none!important;margin:0!important}.figscroll::after{content:"그림을 옆으로 밀어 보세요";display:block;position:sticky;left:0;width:max-content;font-size:12.5px;color:#5b6275}}
+  @media(max-width:900px){html{scroll-padding:12px 0 104px}.topbar{position:static}aside{max-height:none;overflow:visible}}
+  @media(max-width:600px){.tscroll>table{width:100%}.tscroll td,.tscroll th{white-space:normal;padding:7px 4px;word-break:keep-all}.tscroll td.l{min-width:110px}.tscroll td input[type=text],.tscroll td input[type=number]{width:100%;min-width:40px;padding:7px 2px}.tscroll td select{max-width:100%;padding:8px 2px}.tscroll tr>:first-child{position:sticky;left:0;background:#f6f7fb;z-index:1}.selfchk,.selfchk tbody,.selfchk tr,.selfchk td,.selfchk th{display:block;width:auto!important}.selfchk th:last-child{display:none}.selfchk td.l{border-bottom:0;padding-bottom:2px;background:#fff!important}.selfchk td label{display:inline-flex;align-items:center;gap:4px;padding:6px 10px;margin:0 4px}.foot .st-txt{min-width:0}}
+  @media print{.topbar,.rail-toggle,aside,.foot,.acts,nav[aria-label="차시 이동"]{display:none!important}.layout{display:block}}
 </style>
 <!-- 넓은 화면 끝 -->
+<script id="katexLoad">(function(){var B=["https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/","https://unpkg.com/katex@0.16.11/dist/"];function one(p,i,ok){var e=document.createElement("script"),t;e.src=B[i]+p;var nx=function(){clearTimeout(t);if(e.ak)return;e.ak=1;e.remove();if(i+1<B.length)one(p,i+1,ok);};t=setTimeout(nx,6000);e.onerror=nx;e.onload=function(){clearTimeout(t);if(!e.ak){e.ak=1;ok();}};document.head.appendChild(e);}function go(){one("katex.min.js",0,function(){one("contrib/auto-render.min.js",0,function(){mathAll();});});}document.readyState==="loading"?document.addEventListener("DOMContentLoaded",go):go();})();</script>
 </head>
 <body>
 
@@ -228,7 +247,7 @@
   <div class="lesson" onclick="if(!event.target.closest('a'))toggleRail()" style="cursor:pointer" title="누르면 왼쪽 박스를 접습니다">
     <div class="no">Ⅰ. 인공지능과 빅데이터 › 1. 인공지능 › 1. 인공지능의 개념</div>
     <h1>1차시 · 인공지능의 개념과 역사</h1>
-    <p>씨마스 교과서 10~15쪽 · 지도서 Ⅰ-1-1 · 성취기준 [12인수01-01]</p>
+    <p>씨마스 교과서 10~15쪽 · 성취기준 [12인수01-01]</p>
     <div class="goalbox"><b>활동 목표</b> 인공지능의 개념을 이해하고 인공지능의 학습 방식을 수학적으로 해석할 수 있다. <span style="opacity:.75">(교과서 11쪽 학습 목표)</span></div>
     <div class="dl"><a href="../1차시_인공지능의_개념과_역사_학생활동지.pdf" target="_blank">활동지 PDF</a><a href="../1차시_인공지능의_개념과_역사_학생활동지.hwpx" download>한글 HWPX</a></div>
   </div>
@@ -243,8 +262,8 @@
     <h2>알고 있는 내용을 확인해 볼까요</h2><div class="ref">교과서 10쪽 (공통수학2 · 명제) · 11쪽 생각 열기</div></div>
   <div class="sb">
     <p class="prompt"><span class="tb-lab">교과서 10쪽</span>명제의 참, 거짓을 판별하시오.</p>
-    <div class="row">(1) 모든 실수 x에 대하여 x² ≥ 0이다. <label class="opt"><input type="radio" name="q1a" value="T">참</label><label class="opt"><input type="radio" name="q1a" value="F">거짓</label></div>
-    <div class="row">(2) 명제 ‘x가 4의 약수이면 x는 8의 약수이다.’의 역 <label class="opt"><input type="radio" name="q1b" value="T">참</label><label class="opt"><input type="radio" name="q1b" value="F">거짓</label></div>
+    <div class="row"><span>(1) 모든 실수 \(x\)에 대하여 \(x^2\ge 0\)이다.</span> <label class="opt"><input type="radio" name="q1a" value="T">참</label><label class="opt"><input type="radio" name="q1a" value="F">거짓</label></div>
+    <div class="row"><span>(2) 명제 ‘\(x\)가 \(4\)의 약수이면 \(x\)는 \(8\)의 약수이다.’의 역</span> <label class="opt"><input type="radio" name="q1b" value="T">참</label><label class="opt"><input type="radio" name="q1b" value="F">거짓</label></div>
     <div class="acts"><button class="btn p" onclick="chk1()">확인</button></div><div class="fb" id="fb1"></div>
     <div class="fig" style="margin-top:14px">
       <div><img src="assets/lesson01/photo_dartmouth.jpg" alt="다트머스 대학교 다트머스 홀과 존 매카시 사진"><div class="cap">▲ 다트머스 대학교 다트머스 홀 · 존 매카시(1927~2011)<br><span style="font-size:11px">사진 <a href="https://commons.wikimedia.org/wiki/File:Dartmouth_Hall,_Dartmouth_College_-_general_view.JPG" target="_blank" rel="noopener">Daderot</a>(퍼블릭 도메인), <a href="https://commons.wikimedia.org/wiki/File:John_McCarthy_(computer_scientist)_Stanford_2006_(272020300).jpg" target="_blank" rel="noopener">null0</a>(<a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a>) · Wikimedia Commons</span></div></div>
@@ -266,7 +285,7 @@
       <div><img src="assets/lesson01/fig_dml.jpg" alt="데이터에서 모델, 학습으로 이어지는 삽화"><div class="cap">데이터 → 모델 → 학습</div></div>
       <div class="line">인공지능은 인식, 학습, <input class="blank-in" id="w1" data-min="2">, 행동 등 인간의 지적 능력을 컴퓨터가 실행하도록 구현한 기술이다.</div>
     </div>
-    <table><tr><th style="width:90px">요소</th><th>하는 일</th><th style="width:210px">쓰이는 수학</th></tr>
+    <table><tr><th style="width:90px">요소</th><th>하는 일</th><th style="width:210px">쓰이는 수학 <small style="font-weight:400">(한 칸에 하나씩)</small></th></tr>
       <tr><td><b>데이터</b></td><td class="l">학습하고 판단하는 출발점</td><td><input type="text" id="m1" data-min="2" placeholder="?"></td></tr>
       <tr><td><b>모델</b></td><td class="l">현실의 관계를 수학으로 표현</td><td><input type="text" id="m2" data-min="2" placeholder="?"></td></tr>
       <tr><td><b>학습</b></td><td class="l">데이터로 모델을 최적화</td><td><input type="text" id="m3" data-min="2" placeholder="?"></td></tr></table>
@@ -286,26 +305,26 @@
   </div>
     <div class="part"><div class="part-h"><span class="part-n">3</span><div><b>규칙은 누가 만들까? — 프로그램 vs 기계학습</b><small>교과서 13쪽</small></div></div>
     <div class="fig">
-      <div><img src="assets/lesson01/fig_prog_ml.jpg" alt="사람이 규칙을 주는 프로그램과 컴퓨터가 규칙을 찾는 기계학습 삽화"><div class="cap">사람이 규칙을 준다 · 컴퓨터가 규칙을 찾는다</div></div>
-      <div class="line"><b>기존 프로그램</b>은 사람이 제공한 규칙에서 답을 구한다.<br><b>기계학습</b>은 입력과 출력 데이터를 바탕으로 규칙을 스스로 찾아 새로운 자료에 적용한다.<br><span style="color:var(--muted);font-size:13.5px">아래 두 표는 교과서 13쪽의 ‘프로그램 &lt;예시&gt;’와 ‘기계학습 &lt;예시&gt;’입니다.</span></div>
+      <div><img src="assets/lesson01/fig_prog_ml.jpg" alt="규칙을 받아 답을 내는 프로그램과 데이터에서 규칙을 찾는 기계학습을 견준 삽화"><div class="cap">규칙이 주어지는 경우 · 규칙을 찾아내는 경우</div></div>
+      <div class="line"><b>기존 프로그램</b>은 미리 주어진 규칙에서 답을 구한다.<br><b>기계학습</b>은 입력과 출력 데이터를 바탕으로 규칙을 스스로 찾아 새로운 자료에 적용한다.<br><span style="color:var(--muted);font-size:13.5px">아래 두 표는 교과서 13쪽의 ‘프로그램 &lt;예시&gt;’와 ‘기계학습 &lt;예시&gt;’입니다.</span></div>
     </div>
     <div class="rule2">
       <div class="rcard">
         <h4>▲ 프로그램 &lt;예시&gt;</h4>
-        <div class="rsub">규칙 <b>× 2 + 5</b> · 사람이 개발</div>
+        <div class="rsub">규칙 \(\times 2+5\)</div>
         <table><tr><th>입력 변수</th><th>출력 변수</th></tr>
-          <tr><td>2</td><td><input type="number" class="short" id="p1"></td></tr>
-          <tr><td>3</td><td><input type="number" class="short" id="p2"></td></tr>
-          <tr><td>5</td><td><input type="number" class="short" id="p3"></td></tr></table>
+          <tr><td>\(2\)</td><td><input type="number" class="short" id="p1"></td></tr>
+          <tr><td>\(3\)</td><td><input type="number" class="short" id="p2"></td></tr>
+          <tr><td>\(5\)</td><td><input type="number" class="short" id="p3"></td></tr></table>
       </div>
       <div class="rcard ml">
         <h4>▲ 기계학습 &lt;예시&gt;</h4>
-        <div class="rsub">규칙 <b>× <input class="blank-in" id="ma" style="width:46px"> − <input class="blank-in" id="mb" style="width:46px"></b> · 컴퓨터가 찾음</div>
+        <div class="rsub">규칙 <b>\(\times\) <input class="blank-in" id="ma" style="width:46px"> \(-\) <input class="blank-in" id="mb" style="width:46px"></b></div>
         <table><tr><th>입력 변수</th><th>출력 변수</th></tr>
-          <tr><td>2</td><td>5</td></tr>
-          <tr><td>3</td><td>8</td></tr>
-          <tr><td>5</td><td>14</td></tr>
-          <tr><td>7 <small style="color:var(--muted)">(교사 보충)</small></td><td><input type="number" class="short" id="m4"></td></tr></table>
+          <tr><td>\(2\)</td><td>\(5\)</td></tr>
+          <tr><td>\(3\)</td><td>\(8\)</td></tr>
+          <tr><td>\(5\)</td><td>\(14\)</td></tr>
+          <tr><td>\(7\) <small style="color:var(--muted)">(교사 보충)</small></td><td><input type="number" class="short" id="m4"></td></tr></table>
       </div>
     </div>
     <div class="line">기존 프로그램은 <input class="blank-in" id="who1" data-min="1">이 준 규칙으로, 기계학습은 <input class="blank-in" id="who2" data-min="1">가 데이터로 스스로 찾은 규칙으로 판단·예측한다.</div>
@@ -322,8 +341,8 @@
     <div class="part"><div class="part-h"><span class="part-n">1</span><div><b>기계학습의 세 가지 방식</b><small>교과서 14~15쪽 · 확인하기 1</small></div></div>
     <img class="wide" src="assets/lesson01/fig_3types.jpg" alt="지도학습(이름표), 비지도학습(두 집단), 강화 학습(보상) 삽화">
     <div class="three">
-      <div><b>지도학습</b>문제와 <input class="blank-in" id="t1" data-min="2">을 모두 알려 줌<br><small style="color:var(--muted)">정답 달기 = 레이블링</small></div>
-      <div><b>비지도학습</b>정답 없이 데이터에서 스스로 <input class="blank-in" id="t2" data-min="2">을 찾아 묶기</div>
+      <div><b>지도학습</b>문제와 <input class="blank-in" id="t1" data-min="2">을 모두 알려 줌<br><small style="color:var(--muted)">이것을 다는 일 = 레이블링</small></div>
+      <div><b>비지도학습</b>문제만 주어진 데이터에서 스스로 <input class="blank-in" id="t2" data-min="2">을 찾아 묶기</div>
       <div><b>강화 학습</b>행동에 따라 받는 <input class="blank-in" id="t3" data-min="2">으로 최적 행동을 강화</div>
     </div>
     <p class="prompt" style="margin-top:14px"><span class="tb-lab">교과서 15쪽 확인하기 1</span>지도학습, 비지도학습, 강화 학습으로 구분하시오.</p>
@@ -372,11 +391,11 @@
     <table><tr><td class="l">(1) 정답이 제공되지 않은 데이터를 학습하여 스스로 새로운 정보를 찾아내는 학습 방법</td><td style="width:90px"><select id="e2a"><option value="">선택</option><option>ㄱ</option><option>ㄴ</option><option>ㄷ</option></select></td></tr>
       <tr><td class="l">(2) 각 행동에 따라 주어지는 보상을 통해 최적 행동이 점점 강화되도록 진행되는 학습 방법</td><td><select id="e2b"><option value="">선택</option><option>ㄱ</option><option>ㄴ</option><option>ㄷ</option></select></td></tr>
       <tr><td class="l">(3) 입력값과 출력값을 주고 학습시키는 방법</td><td><select id="e2c"><option value="">선택</option><option>ㄱ</option><option>ㄴ</option><option>ㄷ</option></select></td></tr></table>
-    <p class="prompt"><span class="tag lv3">발전</span>훈련 데이터 (1, 5), (2, 8), (3, 11)에서 규칙 y = ax + b를 찾고, x = 20일 때를 예측하시오.</p>
-    <div class="row">a = <input type="number" class="short" id="e3a"> b = <input type="number" class="short" id="e3b"> 예측값 = <input type="number" class="short" id="e3y"></div>
+    <p class="prompt"><span class="tag lv3">발전</span>훈련 데이터 \((1,\ 5),\ (2,\ 8),\ (3,\ 11)\)에서 규칙 \(y=ax+b\)를 찾고, \(x=20\)일 때를 예측하시오.</p>
+    <div class="row"><span class="nb">\(a=\) <input type="number" class="short" id="e3a"></span> <span class="nb">\(b=\) <input type="number" class="short" id="e3b"></span> <span class="nb">예측값 \(=\) <input type="number" class="short" id="e3y"></span></div>
     <div class="acts"><button class="btn p" onclick="chkE()">확인</button></div><div class="fb" id="fbE"></div>
     <table class="selfchk" style="margin-top:14px"><tr><th class="l">자기 점검</th><th style="width:170px">○ / △ / ×</th></tr>
-      <tr><td class="l">인공지능의 뜻과 데이터·모델·학습을 설명할 수 있다.</td><td><label><input type="radio" name="sc1" value="3">○</label><label><input type="radio" name="sc1" value="2">△</label><label><input type="radio" name="sc1" value="1">×</label></td></tr>
+      <tr><td class="l">인공지능의 뜻과 세 가지 핵심 구성 요소를 설명할 수 있다.</td><td><label><input type="radio" name="sc1" value="3">○</label><label><input type="radio" name="sc1" value="2">△</label><label><input type="radio" name="sc1" value="1">×</label></td></tr>
       <tr><td class="l">기존 프로그램과 기계학습의 차이를 ‘규칙’으로 설명할 수 있다.</td><td><label><input type="radio" name="sc2" value="3">○</label><label><input type="radio" name="sc2" value="2">△</label><label><input type="radio" name="sc2" value="1">×</label></td></tr>
       <tr><td class="l">지도·비지도·강화 학습을 구분하고 사례를 들 수 있다.</td><td><label><input type="radio" name="sc3" value="3">○</label><label><input type="radio" name="sc3" value="2">△</label><label><input type="radio" name="sc3" value="1">×</label></td></tr></table>
   </div>
@@ -415,7 +434,7 @@
 
 <script>
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-function fb(id,ok,msg){const e=$('#'+id);e.className='fb '+(ok===true?'ok':ok===false?'bad':'info');e.textContent=msg;}
+function fb(id,ok,msg){const e=$('#'+id);e.className='fb '+(ok===true?'ok':ok===false?'bad':'info');e.textContent=msg;mathAll(e);}
 function radio(n){const r=document.querySelector(`input[name="${n}"]:checked`);return r?r.value:null;}
 function num(id){const v=$('#'+id).value.trim();return v===''?null:Number(v);}
 function norm(s){return (s||'').replace(/\s/g,'');}
@@ -434,14 +453,14 @@ function refreshGates(){$$('button[data-need]').forEach(b=>{const ok=b.dataset.n
 let t;document.addEventListener('input',()=>{refreshGates();clearTimeout(t);t=setTimeout(stats,250);});
 let teacher=false;function toggleTeacher(){teacher=!teacher;$$('.model').forEach(m=>m.classList.toggle('show',teacher));$$('details.teacher').forEach(d=>d.open=teacher);$('#tBtn').classList.toggle('on',teacher);$('#tBtn').textContent=teacher?'🔒 교사용 닫기':'🔑 교사용';}
 const has=(id,re)=>re.test(norm($('#'+id).value));
-function chk1(){const a=radio('q1a'),b=radio('q1b');if(!a||!b)return fb('fb1',null,'두 문항 모두 판별하세요.');const ok=a==='T'&&b==='F';fb('fb1',ok,ok?'정답! (2)의 역 “x가 8의 약수이면 x는 4의 약수이다”는 x=8이 반례예요.':'다시 생각해 보세요. (2)는 역을 먼저 써 보세요.');}
+function chk1(){const a=radio('q1a'),b=radio('q1b');if(!a||!b)return fb('fb1',null,'두 문항 모두 판별하세요.');const ok=a==='T'&&b==='F';fb('fb1',ok,ok?'정답! (2)의 역 “\\(x\\)가 \\(8\\)의 약수이면 \\(x\\)는 \\(4\\)의 약수이다”는 \\(x=8\\)이 반례예요.':'다시 생각해 보세요. (2)는 역을 먼저 써 보세요.');}
 function chk2(){const r=[has('w1',/추론/),has('m1',/^(집합|벡터|행렬)(,(집합|벡터|행렬))*$/),has('m2',/함수/),has('m3',/^(미분|확률)(,(미분|확률))*$/)];fb('fb2',r.every(Boolean),r.every(Boolean)?'정답! 추론 / 집합·벡터·행렬 / 함수 / 미분·확률':'교과서 11쪽을 다시 보세요. 다시 볼 칸: '+['빈칸','데이터','모델','학습'].filter((x,i)=>!r[i]).join(', '));}
 function chk3(){const r=[has('w2',/삼각함수/),has('w3',/행렬/)];fb('fb3',r.every(Boolean),r.every(Boolean)?'정답! 삼각함수, 행렬. 이제 까닭을 써 보세요.':'교과서 12쪽: 목소리는 ○○함수의 합, 사진은 ○○.');}
-function chk4(){const okP=num('p1')===9&&num('p2')===11&&num('p3')===15,okM=num('ma')===3&&num('mb')===1&&num('m4')===20,okW=has('who1',/사람/)&&has('who2',/컴퓨터|기계|인공지능/);fb('fb4',okP&&okM&&okW,(okP?'프로그램 9·11·15 ✔ ':'프로그램: ×2+5를 적용하세요. ')+(okM?'규칙 ×3−1, 7→20 ✔ ':'기계학습: 입력이 1 늘 때 출력은? ')+(okW?'사람·컴퓨터 ✔':'규칙을 만드는 주체를 쓰세요.'));}
+function chk4(){const okP=num('p1')===9&&num('p2')===11&&num('p3')===15,okM=num('ma')===3&&num('mb')===1&&num('m4')===20,okW=has('who1',/사람/)&&has('who2',/컴퓨터|기계|인공지능/);fb('fb4',okP&&okM&&okW,(okP?'프로그램 \\(9,\\ 11,\\ 15\\) ✔ ':'프로그램: 입력에 규칙 \\(\\times 2+5\\)를 적용하세요. ')+(okM?'규칙 \\(\\times 3-1\\), \\(7\\rightarrow 20\\) ✔ ':'기계학습: 입력이 \\(1\\) 늘 때 출력은 얼마씩 늘까요? ')+(okW?'사람·컴퓨터 ✔':'규칙을 만드는 주체를 쓰세요.'));}
 function chk5(){const r=[has('t1',/정답/),has('t2',/패턴|규칙|정보|특성|특징/),has('t3',/보상/)];const v=['c1','c2','c3'].map(i=>$('#'+i).value);const k=['지도학습','비지도학습','강화 학습'];const rc=v.map((x,i)=>x===k[i]);const ok=r.every(Boolean)&&rc.every(Boolean);fb('fb5',ok,ok?'정답! 정답·패턴·보상 / 지도·비지도·강화':(r.every(Boolean)?'':'빈칸: 정답을 알려 주나? 스스로 무엇을 찾나? 무엇을 받나? ')+(rc.every(Boolean)?'':'확인하기 1 다시 볼 문항: '+rc.map((x,i)=>x?null:'('+(i+1)+')').filter(Boolean).join(' ')));if(ok)$('#m5').classList.add('show');}
 function syncBefore(){const b=$('#beforeCopy');if(b)b.textContent=$('#before').value||'(①에서 수업 전 생각을 먼저 써 주세요)';}
 $('#before').addEventListener('input',syncBefore);
-function chkE(){const v1=['e1a','e1b','e1c'].map(i=>norm($('#'+i).value));const ok1=new Set(v1).size===3&&v1.every(x=>['데이터','모델','학습'].includes(x));const ok2=['e2a','e2b','e2c'].map(i=>$('#'+i).value).join('')==='ㄴㄷㄱ';const ok3=num('e3a')===3&&num('e3b')===2&&num('e3y')===62;fb('fbE',ok1&&ok2&&ok3,(ok1?'기초 ✔ ':'기초: 교과서 11쪽. ')+(ok2?'기본 ✔ ':'기본: 정답·보상·입출력을 단서로. ')+(ok3?'발전 ✔':'발전: x가 1 늘 때 y는 3씩 늘어요.'));}
+function chkE(){const v1=['e1a','e1b','e1c'].map(i=>norm($('#'+i).value));const ok1=new Set(v1).size===3&&v1.every(x=>['데이터','모델','학습'].includes(x));const ok2=['e2a','e2b','e2c'].map(i=>$('#'+i).value).join('')==='ㄴㄷㄱ';const ok3=num('e3a')===3&&num('e3b')===2&&num('e3y')===62;fb('fbE',ok1&&ok2&&ok3,(ok1?'기초 ✔ ':'기초: 교과서 11쪽. ')+(ok2?'기본 ✔ ':'기본: 정답·보상·입출력을 단서로. ')+(ok3?'발전 ✔':'발전: \\(x\\)가 \\(1\\) 늘 때 \\(y\\)가 얼마씩 느는지 먼저 살펴보세요.'));}
 const FIELDS=()=>$$('input[type=text],input[type=number],input.blank-in,select,textarea');
 function saveAll(){const o={};FIELDS().forEach(e=>{if(e.id)o[e.id]=e.value;});$$('input[type=radio]:checked').forEach(r=>o['r:'+r.name]=r.value);try{localStorage.setItem('aimath_l01v2',JSON.stringify(o));alert('저장했습니다. 같은 브라우저에서 다시 열면 복원됩니다.');}catch(e){alert('이 환경에서는 브라우저 저장을 사용할 수 없습니다.');}}
 function loadAll(){try{const o=JSON.parse(localStorage.getItem('aimath_l01v2')||'null');if(!o)return;FIELDS().forEach(e=>{if(e.id&&o[e.id]!=null)e.value=o[e.id];});Object.keys(o).filter(k=>k.startsWith('r:')).forEach(k=>{const r=document.querySelector(`input[name="${k.slice(2)}"][value="${o[k]}"]`);if(r)r.checked=true;});}catch(e){}}
@@ -513,7 +532,14 @@ try{if(localStorage.getItem('aimath_rail_off')==='1')toggleRail(true);}catch(e){
         c.replaceWith(sp);
       }
     }
-    cl.querySelectorAll('.ak-split, .ak-b, .ak-bar, .ak-top, .ak-btn, details, .model, .acts, .fb, button, script, style, img, canvas, video, iframe, .links, .cvbar, .fq, .cap, .kicker .time').forEach(function (e) { e.remove(); });
+    ['gOne', 'gFree', 'g6', 'g8'].forEach(function (id) {      // 눌러서 칠한 격자는 표로 바꾸어 넣는다
+      var g = sc.querySelector('#' + id), h = cl.querySelector('#' + id); if (!g || !h) return;
+      var bs = g.querySelectorAll('b'), c = { gOne: 0, gFree: 0, g6: 6, g8: 8 }[id] || Math.round(Math.sqrt(bs.length)), t = '<table class="gr">';
+      var cols = getComputedStyle(g).gridTemplateColumns.split(' ').length; if (cols > 1) c = cols;
+      for (var i = 0; i < bs.length; i++) { if (i % c === 0) t += '<tr>'; t += '<td style="background:' + getComputedStyle(bs[i]).backgroundColor + ';-webkit-print-color-adjust:exact;print-color-adjust:exact">' + esc(bs[i].textContent) + '</td>'; if (i % c === c - 1) t += '</tr>'; }
+      var d = document.createElement('div'); d.innerHTML = t + '</table>'; h.replaceWith(d);
+    });
+    cl.querySelectorAll('.ak-gate, .ak-split, .ak-b, .ak-bar, .ak-top, .ak-btn, details, .model, .acts, .fb, button, script, style, img, canvas, video, iframe, .links, .cvbar, .fq, .cap, .kicker .time').forEach(function (e) { e.remove(); });
     cl.querySelectorAll('svg').forEach(function (e) { if (!e.closest('.katex')) e.remove(); });
     var kick = cl.querySelector('.kicker'); var h2 = cl.querySelector('h2');
     var head = '<div class="sh2"><b>' + esc(kick ? kick.textContent.trim() : '') + '</b> ' + esc(h2 ? h2.textContent.trim() : '') + '</div>';
@@ -535,7 +561,7 @@ try{if(localStorage.getItem('aimath_rail_off')==='1')toggleRail(true);}catch(e){
       + '.ref,.src{display:none}.ans{display:inline-block;min-width:34px;padding:0 5px;margin:0 2px;border-bottom:1.5px solid #3453d8;color:#1d3fbf;font-weight:700}.ans.empty{border-bottom-color:#b8bfcc}'
       + '.box{border:1px solid #c9d2e3;border-radius:6px;padding:6px 8px;margin:4px 0 8px;white-space:pre-wrap;min-height:24px;color:#1d3fbf}.box.empty{color:#99a}'
       + 'label.nopick{color:#9aa3b5}label.pick{font-weight:700;color:#1d3fbf}table{border-collapse:collapse;margin:4px 0}td,th{border:1px solid #cfd6e4;padding:2px 6px}'
-      + 'p{margin:3px 0}.line{margin:4px 0}.tag,.tb-lab,.part-n{font-weight:700;margin-right:4px}.part-h small{display:none}.foot{color:#667;font-size:11px;margin-top:8px}'
+      + '.gr{border-collapse:collapse}.gr td{width:16px;height:16px;padding:0;border:1px solid #99a;text-align:center;font-size:9px}p{margin:3px 0}.line{margin:4px 0}.tag,.tb-lab,.part-n{font-weight:700;margin-right:4px}.part-h small{display:none}.foot{color:#667;font-size:11px;margin-top:8px}'
       + '@media print{.bar{display:none}body{padding:0}@page{size:A4;margin:12mm}}';
     var html = '<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>' + esc(title) + ' 답안</title>'
       + '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"><style>' + css + '</style></head><body>'
@@ -560,21 +586,22 @@ try{if(localStorage.getItem('aimath_rail_off')==='1')toggleRail(true);}catch(e){
 </script>
 <!-- 자동 저장·답안 내려받기 끝 -->
 <!-- 칸별 채점·교사용 정답 시작 -->
-<script>window.AK={t:0,d:"eyJrIjp7InAxIjoiOSIsInAyIjoiMTEiLCJwMyI6IjE1IiwibWEiOiIzIiwibWIiOiIxIiwibTQiOiIyMCIsImUzYSI6IjMiLCJlM2IiOiIyIiwiZTN5IjoiNjIiLCJyOnExYSI6IlQiLCJyOnExYiI6IkYiLCJ3MSI6Iuy2lOuhoCIsIm0xIjoi7KeR7ZWpLCDrsqHthLAsIO2WieugrCIsIm0yIjoi7ZWo7IiYIiwibTMiOiLrr7jrtoQsIO2ZleuloCIsIncyIjoi7IK86rCB7ZWo7IiYIiwidzMiOiLtlonroKwiLCJ3aG8xIjoi7IKs656MIiwid2hvMiI6Iuy7tO2TqO2EsCIsInQxIjoi7KCV64u1IiwidDIiOiLtjKjthLQiLCJ0MyI6IuuztOyDgSIsImMxIjoi7KeA64+E7ZWZ7Iq1IiwiYzIiOiLruYTsp4Drj4TtlZnsirUiLCJjMyI6Iuqwle2ZlCDtlZnsirUiLCJlMWEiOiLrjbDsnbTthLAiLCJlMWIiOiLrqqjrjbgiLCJlMWMiOiLtlZnsirUiLCJlMmEiOiLjhLQiLCJlMmIiOiLjhLciLCJlMmMiOiLjhLEifSwibSI6eyJjaGsxIjpbInI6cTFhIiwicjpxMWIiXSwiY2hrMiI6WyJ3MSIsIm0xIiwibTIiLCJtMyJdLCJjaGszIjpbIncyIiwidzMiXSwiY2hrNCI6WyJwMSIsInAyIiwicDMiLCJtYSIsIm1iIiwibTQiLCJ3aG8xIiwid2hvMiJdLCJjaGs1IjpbInQxIiwidDIiLCJ0MyIsImMxIiwiYzIiLCJjMyJdLCJjaGtFIjpbImUzYSIsImUzYiIsImUzeSIsImUxYSIsImUxYiIsImUxYyIsImUyYSIsImUyYiIsImUyYyJdfSwicyI6eyJtMSI6InNldCIsIm0zIjoic2V0In0sInUiOltbImUxYSIsImUxYiIsImUxYyJdXX0="};</script>
+<script>window.AK={t:0,d:"eyJrIjp7InAxIjoiOSIsInAyIjoiMTEiLCJwMyI6IjE1IiwibWEiOiIzIiwibWIiOiIxIiwibTQiOiIyMCIsImUzYSI6IjMiLCJlM2IiOiIyIiwiZTN5IjoiNjIiLCJyOnExYSI6IlQiLCJyOnExYiI6IkYiLCJ3MSI6Iuy2lOuhoCIsIm0xIjoi7KeR7ZWpLCDrsqHthLAsIO2WieugrCIsIm0yIjoi7ZWo7IiYIiwibTMiOiLrr7jrtoQsIO2ZleuloCIsIncyIjoi7IK86rCB7ZWo7IiYIiwidzMiOiLtlonroKwiLCJ3aG8xIjoi7IKs656MIiwid2hvMiI6Iuy7tO2TqO2EsCIsInQxIjoi7KCV64u1IiwidDIiOiLtjKjthLQiLCJ0MyI6IuuztOyDgSIsImMxIjoi7KeA64+E7ZWZ7Iq1IiwiYzIiOiLruYTsp4Drj4TtlZnsirUiLCJjMyI6Iuqwle2ZlCDtlZnsirUiLCJlMWEiOiLrjbDsnbTthLAiLCJlMWIiOiLrqqjrjbgiLCJlMWMiOiLtlZnsirUiLCJlMmEiOiLjhLQiLCJlMmIiOiLjhLciLCJlMmMiOiLjhLEifSwibSI6eyJjaGsxIjpbInI6cTFhIiwicjpxMWIiXSwiY2hrMiI6WyJ3MSIsIm0xIiwibTIiLCJtMyJdLCJjaGszIjpbIncyIiwidzMiXSwiY2hrNCI6WyJwMSIsInAyIiwicDMiLCJtYSIsIm1iIiwibTQiLCJ3aG8xIiwid2hvMiJdLCJjaGs1IjpbInQxIiwidDIiLCJ0MyIsImMxIiwiYzIiLCJjMyJdLCJjaGtFIjpbImUzYSIsImUzYiIsImUzeSIsImUxYSIsImUxYiIsImUxYyIsImUyYSIsImUyYiIsImUyYyJdfSwicyI6eyJtMSI6InNldCIsIm0zIjoic2V0In0sInUiOltbImUxYSIsImUxYiIsImUxYyJdXSwiciI6eyJ3MSI6Iuy2lOuhoHzstpTrpqwiLCJtMSI6WyLsp5HtlakiLCLrsqHthLAiLCLtlonroKwiXSwibTIiOiLtlajsiJh87IiY7ZWZ7KCB7ZWo7IiYIiwibTMiOlsi66+467aEfOuvuOu2hOuylXzrr7jrtoTqs4TsiJgiLCLtmZXrpaB87ZmV66Wg6rO87Ya16rOEIl0sIncyIjoi7IK86rCB7ZWo7IiYfOyCrOyduO2VqOyImCIsInczIjoi7ZaJ66CsIiwid2hvMSI6IuyCrOuejHzsnbjqsIR86rCc67Cc7J6QfO2UhOuhnOq3uOuemOuouCIsIndobzIiOiLsu7Ttk6jthLB86riw6rOEfOyduOqzteyngOuKpXxhaSIsInQxIjoi7KCV64u1fOuLtXztlbTri7V866CI7J2067iUfOudvOuyqCIsInQyIjoi7Yyo7YS0fOq3nOy5mXzqt5zsuZnshLF87KCV67O0fO2KueyEsXztirnsp5V86rO17Ya17KCQIiwidDMiOiLrs7Tsg4F87IOBIiwiZTFhIjoi642w7J207YSwfOyekOujjCIsImUxYiI6IuuqqOuNuHzrqqjtmJUiLCJlMWMiOiLtlZnsirUifX0="};</script>
 <script>
 /* 한 칸에 값 하나 + 칸별 채점(학생용) / 누르면 정답(교사용) — 2027-01-01 사용자 요청
    정답표는 _도구/answer_keys.json. add_credits.py가 각 차시 페이지 맨 끝(answer_export.js 뒤)에 넣는다.
+   D.r 칸마다 맞는 답의 범위(answer_rules.json): 글은 전체 일치, '=' 같은 식, '#' 값 목록, '~' 허용 차, 배열은 나눈 칸마다
    D.k 칸 정답(r: 라디오, c: 체크박스, g: 격자) · D.m 확인 함수별 칸 · D.s 나눌 칸 · D.u 순서가 바뀌어도 되는 칸 · D.x 확인 함수가 없는 칸의 정규식 */
 (function () {
   var A = window.AK; if (!A) return;
-  var D = JSON.parse(decodeURIComponent(escape(atob(A.d)))), K = D.k, M = D.m, SP = D.s, X = D.x || {}, T = !!A.t;
+  var D = JSON.parse(decodeURIComponent(escape(atob(A.d)))), K = D.k, M = D.m, SP = D.s, X = D.x || {}, R = D.r || {}, T = !!A.t;
   var $id = function (i) { return document.getElementById(i); };
   var all = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var fire = function (e) { e.dispatchEvent(new Event('input', { bubbles: true })); };
   var math = function (e) { if (typeof mathAll === 'function') mathAll(e); };
 
   /* ── 입력값 읽기: 분수·루트·천 단위 쉼표·특수 기호도 알아듣게 */
-  function clean(s) { return String(s == null ? '' : s).replace(/[−–—]/g, '-').replace(/[’‘`′]/g, "'").replace(/²/g, '^2').replace(/³/g, '^3').replace(/₀/g, '0').replace(/₁/g, '1').replace(/₂/g, '2').replace(/₃/g, '3').replace(/／/g, '/'); }
+  function clean(s) { return String(s == null ? '' : s).replace(/[！-～]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 65248); }).replace(/[①-⑨]/g, function (c) { return c.charCodeAt(0) - 9311; }).replace(/[−–—]/g, '-').replace(/[’‘`′]/g, "'").replace(/²/g, '^2').replace(/³/g, '^3').replace(/₀/g, '0').replace(/₁/g, '1').replace(/₂/g, '2').replace(/₃/g, '3').replace(/／/g, '/'); }
   window.norm = function (s) { return clean(s).replace(/\s/g, ''); };
   function toNum(s) {
     s = clean(s).replace(/\s/g, ''); if (s === '') return null;
@@ -586,6 +613,70 @@ try{if(localStorage.getItem('aimath_rail_off')==='1')toggleRail(true);}catch(e){
     try { var v = Function('return (' + e + ')')(); return typeof v === 'number' ? v : NaN; } catch (x) { return NaN; }
   }
   window.num = function (id) { return toNum($id(id).value); };
+
+  /* ── 식 비교: 문자에 수를 몇 가지 넣어 값이 같으면 같은 식으로 본다 */
+  function calc(src, env) {
+    var t = src.match(/\d+(?:\.\d+)?|\.\d+|[a-zλ]'?|[-+*\/^()√]/g) || [], i = 0, divVar = false;
+    if (t.join('') !== src) return null;
+    function atom() {
+      var x = t[i++], v, vr = false;
+      if (x === '(') { v = sum(); if (t[i++] !== ')') throw 0; }
+      else if (x === '√') { v = atom(); v = { v: v.v < 0 ? -1.7 * Math.sqrt(-v.v) : Math.sqrt(v.v), x: v.x }; }   /* 넣어 본 수에서 근호 안이 음수여도 견줄 수 있게 */
+      else if (/^[\d.]/.test(x || '')) v = { v: +x, x: false };
+      else if (/^[a-zλ]/.test(x || '')) { if (!(x in env)) env[x] = 0.7 + Math.random() * 2; v = { v: env[x], x: true }; }
+      else throw 0;
+      if (t[i] === '^') { i++; var g = 1; if (t[i] === '-') { g = -1; i++; } var e = atom(); v = { v: Math.pow(v.v, g * e.v), x: v.x || e.x }; }
+      return v;
+    }
+    function prod() {
+      var g = 1; while (t[i] === '-' || t[i] === '+') if (t[i++] === '-') g = -g;
+      var a = atom(); a = { v: g * a.v, x: a.x };
+      while (i < t.length && !/^[-+)]$/.test(t[i])) {
+        var o = /^[*\/]$/.test(t[i]) ? t[i++] : '*', s = 1; if (t[i] === '-') { s = -1; i++; }
+        var b = atom(); if (o === '/' && b.x) divVar = true;
+        a = { v: o === '*' ? a.v * b.v * s : a.v / b.v * s, x: a.x || b.x };
+      }
+      return a;
+    }
+    function sum() { var a = prod(); while (t[i] === '+' || t[i] === '-') { var o = t[i++], b = prod(); a = { v: o === '+' ? a.v + b.v : a.v - b.v, x: a.x || b.x }; } return a; }
+    try { var r = sum(); return i === t.length && isFinite(r.v) ? { v: r.v, d: divVar } : null; } catch (e) { return null; }
+  }
+  function expr(s) {
+    return clean(s).replace(/\s/g, '').toLowerCase().replace(/[{[]/g, '(').replace(/[}\]]/g, ')').replace(/[×·∙⋅]/g, '*').replace(/÷/g, '/').replace(/루트|sqrt/g, '√')
+      .replace(/^(?:[a-z]'?\([a-z]?\d*\)|y|[a-z]_?\d)=/, '').replace(/l'\(a\)/g, 'λ');
+  }
+  function sameExpr(a, b) {
+    a = expr(a); b = expr(b);
+    for (var n = 0; n < 4; n++) { var env = {}, y = calc(b, env), ks = Object.keys(env), x = calc(a, env); if (!x || !y || Object.keys(env).length > ks.length || (x.d && !y.d) || Math.abs(x.v - y.v) > 1e-7 * Math.max(1, Math.abs(y.v))) return false; }
+    return true;
+  }
+  /* 수로 답하는 칸: 천 단위 쉼표, 뒤에 붙인 단위(개·회·번·점 …), 분수·소수·%를 알아듣는다 */
+  function numOf(s) {
+    s = clean(s).replace(/\s/g, '').replace(/(\d),(?=\d{3}(?!\d))/g, '$1');
+    s = s.replace(/^(약|총|=|≈)/, '').replace(/(개|회|번|점|배|명|장|행|열|원|톤|차원|가지|도|°|시간|분|초|위|대|일|일\s?차|번째|℃|°\s?[Cc]|[Kk][Bb]|킬로바이트)$/, '');
+    var pc = /%$|퍼센트$/.test(s); s = s.replace(/%$|퍼센트$/, '');
+    if (!s || /[a-zλ]/i.test(s)) return null;
+    var v = calc(expr(s), {}); return v && { v: v.v, pc: pc, s: s };
+  }
+  function near0(a, b) { return Math.abs(a - b) <= 1e-9 * Math.max(1, Math.abs(b)); }
+  function sameNum(x, key) {
+    var a = numOf(x), b = numOf(key); if (!a || !b) return false;
+    if (a.pc && !b.pc && Math.abs(b.v) <= 1) a = { v: a.v / 100, s: a.s, pc: 1 };
+    if (near0(a.v, b.v)) return true;
+    var m = /^-?\d*\.?(\d*)$/.exec(a.s), d = (/\./.test(a.s) ? m && m[1].length : 0) + (a.pc ? 2 : 0);   /* 나누어떨어지지 않는 분수는 바르게 반올림한 소수(둘째 자리 이상)도 맞음 */
+    return !!m && /\//.test(b.s) && !near0(b.v * 1e6, Math.round(b.v * 1e6)) && d >= 2 && Math.abs(b.v) >= 0.095 && Math.abs(a.v - b.v) <= 0.5001 * Math.pow(10, -d);
+  }
+  function word(s) { return clean(s).replace(/[\s.。!?？“”"「」『』~]/g, '').toLowerCase(); }
+  var JOSA = '(?:이|가|을|를|은|는|의|와|과|로|으로|이다|입니다|이에요|예요|임)?';
+  function rule(ru, v, key) {
+    if (ru === '=') return sameExpr(v, key);
+    if (ru[0] === '#') return ru.slice(1).split(',').some(function (x) { var a = numOf(v), b = numOf(x); return a && b && near0(a.pc && Math.abs(b.v) <= 1 ? a.v / 100 : a.v, b.v) && (/\//.test(a.s) === /\//.test(x)); });
+    if (ru[0] === '~') { var a = numOf(v), b = numOf(key); return !!a && !!b && Math.abs(a.v - b.v) <= +ru.slice(1) + 1e-9; }
+    if (ru === '±') { var h = function (x, g) { return clean(x).replace(/\s/g, '').replace(/^x=/i, '').replace(/[\/÷]2a$/i, '/(2a)').replace(/±/g, g); }; return /±/.test(clean(v)) && sameExpr(h(v, '+'), h(key, '+')) && sameExpr(h(v, '-'), h(key, '-')); }
+    var w = word(v), re = new RegExp('^(?:' + ru + ')' + JOSA + '$');
+    return re.test(w) || re.test(w.replace(/\([a-z ]+\)/g, '')) || w === word(key);   /* 픽셀(pixel)처럼 덧붙인 영어는 봐준다 */
+  }
+  var NEG = /않|아니|아닌|없|못/;
 
   /* ── 칸 읽고 쓰기 */
   function raw(e, v) { Object.getOwnPropertyDescriptor(Object.getPrototypeOf(e), 'value').set.call(e, v); }
@@ -621,7 +712,7 @@ try{if(localStorage.getItem('aimath_rail_off')==='1')toggleRail(true);}catch(e){
     if (t === '') return v.split('').filter(function (c) { return !/[\s,]/.test(c); });
     if (t === '×') return v.split(/\s*[×xX*]\s*/).filter(Boolean);
     if (t === '=') return v.split(/\s*=\s*/).filter(Boolean);
-    return v.split(/[,，、·\s]+/).filter(Boolean);
+    return v.split(t === 'set' ? /[,，、·\s]+|(?:이거나|또는)\s*/ : /[,，、·\s]+/).filter(Boolean);
   }
   function splitOne(k) {
     var src = $id(k), sep = SP[k], isSet = sep === 'set', ans = toks(k, K[k]), box = document.createElement('span'), cells = [];
@@ -643,11 +734,11 @@ try{if(localStorage.getItem('aimath_rail_off')==='1')toggleRail(true);}catch(e){
       if (i && !isSet && /[×=,]/.test(sep)) { var s = document.createElement('span'); s.className = 'ak-sep'; s.textContent = sep.trim(); box.appendChild(s); }
       cells.push(c); box.appendChild(c);
       c.addEventListener('input', function () {
-        var t = toks(k, c.value), i = cells.indexOf(c), more = sep === '' ? c.value.length > 1 : /[,，、·\s×=]\s*\S/.test(c.value.trim());
+        if (sep === '' && /[,，、·]/.test(c.value)) c.value = c.value.replace(/[,，、·]/g, ''); var t = toks(k, c.value), i = cells.indexOf(c), more = sep === '' ? c.value.length > 1 : /[,，、·\s×=]\s*\S/.test(c.value.trim());
         if (more) {                                  /* 여러 값을 한꺼번에 쓰거나 붙여 넣으면 다음 칸으로 나눠 담는다 */
           t.forEach(function (x, j) { if (isSet && i + j >= cells.length) addCell(); if (cells[i + j]) cells[i + j].value = x; });
           var nx = cells[Math.min(cells.length - 1, i + t.length - 1)]; nx.focus();
-        } else if (sep !== '' && /[,，、\s]$/.test(c.value)) { c.value = c.value.replace(/[,，、\s]+$/, ''); if (c.value && cells[i + 1]) cells[i + 1].focus(); }
+        } else if (sep !== '' && /[,，、\s]$/.test(c.value)) { c.value = c.value.replace(/[,，、\s]+$/, ''); if (c.value && !cells[i + 1] && isSet) addCell(); if (c.value && cells[i + 1]) cells[i + 1].focus(); }
         else if (sep === '' && c.value && cells[i + 1]) { cells[i + 1].focus(); cells[i + 1].select(); }
         grow(); raw(src, pull());
       });
@@ -657,7 +748,7 @@ try{if(localStorage.getItem('aimath_rail_off')==='1')toggleRail(true);}catch(e){
       });
       return c;
     }
-    function grow() { if (isSet) while (cells.length < 3 || cells[cells.length - 1].value.trim()) addCell(); }
+    function grow() { if (isSet) while (cells.length < ans.length) addCell(); }   /* 칸 수 = 답의 수 */
     function push(v) {
       var t = toks(k, v); if (isSet) while (cells.length < t.length) addCell();
       cells.forEach(function (c, i) { c.value = t[i] && t[i] !== '_' ? t[i] : ''; }); grow();
@@ -667,12 +758,13 @@ try{if(localStorage.getItem('aimath_rail_off')==='1')toggleRail(true);}catch(e){
     src.style.display = 'none'; src.tabIndex = -1; src.parentNode.insertBefore(box, src.nextSibling);
     Object.defineProperty(src, 'value', { configurable: true, get: function () { return Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').get.call(src); }, set: function (v) { raw(src, v); push(v); } });
     src.focus = function () { cells[0].focus(); };
-    CELLS[k] = { cells: cells, ans: ans, set: isSet, join: joiner, box: box };
+    CELLS[k] = { cells: cells, ans: ans, set: isSet, any: isSet || sep === '=', join: joiner, box: box };   /* any: 쓰는 차례가 달라도 됨 */
   }
   KEYS.forEach(function (k) {
     var e = el(k);
     if (e.type === 'number') { var v = e.value; e.type = 'text'; e.inputMode = 'decimal'; e.value = v; e.autocomplete = 'off'; }
     if (k in SP) splitOne(k);
+    if (e.dataset && e.dataset.min && e.tagName !== 'TEXTAREA') e.dataset.min = '1';
     if (k.slice(0, 2) === 'g:') GRID0[k] = get(k);   /* 손대지 않은 격자는 빈칸으로 본다 */
   });
 
@@ -684,7 +776,26 @@ try{if(localStorage.getItem('aimath_rail_off')==='1')toggleRail(true);}catch(e){
     try { ORIG[f](); } catch (e) { r = null; }
     window.fb = real; return r;
   }
-  function pass(f, k) { if (k in X) return new RegExp(X[k]).test(norm(get(k))); var r = run(f); return !!(r && r.ok); }
+  /* 칸 하나 판정: 칸별 규칙 → 수 → 자체 채점식 → 그 차시의 확인 함수 */
+  function pass(f, k) {
+    var v = get(k);
+    if (typeof v === 'string' && k[1] !== ':' && el(k).tagName !== 'SELECT' && !(k in SP)) {
+      if (k in R) return rule(R[k], v, K[k]);
+      if (sameNum(v, K[k])) return true;
+      if (word(v) === word(K[k])) return true;
+      if (/[가-힣]/.test(K[k]) && NEG.test(v) && !NEG.test(K[k])) return false;
+      if (numOf(K[k]) && numOf(v)) { raw(el(k), String(numOf(v).s) + (numOf(v).pc && Math.abs(numOf(K[k]).v) <= 1 ? '%' : '')); }
+    }
+    if (k in X) return new RegExp(X[k]).test(norm(v));
+    var r = run(f); return !!(r && r.ok);
+  }
+  function passCell(f, k, j, x) {            /* 나눈 칸 k의 j번째 자리에 x를 쓴 것이 맞는가 */
+    var C = CELLS[k], a = C.ans[j];
+    if (R[k] instanceof Array) return rule(R[k][j], x, a);
+    if (numOf(a)) return sameNum(x, a);
+    if (word(x) === word(a)) return true;
+    var t = C.ans.slice(); t[j] = x; set(k, t.join(C.join)); var ok = pass(f, k); set(k, K[k]); return ok;
+  }
   function fnOf(k) { for (var f in M) if (M[f].indexOf(k) >= 0) return f; return null; }
   /* 나머지 칸은 모두 정답으로 두고 그 칸만 학생 값으로 바꾸어 확인 함수를 돌린다 → 칸마다 맞고 틀림 */
   function grade(f0, keys) {
@@ -698,15 +809,14 @@ try{if(localStorage.getItem('aimath_rail_off')==='1')toggleRail(true);}catch(e){
         var vals = C.cells.map(function (c) { return c.value.trim(); }), used = [], out;
         out = vals.map(function (x, i) {
           if (!x) return 'emp';
-          for (var j = C.set ? 0 : i; j < (C.set ? C.ans.length : i + 1); j++) {
-            if (used.indexOf(j) >= 0) continue;
-            var t = C.ans.slice(); t[j] = x; set(k, t.join(C.join));
-            if (pass(f, k)) { used.push(j); set(k, K[k]); return 'ok'; }
+          for (var j = C.any ? 0 : i; j < (C.any ? C.ans.length : i + 1); j++) {
+            if (used.indexOf(j) >= 0 || j >= C.ans.length) continue;
+            if (passCell(f, k, j, x)) { used.push(j); return 'ok'; }
           }
-          set(k, K[k]); return 'bad';
+          return 'bad';
         });
         var good = out.filter(function (x) { return x === 'ok'; }).length, bad = out.indexOf('bad') >= 0;
-        res[k] = { s: !v ? 'emp' : good === C.ans.length && !bad ? 'ok' : 'bad', cells: out, less: C.set && v && !bad && good < C.ans.length };
+        res[k] = { s: vals.every(function (x) { return !x; }) ? 'emp' : good === C.ans.length && !bad ? 'ok' : bad ? 'bad' : 'part', cells: out };
       } else if (grp) {
         var used2 = [];
         grp.forEach(function (a) {
@@ -732,7 +842,9 @@ try{if(localStorage.getItem('aimath_rail_off')==='1')toggleRail(true);}catch(e){
     unmark(e); if (s === 'more') return;
     e.classList.add('ak-' + s); if (s === 'emp') return;
     var b = document.createElement('span'); b.className = 'ak-b ' + s; b.setAttribute('aria-label', s === 'ok' ? '맞음' : '틀림'); b.innerHTML = '<i>' + (s === 'ok' ? '✓' : '✗') + '</i>';
-    e.parentNode.insertBefore(b, e.nextSibling);
+    var h = e.parentNode, gd = getComputedStyle(h);
+    if (/grid|flex/.test(gd.display)) { if (gd.position === 'static') h.style.position = 'relative'; b.style.cssText = 'position:absolute;left:' + (e.offsetLeft + e.offsetWidth) + 'px;top:' + (e.offsetTop + e.offsetHeight / 2) + 'px'; }   /* 행렬 칸 배치가 흐트러지지 않게 */
+    h.insertBefore(b, e.nextSibling);
   }
   function tgt(k) { var p = k.slice(0, 2), e = p === 'r:' ? document.querySelector('input[name="' + k.slice(2) + '"]:checked') || el(k) : el(k); return p === 'r:' || p === 'c:' ? e.closest('label') || e : e; }
   function wipe(k) {
@@ -746,7 +858,7 @@ try{if(localStorage.getItem('aimath_rail_off')==='1')toggleRail(true);}catch(e){
       if (r.s === 'emp' && k.slice(0, 2) === 'r:') return all('input[name="' + k.slice(2) + '"]').forEach(function (e) { mark(e.closest('label') || e, 'emp'); });
       if (!CELLS[k]) return mark(tgt(k), r.s);
       var need = CELLS[k].ans.length, set = CELLS[k].set;
-      CELLS[k].cells.forEach(function (c, i) { var s = r.cells ? r.cells[i] : c.value.trim() ? r.s : 'emp'; if (set && s === 'emp' && (i >= 1 || r.s === 'ok')) return; if (i < need || c.value.trim()) mark(c, s); });
+      CELLS[k].cells.forEach(function (c, i) { var s = r.cells ? r.cells[i] : c.value.trim() ? r.s : 'emp'; if (i < need || c.value.trim()) mark(c, s); });
     });
   }
   function owner(t) {
@@ -763,6 +875,7 @@ try{if(localStorage.getItem('aimath_rail_off')==='1')toggleRail(true);}catch(e){
   function esc(s) { return String(s).replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); }
   function tex(v) {
     if (/[가-힣㉠-㉻ㄱ-ㅎ]/.test(v) || !window.renderMathInElement) return esc(v);
+    if (/^(TF-IDF|TF|IDF|DF|AND|OR|AI|ML|DL)$/.test(v)) return esc(v);   /* 줄임말은 수식이 아니라 글자로 */
     var s = v.replace(/−/g, '-').replace(/²/g, '^2').replace(/₁/g, '_1').replace(/₂/g, '_2'), i;
     while ((i = s.indexOf('√(')) >= 0) { var d = 0, j = i + 1; for (; j < s.length; j++) { if (s[j] === '(') d++; if (s[j] === ')' && !--d) break; } s = s.slice(0, i) + '\\sqrt{' + s.slice(i + 2, j) + '}' + s.slice(j + 1); }
     s = s.replace(/√(\d+)/g, '\\sqrt{$1}');
@@ -782,13 +895,13 @@ try{if(localStorage.getItem('aimath_rail_off')==='1')toggleRail(true);}catch(e){
     }).join(' <span class="ak-sl">/</span> ');
   }
   function summary(res) {
-    var ks = Object.keys(res), n = 0, ok = 0, emp = 0, less = 0, more = 0;
+    var ks = Object.keys(res), n = 0, ok = 0, emp = 0, more = 0;
     ks.forEach(function (k) {
       var r = res[k], C = CELLS[k];
-      if (C && !C.set) { n += C.ans.length; (r.cells || []).slice(0, C.ans.length).forEach(function (s) { if (s === 'ok') ok++; if (s === 'emp') emp++; }); }
-      else { n++; if (r.s === 'ok') ok++; if (r.s === 'emp') emp++; if (r.less) less++; if (r.s === 'more') more++; }
+      if (C) { n += C.ans.length; (r.cells || []).slice(0, C.ans.length).forEach(function (s) { if (s === 'ok') ok++; if (s === 'emp') emp++; }); }
+      else { n++; if (r.s === 'ok') ok++; if (r.s === 'emp') emp++; if (r.s === 'more') more++; }
     });
-    return { n: n, ok: ok, bad: ks.some(function (k) { return res[k].s === 'bad' && !res[k].cells || (res[k].cells || []).indexOf('bad') >= 0; }), txt: '맞은 칸 ' + ok + ' / ' + n + (emp ? ' · 아직 빈칸 ' + emp + '개' : '') + (less ? ' · 아직 덜 쓴 원소가 있어요' : '') + (more ? ' · 더 고를 것이 있어요' : '') };
+    return { n: n, ok: ok, emp: emp, bad: ks.some(function (k) { return res[k].s === 'bad' && !res[k].cells || (res[k].cells || []).indexOf('bad') >= 0; }), txt: '맞은 칸 ' + ok + ' / ' + n + (emp ? ' · 아직 빈칸 ' + emp + '개' : '') + (more ? ' · 더 고를 것이 있어요' : '') };
   }
   function box(e, res, allOk, keys) {
     var s = summary(res);
@@ -800,10 +913,19 @@ try{if(localStorage.getItem('aimath_rail_off')==='1')toggleRail(true);}catch(e){
     if (typeof window[f] !== 'function') return;
     ORIG[f] = window[f];
     window[f] = function () {
-      var r = run(f), ok = !!(r && r.ok), keys = M[f], res = {};
-      if (ok) keys.forEach(function (k) { res[k] = { s: 'ok' }; }); else res = grade(f, keys);
-      show(res); ORIG[f]();
-      if (r && $id(r.id)) box($id(r.id), res, ok, keys);
+      var keys = M[f], res = grade(f, keys), s = summary(res), ok = s.ok === s.n && !s.bad, mine = {}, r0 = run(f), e0 = r0 && $id(r0.id);
+      show(res);
+      if (!ok && e0 && s.emp) {                      /* 빈칸이 남아 있으면 답이 들어 있는 도움말은 보여 주지 않는다 */
+        e0.className = 'fb bad';
+        e0.innerHTML = s.emp >= s.n ? '<b>먼저 빈칸을 채워 보세요.</b> 노란 칸이 답을 쓸 곳이에요.' : '<div class="ak-sum">' + s.txt + '</div>' + (s.bad ? '✗ 표시가 있는 칸을 고치고 ' : '') + '노란 칸을 모두 채우면 도움말이 나와요.';
+        return;
+      }
+      /* 도움말은 칸별 판정에 맞추어: 맞은 칸은 정답으로, 틀린 칸은 틀린 값으로 두고 그 차시의 확인 함수를 부른다 */
+      keys.forEach(function (k) { mine[k] = get(k); if (k[1] === ':' || el(k).tagName === 'SELECT') return; if (res[k].s === 'ok') set(k, K[k]); });
+      keys.forEach(function (k) { if (k[1] === ':' || el(k).tagName === 'SELECT' || res[k].s !== 'bad') return; var others = {}; keys.forEach(function (j) { others[j] = get(j); if (j !== k) set(j, K[j]); }); var t = run(f); keys.forEach(function (j) { set(j, others[j]); }); if (t && t.ok) set(k, '¤'); });
+      var r = run(f); ORIG[f]();
+      keys.forEach(function (k) { set(k, mine[k]); });
+      if (r && $id(r.id)) { if (!ok) $id(r.id).className = 'fb bad'; box($id(r.id), res, ok, keys); }
     };
   });
 
@@ -827,7 +949,7 @@ try{if(localStorage.getItem('aimath_rail_off')==='1')toggleRail(true);}catch(e){
 
   /* ── 수식 기호 버튼: 답이 수식인 칸을 누르면 바로 아래에 나온다 */
   var bar = document.createElement('div'), cur = null; bar.className = 'ak-bar';
-  bar.innerHTML = '<span>기호</span>' + ['/', '√', '(', ')', '^', '±', '×', '−', "'", '<', '>'].map(function (c) { return '<button type="button">' + esc(c) + '</button>'; }).join('') + '<small>분수 3/2 · 루트 √13 · 제곱 x^2 처럼 써요</small>';
+  bar.innerHTML = '<span>기호</span>' + ['/', '√', '(', ')', '^', '±', '×', '−', "'", '<', '>'].map(function (c) { return '<button type="button" tabindex="-1" aria-label="' + ({ '/': '나누기', '√': '루트', '(': '여는 괄호', ')': '닫는 괄호', '^': '거듭제곱', '±': '플러스마이너스', '×': '곱하기', '−': '빼기', "'": '프라임', '<': '작다', '>': '크다' })[c] + '">' + esc(c) + '</button>'; }).join('') + '<small>분수 5/7 · 루트 √23 · 제곱 x^2 처럼 써요</small>';
   bar.addEventListener('mousedown', function (e) {
     e.preventDefault(); if (e.target.tagName !== 'BUTTON' || !cur) return;
     var a = cur.selectionStart, z = cur.selectionEnd, v = cur.value, c = e.target.textContent; cur.value = v.slice(0, a) + c + v.slice(z); cur.setSelectionRange(a + c.length, a + c.length); fire(cur);
@@ -841,8 +963,9 @@ try{if(localStorage.getItem('aimath_rail_off')==='1')toggleRail(true);}catch(e){
   /* ── 모두 지우기: 지운 뒤 자동 저장이 옛 답을 다시 써넣지 않게 한다 */
   window.clearAll = function () {
     if (!confirm('모든 답안을 지울까요?')) return;
-    FIELDS().forEach(function (e) { if (e.id) e.value = e.tagName === 'SELECT' ? (e.options[0] || {}).value : ''; });
-    all('.stage input[type=radio],.stage input[type=checkbox]').forEach(function (e) { e.checked = false; });
+    FIELDS().forEach(function (e) { if (!e.id) return; if (e.tagName === 'SELECT') { var o = Array.prototype.filter.call(e.options, function (o) { return o.defaultSelected; })[0] || e.options[0]; e.value = (o || {}).value; } else e.value = e.id in K ? '' : e.defaultValue; });
+    try { localStorage.removeItem(GKEY); } catch (e) {}
+    all('.stage input[type=radio],.stage input[type=checkbox]').forEach(function (e) { e.checked = e.type === 'checkbox' && !('c:' + e.id in K) && e.defaultChecked; });
     location.reload();
   };
 
@@ -876,10 +999,81 @@ try{if(localStorage.getItem('aimath_rail_off')==='1')toggleRail(true);}catch(e){
     all('.part').forEach(function (p) { var b = toggler(p, false), h = p.querySelector('.part-h'); if (b && h) { b.classList.add('ak-pb'); h.appendChild(b); } });
     all('article.screen').forEach(function (s) {
       var b = toggler(s, true), sb = s.querySelector('.sb'); if (!b || !sb) return;
-      var w = document.createElement('div'); w.className = 'ak-top'; w.appendChild(b); w.insertAdjacentHTML('beforeend', '<small>빈칸을 누르면 정답이 나오고, 한 번 더 누르면 지워져요. 서술형 칸을 누르면 예시 답안이 열려요.</small>'); sb.insertBefore(w, sb.firstChild);
+      var w = document.createElement('div'); w.className = 'ak-top'; w.appendChild(b); w.insertAdjacentHTML('beforeend', '<small>빈칸을 누르면 정답이 나오고, 한 번 더 누르면 지워져요. ' + (s.querySelector('button[data-need][data-model]') ? '서술형 칸을 누르면 예시 답안이 열려요.' : '') + '</small>'); sb.insertBefore(w, sb.firstChild);
     });
     all('[onclick="saveAll()"]').forEach(function (b) { b.title = '지금 화면에 채운 내용을 답안지로 열어요. 교사용에서는 답이 자동 저장되지 않아요.'; });
   }
+
+  /* ── 눌러서 칠하는 격자: 자동 저장·되살리기, 키보드로 칠하기, 답안지에 그림으로 넣기 */
+  var GKEY = 'aimath_grid_' + location.pathname.replace(/.*\//, ''), GRIDS = all('.stage [id]').filter(function (g) { return /^(gOne|gFree|g6|g8)$/.test(g.id) && g.querySelector('b'); });
+  function gridSave() { if (T) return; var o = {}; GRIDS.forEach(function (g) { o[g.id] = all('b', g).map(function (b) { return b.className; }); }); try { localStorage.setItem(GKEY, JSON.stringify(o)); } catch (e) {} }
+  if (!T) try { var go0 = JSON.parse(localStorage.getItem(GKEY) || '{}'); GRIDS.forEach(function (g) { var bs = all('b', g), o = go0[g.id]; if (!o || o.length !== bs.length) return; bs.forEach(function (b, i) { if (b.className !== o[i]) b.click(); if (b.className !== o[i]) b.className = o[i]; }); }); } catch (e) {}
+  GRIDS.forEach(function (g) {
+    g.setAttribute('role', 'group'); g.setAttribute('aria-label', '눌러서 칠하는 격자');
+    all('b', g).forEach(function (b, i) { b.tabIndex = i ? -1 : 0; b.setAttribute('role', 'button'); b.setAttribute('aria-label', (i + 1) + '번째 칸'); });
+    g.addEventListener('click', function () { setTimeout(gridSave, 0); });
+    g.addEventListener('keydown', function (e) {
+      var bs = all('b', g), i = bs.indexOf(e.target), c = getComputedStyle(g).gridTemplateColumns.split(' ').length, d = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: c, ArrowUp: -c }[e.key]; if (i < 0) return;
+      if (d && bs[i + d]) { e.preventDefault(); e.stopPropagation(); bs[i + d].focus(); } else if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); e.target.click(); }
+    });
+  });
+
+  /* ── 답이 잘리지 않게 칸 너비를 답 길이에 맞춘다 */
+  var cv = document.createElement('canvas').getContext('2d');
+  KEYS.forEach(function (k) {
+    var e = el(k); if (k[1] === ':' || e.tagName !== 'INPUT' || k in SP || /grid/.test(getComputedStyle(e.parentNode).display)) return;
+    cv.font = '700 17px Pretendard,"Malgun Gothic",sans-serif'; e.style.minWidth = Math.min(240, Math.ceil(cv.measureText(String(K[k])).width) + (e.closest('td') ? 14 : 12)) + 'px';
+  });
+
+  /* ── 화면 낭독기용 이름: 표 칸은 줄·열 제목, 줄 속 칸은 바로 앞 글 */
+  function txt(n) { n = n.cloneNode(true); all('.katex-html,annotation,.ak-b,select,script', n).forEach(function (x) { x.remove(); }); return n.textContent.replace(/\s+/g, ' ').trim(); }
+  setTimeout(function () {
+    all('.stage input:not([type=radio]):not([type=checkbox]):not([type=range]),.stage select,.stage textarea').forEach(function (e) {
+      if (e.style.display === 'none' || e.title || e.placeholder && !e.classList.contains('ak-cell') || e.labels && e.labels.length) return;
+      var own = e.getAttribute('aria-label'); if (own && !e.classList.contains('ak-cell')) return;
+      var td = e.closest('td'), name = '', p;
+      if (td) { var tr = td.parentNode, h = tr.closest('table').rows[0].cells[td.cellIndex]; name = (tr.cells[0] !== td ? txt(tr.cells[0]) : '') + ' ' + (h && h !== td ? txt(h) : ''); }
+      if (!name.trim() && e.tagName === 'TEXTAREA') { for (p = e.previousElementSibling; p && !txt(p); p = p.previousElementSibling); name = p ? txt(p) : ''; }
+      if (!name.trim()) { var q = e.closest('.line,p,li,.opt,div'), rg = document.createRange(); rg.setStart(q, 0); rg.setEndBefore(e.closest('.ak-split') || e); var d = document.createElement('div'); d.appendChild(rg.cloneContents()); name = txt(d).slice(-26); }
+      e.setAttribute('aria-label', (name.trim().slice(0, 60) || '답 쓰는 칸') + (own ? ' ' + own : ''));
+    });
+  }, 900);
+  all('.fb').forEach(function (e) { e.setAttribute('role', 'status'); });
+
+  /* ── 예시 답안 단추가 잠긴 까닭을 보여 준다 */
+  if (!T) {
+    var gate0 = window.refreshGates;
+    window.refreshGates = function () {
+      gate0(); all('button[data-need][data-model]').forEach(function (b) {
+        var n = b.nextElementSibling; if (!n || !n.classList.contains('ak-gate')) { n = document.createElement('small'); n.className = 'ak-gate'; b.parentNode.insertBefore(n, b.nextSibling); }
+        var pre = b.dataset.need.split(',').some(function (id) { var e = $id(id); return e.tagName !== 'TEXTAREA' && e.value.trim().length < (+e.dataset.min || 8); });
+        var left = b.dataset.need.split(',').reduce(function (m, id) { var e = $id(id); return Math.max(m, (+e.dataset.min || 8) - e.value.trim().length); }, 0);
+        n.textContent = b.disabled ? (left > 0 ? pre ? '위의 빈칸을 먼저 쓰면 열려요' : '내 생각을 ' + left + '글자 더 쓰면 열려요' : '') : '';
+      });
+    }; refreshGates();
+  }
+
+  /* ── 단계 표시: 형성 평가는 답을 모두 쓴 뒤에만 완료. 휴대폰에서는 새 활동 제목으로 바로 간다 */
+  function full(s) { var ks = unitsIn(s); return ks.length > 0 && ks.every(function (k) { return k.slice(0, 2) === 'c:' ? true : k.slice(0, 2) === 'g:' ? get(k) !== GRID0[k] : k in SP ? CELLS[k].cells.every(function (c) { return c.value.trim(); }) : String(get(k)).trim(); }); }
+  if (typeof stats === 'function') {
+    var stats0 = window.stats, render0 = window.render, scr = all('article.screen');
+    window.stats = function () {
+      stats0();
+      all('#stepNav .st').forEach(function (d) {
+        var s = scr.filter(function (x) { return x.dataset.step === d.dataset.step; }), ok = s.every(function (x) { return x.dataset.need ? isDone(scr.indexOf(x)) : full(x); }), c = d.classList.contains('cur');
+        d.classList.toggle('done', ok); d.tabIndex = 0; d.setAttribute('role', 'button'); c ? d.setAttribute('aria-current', 'step') : d.removeAttribute('aria-current');
+        d.setAttribute('aria-label', d.dataset.step + '단계 ' + (s[0] ? s[0].dataset.stitle : '') + (ok ? ' 완료' : ''));
+      });
+    };
+    window.render = function () {
+      render0(); wide(); var n = document.querySelector('.steps'), c = document.querySelector('.st.cur'); if (n && c) n.scrollLeft = c.offsetLeft - n.offsetLeft - 12;
+      if (innerWidth <= 900) { var s = document.querySelector('.screen.cur'); setTimeout(function () { window.scrollTo({ top: s.getBoundingClientRect().top + scrollY - 8 }); }, 0); }
+    };
+    $id('stepNav').addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('st')) { e.preventDefault(); e.target.click(); } });
+  }
+  /* 옆으로 밀어야 하는 표에는 안내를 붙인다 */
+  function wide() { all('.screen.cur .tscroll').forEach(function (w) { w.classList.toggle('ak-wide', w.scrollWidth > w.clientWidth + 6); }); }
+  window.addEventListener('resize', wide); window.addEventListener('load', wide); setTimeout(function () { if (window.stats) { stats(); } wide(); }, 600);
 
   var st = document.createElement('style');
   st.textContent = '.ak-split{display:inline-flex;flex-wrap:wrap;gap:3px;align-items:center;vertical-align:middle;max-width:100%}'
@@ -889,6 +1083,7 @@ try{if(localStorage.getItem('aimath_rail_off')==='1')toggleRail(true);}catch(e){
     + '.ak-b{display:inline-block;width:0;height:0;position:relative;vertical-align:middle}.ak-b i{position:absolute;left:-10px;top:-22px;width:15px;height:15px;border-radius:50%;font:700 10px/15px sans-serif;text-align:center;color:#fff;pointer-events:none;z-index:2}.ak-b.ok i{background:#178a50}.ak-b.bad i{background:#d33}'
     + 'input.ak-ok,select.ak-ok{border-color:#178a50!important;background:#eaf8f0!important}input.ak-bad,select.ak-bad{border-color:#d33!important;background:#fdeeee!important}input.ak-emp,select.ak-emp{border-color:#e6a100!important;background:#fff8e1!important}'
     + 'label.ak-ok{outline:2px solid #178a50;border-radius:8px}label.ak-bad{outline:2px solid #d33;border-radius:8px}label.ak-emp,label.ak-more{outline:2px dashed #e6a100;border-radius:8px}div.ak-ok{outline:3px solid #178a50}div.ak-bad{outline:3px solid #d33}div.ak-emp{outline:3px dashed #e6a100}'
+    + '.ak-gate{color:#5b6275;font-size:12.5px}.ak-wide::before{content:"표를 옆으로 밀어 보세요 →";position:sticky;left:0;display:block;width:max-content;font-size:12.5px;font-weight:700;color:#3453d8;padding:2px 2px 4px}.st:focus-visible,[role=group] b:focus-visible{outline:3px solid #3453d8;outline-offset:1px}'
     + '.ak-sum{font-weight:700;margin-bottom:4px}.ak-sum small{font-weight:400}.ak-ans{margin-top:6px;padding-top:6px;border-top:1px dashed currentColor;line-height:2}.ak-sl{opacity:.45;margin:0 3px}'
     + '.ak-bar{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:6px 0;padding:6px 8px;border-radius:10px;background:#f3f6ff;border:1px solid #cfd9f7;font-size:13px}.ak-bar button{min-width:32px;height:32px;border:1px solid #c3cdea;border-radius:7px;background:#fff;font:700 15px sans-serif;cursor:pointer}.ak-bar small{color:#556}'
     + '.ak-top{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:0 0 14px;padding:8px 12px;border-radius:10px;background:#fff6ec;border:1px solid #ffd9ad}.ak-top small{color:#8a5a1c}.ak-pb{margin-left:auto;padding:5px 12px!important;flex:none}input.ak-t,select.ak-t,.ak-split .ak-cell.ak-t{color:#c02626!important;font-weight:700}';

@@ -5,5 +5,5 @@
   · 오른쪽: Kepler-90 MultiExoplanet System (2017-12-14), NASA/Ames Research Center/Wendy Stenzel — 퍼블릭 도메인
     https://commons.wikimedia.org/wiki/File:Kepler-90_MultiExoplanet_System_-_20171214.jpg
 - fig_5v.jpg, fig_taxi.jpg: Higgsfield(gpt_image_2_5) 생성 삽화
-- fig_datatree.png, fig_weights.png: 교과서 33·37쪽 내용을 matplotlib로 다시 그림
+- fig_datatree.png, fig_weights.png, fig_datatree_web.png, fig_weights_web.png: 교과서 33·37쪽 내용을 matplotlib로 다시 그림
 - qr_data.png: https://www.data.go.kr (행정안전부 공공데이터포털, 지도서 교수·학습 도움 자료)

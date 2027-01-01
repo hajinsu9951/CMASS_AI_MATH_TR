@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>26차시 추세선을 이용한 예측과 오차 | 인공지능 수학 차시별 학습 활동지</title>
 <meta name="description" content="씨마스 『인공지능 수학』 Ⅳ-1-2 추세선을 이용한 예측과 오차(교과서 145~151쪽) 26차시 학습 활동지 — 예측값과 오차, 함께 하기 2·확인하기 2, 과대적합, 폐합성수지류 탐구, 중단원 마무리">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" media="print" onload="this.media='all'">
 <style>
   :root{
     --ink:#16181d; --ink2:#3c4150; --muted:#7a8194; --line:#e6e8ee; --line2:#d3d7e0;
@@ -211,9 +211,8 @@
   .sel{font-size:14px;padding:3px 4px}
   @media(max-width:640px){.flab{grid-template-columns:1fr}}
 </style>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="mathAll()"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" media="print" onload="this.media='all'" onerror="this.onerror=null;this.href='https://unpkg.com/katex@0.16.11/dist/katex.min.css'">
+
 <script>function mathAll(el){if(window.renderMathInElement)renderMathInElement(el||document.body,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false});}</script>
 <style>.katex{font-size:1.08em}</style>
 <!-- 넓은 화면 시작 -->
@@ -226,8 +225,24 @@
   @media(min-width:1900px){body{zoom:1.5}}
   /* 푸는 방법·활동 순서 안내(2027-01-01) */
   .howto{background:#f3f6ff;border:1px solid #cfd9f7;border-radius:10px;padding:10px 14px;margin:8px 0;font-size:14.5px;line-height:1.75}.how-steps{margin:6px 0 10px;padding-left:22px;font-size:14.5px;line-height:1.7}.how-steps li{margin:3px 0}
+  /* 검토단 지적 반영(2027-01-01): 붙박이 막대, 글자 대비, 휴대폰 표·단추, 낱말 중간 줄바꿈 */
+  :root{--muted:#5b6275}.sh .kicker .time{color:#a83c00}.tag.lv2{background:#b84300}
+  html,body{overflow-x:clip}html{scroll-padding:86px 0 24px}aside{top:86px;max-height:calc(100vh - 98px);overflow-y:auto}
+  th{word-break:keep-all}td input[type=text]{padding-left:4px;padding-right:4px;text-align:center}.qr>*{min-width:0}.foot .nav{flex:none}.foot .btn{white-space:nowrap}
+  .rowline{display:flex;align-items:center;gap:8px;white-space:nowrap;margin:4px 0;max-width:100%}.nb{white-space:nowrap}
+  .model,.ans,.fb{line-height:2}.goalbox b{color:#ffd48a}
+  .tscroll{position:relative}.m2 input.short{width:100%;min-width:0;padding:8px 2px}
+  @media(min-width:1024px){.layout{padding-left:34px}}
+  @media(max-width:1600px){.topbar .tools a.ib[download],.topbar .tools a.ib[href$=".pdf"]{display:none}}
+  .nb .ak-split{max-width:calc(100% - 24px)}.bogi{display:inline-block;color:#5b6275;font-size:13.5px;line-height:1.7}.how-steps{text-align:left}
+  @media(max-width:900px){.brand strong{white-space:normal;line-height:1.25}}
+  @media(max-width:700px){.figscroll{overflow-x:auto;margin:8px 0}.figscroll img{width:680px!important;max-width:none!important;margin:0!important}.figscroll::after{content:"그림을 옆으로 밀어 보세요";display:block;position:sticky;left:0;width:max-content;font-size:12.5px;color:#5b6275}}
+  @media(max-width:900px){html{scroll-padding:12px 0 104px}.topbar{position:static}aside{max-height:none;overflow:visible}}
+  @media(max-width:600px){.tscroll>table{width:100%}.tscroll td,.tscroll th{white-space:normal;padding:7px 4px;word-break:keep-all}.tscroll td.l{min-width:110px}.tscroll td input[type=text],.tscroll td input[type=number]{width:100%;min-width:40px;padding:7px 2px}.tscroll td select{max-width:100%;padding:8px 2px}.tscroll tr>:first-child{position:sticky;left:0;background:#f6f7fb;z-index:1}.selfchk,.selfchk tbody,.selfchk tr,.selfchk td,.selfchk th{display:block;width:auto!important}.selfchk th:last-child{display:none}.selfchk td.l{border-bottom:0;padding-bottom:2px;background:#fff!important}.selfchk td label{display:inline-flex;align-items:center;gap:4px;padding:6px 10px;margin:0 4px}.foot .st-txt{min-width:0}}
+  @media print{.topbar,.rail-toggle,aside,.foot,.acts,nav[aria-label="차시 이동"]{display:none!important}.layout{display:block}}
 </style>
 <!-- 넓은 화면 끝 -->
+<script id="katexLoad">(function(){var B=["https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/","https://unpkg.com/katex@0.16.11/dist/"];function one(p,i,ok){var e=document.createElement("script"),t;e.src=B[i]+p;var nx=function(){clearTimeout(t);if(e.ak)return;e.ak=1;e.remove();if(i+1<B.length)one(p,i+1,ok);};t=setTimeout(nx,6000);e.onerror=nx;e.onload=function(){clearTimeout(t);if(!e.ak){e.ak=1;ok();}};document.head.appendChild(e);}function go(){one("katex.min.js",0,function(){one("contrib/auto-render.min.js",0,function(){mathAll();});});}document.readyState==="loading"?document.addEventListener("DOMContentLoaded",go):go();})();</script>
 </head>
 
 <body>
@@ -251,8 +266,8 @@
   <div class="lesson" onclick="if(!event.target.closest('a'))toggleRail()" style="cursor:pointer" title="누르면 왼쪽 박스를 접습니다">
     <div class="no">Ⅳ. 예측과 최적화 › 1. 경향성과 예측 › 2. 추세선을 이용한 예측</div>
     <h1>26차시 · 추세선을 이용한 예측과 오차</h1>
-    <p>씨마스 교과서 145~151쪽 · 지도서 Ⅳ-1-2 · 성취기준 [12인수04-02]</p>
-    <div class="goalbox"><b>활동 목표</b> 추세선을 이용하여 예측값과 오차를 구하고, 이를 예측에 이용할 수 있다. <span style="opacity:.75">(지도서 지도 목표 재구성)</span></div>
+    <p>씨마스 교과서 145~151쪽 · 성취기준 [12인수04-02]</p>
+    <div class="goalbox"><b>활동 목표</b> 추세선을 이용하여 예측값과 오차를 구하고, 이를 예측에 이용할 수 있다.</div>
     <div class="dl"><a href="../26차시_추세선을_이용한_예측과_오차_학생활동지.pdf" target="_blank">활동지 PDF</a><a href="../26차시_추세선을_이용한_예측과_오차_학생활동지.hwpx" download>한글 HWPX</a></div>
   </div>
   <nav class="steps" id="stepNav"></nav>
@@ -263,14 +278,14 @@
 <!-- ① -->
 <article class="screen" data-step="1" data-stitle="마중 퀴즈" data-time="5분" data-title="복습 · 생각 열기" data-need="r1,before">
   <div class="sh"><div class="kicker">① 마중 퀴즈 <span class="time">5분</span></div>
-    <h2>추세선으로 무엇을 예측할 수 있을까?</h2><div class="ref">25차시 복습(교과서 141쪽) · 교과서 146쪽 생각해 보기 1</div></div>
+    <h2>추세선으로 무엇을 예측할 수 있을까?</h2><div class="ref">25차시 복습(교과서 141쪽) · 교과서 146쪽 생각해 보기 2</div></div>
   <div class="sb">
     <div class="line"><b>[25차시 복습]</b> 산점도에서 두 변량 사이의 경향성을 잘 나타내는 직선 또는 곡선을 <input class="blank-in" id="r1" style="width:70px" data-min="2">이라 하고, 이것은 모든 점을 동시에 <label class="opt"><input type="radio" name="r2" value="y">지난다</label><label class="opt"><input type="radio" name="r2" value="n">지나지 않는다</label></div>
     <div class="acts"><button class="btn p" onclick="chk1()">확인</button></div><div class="fb" id="fb1"></div>
     <div class="fig" style="margin-top:14px">
       <div><img src="assets/lesson26/photo_history.jpg" alt="보스코비치 초상 판화" style="max-width:200px;margin:0 auto">
         <div class="cap">▲ 보스코비치(1711~1787)<br><span style="font-size:11px"><a href="https://commons.wikimedia.org/wiki/File:Joseph_Roger_Boscovich,_8B6291098.jpg" target="_blank" rel="noopener">위키미디어 공용</a>(퍼블릭 도메인)</span></div></div>
-      <div><p class="prompt"><span class="tb-lab">교과서 146쪽 생각해 보기 1</span>실생활에서 추세선을 이용한 예측 사례에는 어떤 것이 있을까?</p>
+      <div><p class="prompt"><span class="tb-lab">교과서 146쪽 생각해 보기 2</span>실생활에서 추세선을 이용한 예측 사례에는 어떤 것이 있을까?</p>
         <p style="margin:0 0 8px">(교사 보충) 1757년 보스코비치는 지구의 모양을 알아내려고 여러 곳의 측정 데이터에 직선을 맞출 때, 오차의 절댓값의 합이 가장 작아지도록 하는 방법을 제안했어요.</p>
         <p class="prompt">추세선으로 예측하고 싶은 것과 그때 쓸 두 변량을 쓰시오. <small style="font-weight:400;color:var(--muted)">(내 생각 — ④에서 다시 봅니다)</small></p>
         <textarea id="before" placeholder="예: ○○를 예측하고 싶다. 변량 x는 …, y는 …"></textarea>
@@ -287,7 +302,7 @@
   <div class="sb">
     <div class="part"><div class="part-h"><span class="part-n">1</span><div><b>예측값과 오차</b><small>교과서 145쪽</small></div></div>
       <div class="fig">
-        <div><img src="assets/lesson26/fig_err.jpg" alt="추세선 위의 예측값 13.43과 실제 측정값 12.7 사이의 오차"></div>
+        <div><img src="assets/lesson26/fig_err_web.jpg" alt="산점도와 추세선. 2000년의 예측값과 실제 측정값 사이의 차이가 오차로 표시되어 있고, 2050년의 예측값도 추세선 위에 점으로 나타나 있다."></div>
         <div><p style="margin:0 0 6px">추세선 \(f(x)=0.02x-26.57\)에서</p>
           <div class="line">\(f(2050)=\) <input class="blank-in" id="e1" style="width:60px" data-min="1">, \(f(2000)=\) <input class="blank-in" id="e2" style="width:60px" data-min="1">, 실제 측정값 \(12.7\) → 오차 \(y-f(x)=\) <input class="blank-in" id="e3" style="width:60px" data-min="1"></div>
           <div class="line">\(f(x)\)를 실제 측정값 \(y\)의 <input class="blank-in" id="d1" style="width:60px" data-min="2">이라 하고, (오차) \(=\) <input class="blank-in" id="d2" style="width:90px" data-min="2"> \(-\) <input class="blank-in" id="d3" style="width:60px" data-min="2">이다.</div>
@@ -339,15 +354,23 @@
     <div class="part"><div class="part-h"><span class="part-n">1</span><div><b>데이터의 범위를 바꾸어 2030년 예측하기</b><small>교과서 148~149쪽 · 출처: 환경부, 환경통계연감 2021</small></div></div>
       <div class="fig">
         <div><img src="assets/lesson26/fig_plastic.jpg" alt="플라스틱을 분리배출하는 학생들"></div>
-        <div><div style="overflow-x:auto"><table class="tt" style="font-size:13px"><tr><th>연도</th><th>2011</th><th>2012</th><th>2013</th><th>2014</th><th>2015</th><th>2016</th><th>2017</th><th>2018</th><th>2019</th><th>2020</th></tr>
-          <tr><th>발생량(톤/일)</th><td>4,983</td><td>5,654</td><td>5,701</td><td>6,037</td><td>6,393</td><td>7,272</td><td>8,164</td><td>8,848</td><td>11,014</td><td>12,052</td></tr>
-          <tr><th>재활용률(%)</th><td>48.7</td><td>50.0</td><td>50.5</td><td>51.0</td><td>49.8</td><td>53.6</td><td>57.5</td><td>56.7</td><td>56.8</td><td>55.8</td></tr></table></div>
-          <div class="line">발생량 2011~2020년 \(f_1(x)=752.34x-1508728.25\) → \(f_1(2030)=\) <input class="blank-in" id="p1" style="width:80px" data-min="1">톤</div>
-          <div class="line">발생량 2016~2020년 \(f_2(x)=1241x-2494868\) → \(f_2(2030)=\) <input class="blank-in" id="p2" style="width:80px" data-min="1">톤</div>
-          <div class="line">재활용률 2011~2020년 \(f_3(x)=x-1972.23\) → <input class="blank-in" id="p3" style="width:60px" data-min="1">%, 2017~2020년 \(f_4(x)=-0.5x+1065.95\) → <input class="blank-in" id="p4" style="width:60px" data-min="1">%</div>
-          <div class="line">→ 데이터의 범위에 따라 추세선과 예측값이 <input class="blank-in" id="pr" style="width:80px" data-min="2">.</div>
-          <div class="acts"><button class="btn p" onclick="chkD()">확인</button></div><div class="fb" id="fbD"></div></div>
+        <div><table class="tt"><tr><th>연도(년)</th><th>발생량(톤/일)</th><th>재활용률(%)</th></tr>
+          <tr><td>\(2011\)</td><td>\(4{,}983\)</td><td>\(48.7\)</td></tr>
+          <tr><td>\(2012\)</td><td>\(5{,}654\)</td><td>\(50.0\)</td></tr>
+          <tr><td>\(2013\)</td><td>\(5{,}701\)</td><td>\(50.5\)</td></tr>
+          <tr><td>\(2014\)</td><td>\(6{,}037\)</td><td>\(51.0\)</td></tr>
+          <tr><td>\(2015\)</td><td>\(6{,}393\)</td><td>\(49.8\)</td></tr>
+          <tr><td>\(2016\)</td><td>\(7{,}272\)</td><td>\(53.6\)</td></tr>
+          <tr><td>\(2017\)</td><td>\(8{,}164\)</td><td>\(57.5\)</td></tr>
+          <tr><td>\(2018\)</td><td>\(8{,}848\)</td><td>\(56.7\)</td></tr>
+          <tr><td>\(2019\)</td><td>\(11{,}014\)</td><td>\(56.8\)</td></tr>
+          <tr><td>\(2020\)</td><td>\(12{,}052\)</td><td>\(55.8\)</td></tr></table></div>
       </div>
+      <div class="line">발생량 2011~2020년 \(f_1(x)=752.34x-1508728.25\) → \(f_1(2030)=\) <span class="nb"><input class="blank-in" id="p1" style="width:80px" data-min="1">톤</span></div>
+      <div class="line">발생량 2016~2020년 \(f_2(x)=1241x-2494868\) → \(f_2(2030)=\) <span class="nb"><input class="blank-in" id="p2" style="width:80px" data-min="1">톤</span></div>
+      <div class="line">재활용률 2011~2020년 \(f_3(x)=x-1972.23\) → <input class="blank-in" id="p3" style="width:60px" data-min="1">%, 2017~2020년 \(f_4(x)=-0.5x+1065.95\) → <input class="blank-in" id="p4" style="width:60px" data-min="1">%</div>
+      <div class="line">→ 데이터의 범위에 따라 추세선과 예측값이 <input class="blank-in" id="pr" style="width:80px" data-min="2">.</div>
+      <div class="acts"><button class="btn p" onclick="chkD()">확인</button></div><div class="fb" id="fbD"></div>
       <div class="cvbar" style="margin-top:10px"><select class="sel" id="plK" onchange="plDraw()"><option value="0">발생량(톤/일)</option><option value="1">재활용률(%)</option></select>
         시작 연도 <input type="range" id="plS" min="2011" max="2018" step="1" value="2011" oninput="plDraw()"> <b id="plSv"></b>년 ~ 2020년</div>
       <canvas id="plC" width="560" height="240" style="width:100%;max-width:560px;border:1px solid #ccd;border-radius:10px;background:#fff"></canvas>
@@ -370,7 +393,7 @@
 <!-- ④ -->
 <article class="screen" data-step="4" data-stitle="핵심 질문" data-time="10분" data-title="추세선 예측의 원리" data-need="core">
   <div class="sh"><div class="kicker">④ 핵심 질문 <span class="time">10분</span></div>
-    <h2>추세선을 이용한 예측의 수학적 원리는 무엇일까?</h2><div class="ref">교과서 146쪽 생각해 보기 2 · 예측값과 오차라는 말을 넣어 설명하고 ①의 내 생각과 비교해 보자</div></div>
+    <h2>추세선을 이용한 예측의 수학적 원리는 무엇일까?</h2><div class="ref">교과서 146쪽 생각해 보기 1 · 예측값과 오차라는 말을 넣어 설명하고 ①의 내 생각과 비교해 보자</div></div>
   <div class="sb">
     <div class="ba"><div class="bab"><h4>수업 전 내 생각 (①)</h4><div id="beforeCopy" style="font-size:14px;min-height:60px;white-space:pre-wrap"></div></div>
       <div class="bab"><h4>예측값과 오차로</h4><textarea id="core" style="min-height:110px"></textarea></div></div>
@@ -387,7 +410,7 @@
     <p class="prompt"><span class="tag lv1">기초</span>[01] 자유투를 156회 던져 117회 성공한 선수가 이번 경기에서 1회 던져 성공할 확률은?</p>
     <div class="line"><label class="opt"><input type="radio" name="f1" value="1">① \(\frac{3}{8}\)</label><label class="opt"><input type="radio" name="f1" value="2">② \(\frac{1}{2}\)</label><label class="opt"><input type="radio" name="f1" value="3">③ \(\frac{5}{8}\)</label><label class="opt"><input type="radio" name="f1" value="4">④ \(\frac{3}{4}\)</label><label class="opt"><input type="radio" name="f1" value="5">⑤ \(\frac{7}{8}\)</label></div>
     <p class="prompt"><span class="tag lv2">기본</span>[04] 영업일 \(x\)일 차의 누적 방문 고객 수 \(y\)명의 추세선이 \(f(x)=12.5x+4.15\)일 때</p>
-    <div class="line">(1) 90일 차 누적 고객 수: 약 <input type="number" class="short" id="g1" data-min="1">명 &nbsp; (2) 누적 고객 수가 2,000명이 되는 영업일: 약 <input type="number" class="short" id="g2" data-min="1">일 차</div>
+    <div class="line">(1) 90일 차 누적 고객 수: 약 <input type="number" class="short" id="g1" data-min="1">명 <small style="color:var(--muted)">(일의 자리까지)</small> &nbsp; (2) 누적 고객 수가 2,000명이 되는 영업일: 약 <input type="number" class="short" id="g2" data-min="1">일 차 <small style="color:var(--muted)">(일의 자리까지)</small></div>
     <p class="prompt"><span class="tag lv3">발전</span>[05] 네 점 \(A(0,\ 1),\ B(1,\ 0),\ C(2,\ 1),\ D(2,\ 2)\)와 추세선 \(f(x)=0.36x+0.55\)에서 오차를 \(a,\ b,\ c,\ d\)라 할 때</p>
     <div class="line">\(a+b+c+d=\) <input type="number" class="short" id="h1" data-min="1" step="0.01"> → 오차의 합만으로 추세선이 좋은지 <label class="opt"><input type="radio" name="h2" value="y">판단할 수 있다</label><label class="opt"><input type="radio" name="h2" value="n">판단하기 어렵다</label></div>
     <div class="acts"><button class="btn p" onclick="chkF()">확인</button></div><div class="fb" id="fbF"></div>
@@ -405,7 +428,7 @@
   <div class="sb">
     <div class="links">
       <a class="link" href="textbook.html?p=145" target="_blank" rel="noopener"><div class="th"><img src="assets/thumbs/L26_tb145.jpg" alt="교과서 145쪽"></div><div class="bd"><span class="k s">교과서</span><span class="src">씨마스 교과서 145~151쪽</span><b>예측값과 오차, 탐구 활동, 중단원 마무리</b><p>교과서 145쪽이 바로 열립니다. 아래로 스크롤하면 151쪽 중단원 마무리까지 이어져요.</p><div class="task">과제: 150~151쪽 중단원 마무리 02·03·06을 풀고 채점하기</div></div></a>
-      <a class="link" href="https://kosis.kr/index/index.do" target="_blank" rel="noopener"><div class="th"><img src="assets/thumbs/L26_01.jpg" alt=""></div><div class="bd"><span class="k t">조작 활동 · QR</span><span class="src">통계청 KOSIS 국가통계포털</span><b>관심 분야의 연도별 데이터 찾기</b><p>인구, 환경, 교통 등 여러 분야의 공식 통계를 찾을 수 있다.</p><div class="task">과제: 연도별 데이터 하나를 골라 5년 뒤 값을 추세선으로 예측하기</div></div></a>
+      <a class="link" href="https://kosis.kr/index/index.do" target="_blank" rel="noopener"><div class="th"><img src="assets/thumbs/L26_01.jpg" alt=""></div><div class="bd"><span class="k t">조작 활동 · QR</span><span class="src">국가데이터처 KOSIS 국가통계포털</span><b>관심 분야의 연도별 데이터 찾기</b><p>인구, 환경, 교통 등 여러 분야의 공식 통계를 찾을 수 있다.</p><div class="task">과제: 연도별 데이터 하나를 골라 5년 뒤 값을 추세선으로 예측하기</div></div></a>
       <a class="link" href="https://hajinsu9951.github.io/AI_MATH/#trend" target="_blank" rel="noopener"><div class="th"><img src="assets/thumbs/L26_02.jpg" alt=""></div><div class="bd"><span class="k g">웹 교재</span><span class="src">AI_MATH · 대전대신고 하진수</span><b>「어떤 추세선이 좋은가 — 곡선과 과적합」</b><p>훈련·검증 데이터로 모델을 고르고 과적합을 확인한다.</p><div class="task">과제: 곡선 추세선이 새 데이터에서 큰 오차를 낸 예를 하나 찾아 쓰기</div></div></a>
       <a class="link" href="https://phet.colorado.edu/sims/html/curve-fitting/latest/curve-fitting_ko.html" target="_blank" rel="noopener"><div class="th"><img src="assets/thumbs/L26_11.jpg" alt=""></div><div class="bd"><span class="k t">조작 활동</span><span class="src">PhET · 콜로라도 대학교 (한국어)</span><b>곡선 맞춤 (Curve Fitting)</b><p>점을 끌어다 놓고 직선 맞춤을 고르면 추세선과 함께 각 점과 추세선 사이의 차이를 볼 수 있습니다.</p><div class="task">과제: 점 하나를 추세선에서 멀리 옮길 때 추세선과 그 점의 오차(실제 측정값 − 예측값)가 어떻게 변하는지 관찰하고, 교과서 145~146쪽의 오차의 뜻으로 설명해 보자.</div></div></a>
       <a class="link" href="https://www.tylervigen.com/spurious-correlations" target="_blank" rel="noopener"><div class="th"><img src="assets/thumbs/L26_12.jpg" alt=""></div><div class="bd"><span class="k d">읽기 자료</span><span class="src">Tyler Vigen (영어) · AI_MATH 24차시 수록</span><b>Spurious Correlations — 우연히 닮은 그래프</b><p>서로 관계없는 두 통계가 우연히 비슷하게 움직이는 사례를 모은 사이트입니다.</p><div class="task">과제: 사례 하나를 골라 두 자료의 추세가 비슷해도 한쪽으로 다른 쪽을 예측하면 안 되는 까닭을 쓰고, 추세선으로 예측할 때 확인해야 할 점을 정리해 보자.</div></div></a>
@@ -460,13 +483,13 @@ function erDraw(){const c=$('#erC');if(!c)return;const a=+$('#erA').value,b=+$('
   for(let v=1;v<=6;v++){g.beginPath();g.moveTo(A.X(0),A.Y(v));g.lineTo(A.X(5),A.Y(v));g.stroke();g.fillText(v,12,A.Y(v)+4);}for(let v=1;v<=4;v++)g.fillText(v,A.X(v)-3,A.H-8);
   g.strokeStyle='#d62728';g.lineWidth=1.8;g.beginPath();g.moveTo(A.X(0),A.Y(b));g.lineTo(A.X(5),A.Y(a*5+b));g.stroke();g.lineWidth=1;
   let rows='',se=0,sa=0;WX.forEach((x,i)=>{const f=a*x+b,e=WY[i]-f;se+=e;sa+=Math.abs(e);g.strokeStyle='#e0621b';g.setLineDash([3,3]);g.beginPath();g.moveTo(A.X(x),A.Y(WY[i]));g.lineTo(A.X(x),A.Y(f));g.stroke();g.setLineDash([]);
-    g.fillStyle='#1e7fc9';g.beginPath();g.arc(A.X(x),A.Y(WY[i]),4,0,7);g.fill();g.fillStyle='#333';g.fillText(WN[i],A.X(x)-12,A.Y(WY[i])-6);
+    g.fillStyle='#1e7fc9';g.beginPath();g.arc(A.X(x),A.Y(WY[i]),4,0,7);g.fill();g.fillStyle='#333';WN[i]==='C'?g.fillText('C',A.X(x)+7,A.Y(WY[i])+15):g.fillText(WN[i],A.X(x)-12,A.Y(WY[i])-6);
     rows+='<tr><td>'+WN[i]+'</td><td>'+r2(f)+'</td><td>'+r2(e)+'</td><td>'+r2(Math.abs(e))+'</td></tr>';});
   $('#erOut').innerHTML='<table class="tt"><tr><th>선수</th><th>예측값</th><th>오차</th><th>오차의 크기</th></tr>'+rows+'<tr><th>합</th><td></td><td><b>'+r2(se)+'</b></td><td><b>'+r2(sa)+'</b></td></tr></table><p style="margin:6px 0 0;font-size:13px;color:var(--muted)">오차의 합이 \\(0\\)에 가까워도 오차의 크기의 합이 크면 추세선이 점들과 멀 수 있어요. \\(a=1.2,\\ b=0\\)(교과서)과 비교해 보세요.</p>';mathAll($('#erOut'));}
 erDraw();
 // ── 탐구 활동: 데이터의 범위 바꾸기 (교과서 148~149쪽)
 const PY=[2011,2012,2013,2014,2015,2016,2017,2018,2019,2020],PD=[[4983,5654,5701,6037,6393,7272,8164,8848,11014,12052],[48.7,50.0,50.5,51.0,49.8,53.6,57.5,56.7,56.8,55.8]];
-function plDraw(){const c=$('#plC');if(!c)return;const k=+$('#plK').value,s=+$('#plS').value;$('#plSv').textContent=s;const D=PD[k],lo=k?40:0,hi=k?70:26000;
+function plDraw(){const c=$('#plC');if(!c)return;const k=+$('#plK').value,s=+$('#plS').value;$('#plSv').textContent=s;const D=PD[k],lo=k?40:0,hi=k?70:30000;
   const g=c.getContext('2d'),A=axes(c,2010,2031,lo,hi,52,24);g.clearRect(0,0,A.W,A.H);g.font='11px sans-serif';g.fillStyle='#667';g.strokeStyle='#e3e8f0';
   for(let y=2012;y<=2030;y+=2){g.fillText(y,A.X(y)-13,A.H-8);}const st=k?5:5000;for(let v=lo;v<=hi;v+=st){g.beginPath();g.moveTo(A.X(2010),A.Y(v));g.lineTo(A.X(2031),A.Y(v));g.stroke();g.fillText(v,4,A.Y(v)+4);}
   const xs=PY.filter(y=>y>=s),ys=D.slice(PY.indexOf(s)),[a,b]=fit(xs,ys),p=a*2030+b;
@@ -477,12 +500,12 @@ function plDraw(){const c=$('#plC');if(!c)return;const k=+$('#plK').value,s=+$('
 plDraw();
 function chk1(){const ok=has('r1',/추세/)&&radio('r2')==='n';fb('fb1',ok,ok?'정답! 추세선은 모든 점을 전체적으로 가깝게 지나지만 모든 점을 동시에 지나지는 않아요.':'교과서 141쪽·144쪽 확인하기 1을 떠올려 보세요.');}
 function chkA(){const ok1=near('e1',14.43)&&near('e2',13.43)&&near('e3',-0.73,1e-6),ok2=has('d1',/예측/)&&has('d2',/실제|측정/)&&has('d3',/예측/)&&has('d4',/작/);
-  fb('fbA',ok1&&ok2,(ok1?'✔ \\(12.7-13.43=-0.73\\) ':'\\(f(2000)=0.02\\times2000-26.57=13.43\\), 오차는 (실제 측정값)−(예측값)이에요. ')+(ok2?'✔ 예측값, (실제 측정값)−(예측값), 작을수록':'교과서 145쪽: 예측값, 오차의 뜻을 확인해요.'));}
+  fb('fbA',ok1&&ok2,(ok1?'✔ \\(12.7-13.43=-0.73\\) ':'\\(f(2000)=0.02\\times2000-26.57\\), 오차는 (실제 측정값)−(예측값)이에요. ')+(ok2?'✔ 예측값, (실제 측정값)−(예측값), 작을수록':'교과서 145쪽에서 추세선으로 구한 값의 이름과 오차의 뜻을 확인해요.'));}
 function chkB(){const ok1=near('w0',4.2)&&nearAll(['wf1','wf2','wf3','wf4'],[1.2,2.4,3.6,4.8])&&nearAll(['we1','we2','we3','we4'],[-0.2,0.6,-0.6,0.2]),ok2=nearAll(['uf1','uf2','uf3'],[65,40,10])&&nearAll(['ue1','ue2','ue3'],[-5,10,0]);
-  fb('fbB',ok1&&ok2,(ok1?'함께 하기 2 ✔ ':'함께 하기 2: \\(f(x)=1.2x\\)에 대입하고 \\(y-f(x)\\)를 구해요(A는 \\(1-1.2=-0.2\\)). ')+(ok2?'확인하기 2 ✔ \\(-5,\\ 10,\\ 0\\)':'확인하기 2: \\(f(10)=-0.5\\times10+70=65\\).'));}
-function chkC(){const ok=has('s1',/기울기/)&&has('s2',/절편/)&&has('s3',/일반화/)&&has('s4',/오차/);fb('fbC',ok,ok?'정답! 직선 추세선은 해석이 쉽고, 일반화가 잘 되며, 오차 계산이 쉬워요(교과서 147쪽).':'교과서 147쪽: 기울기, \\(y\\)절편, 일반화, 오차.');}
+  fb('fbB',ok1&&ok2,(ok1?'함께 하기 2 ✔ ':'함께 하기 2: \\(f(x)=1.2x\\)에 대입하고 \\(y-f(x)\\)를 구해요(A는 \\(1-1.2\\times1\\)). ')+(ok2?'확인하기 2 ✔ \\(-5,\\ 10,\\ 0\\)':'확인하기 2: \\(f(10)=-0.5\\times10+70\\)을 실제 측정값에서 빼요.'));}
+function chkC(){const ok=has('s1',/기울기/)&&has('s2',/절편/)&&has('s3',/일반화/)&&has('s4',/오차/);fb('fbC',ok,ok?'정답! 직선 추세선은 해석이 쉽고, 일반화가 잘 되며, 오차 계산이 쉬워요(교과서 147쪽).':'교과서 147쪽에서 직선의 식을 정하는 두 가지와, 직선을 쓰면 좋은 점을 찾아보세요.');}
 function chkD(){const ok1=near('p1',18521.95,0.5)&&near('p2',24362,0.5)&&near('p3',57.77,0.01)&&near('p4',50.95,0.01),ok2=has('pr',/달라|다르|바뀌|변/);
-  fb('fbD',ok1&&ok2,(ok1?'✔ 18521.95톤, 24362톤, 57.77%, 50.95% ':'각 식에 \\(x=2030\\)을 대입해요. ')+(ok2?'✔ 범위에 따라 예측이 달라져요 — 아래 도구로 시작 연도를 바꿔 보세요.':'두 발생량 예측(약 18522톤, 24362톤)을 비교해 보세요.'));}
+  fb('fbD',ok1&&ok2,(ok1?'✔ 18521.95톤, 24362톤, 57.77%, 50.95% ':'각 식에 \\(x=2030\\)을 대입해요. ')+(ok2?'✔ 범위에 따라 예측이 달라져요 — 아래 도구로 시작 연도를 바꿔 보세요.':'두 발생량 예측이 서로 같은지 비교해 보세요.'));}
 function chkF(){const ok1=radio('f1')==='4',ok2=num('g1')===1129&&num('g2')===160,ok3=num('h1')!==null&&Math.abs(num('h1'))<1e-9&&radio('h2')==='n';
   fb('fbF',ok1&&ok2&&ok3,(ok1?'기초 ✔ \\(\\frac{117}{156}=\\frac{3}{4}\\) ':'기초: \\(\\frac{117}{156}\\)을 약분해요. ')+(ok2?'기본 ✔ \\(f(90)=1129.15\\), \\(12.5x+4.15=2000\\)에서 \\(x\\approx159.7\\) ':'기본: (1) \\(f(90)\\) (2) \\(12.5x+4.15=2000\\)을 풀어요. ')+(ok3?'발전 ✔ 오차의 합은 \\(0\\)이지만 양수와 음수가 서로 지워지므로 오차의 합만으로는 판단하기 어려워요.':'발전: \\(f(0)=0.55,\\ f(1)=0.91,\\ f(2)=1.27\\)로 오차를 구해 더해요.'));}
 // ── 차시 채점 끝
@@ -559,7 +582,14 @@ try{if(localStorage.getItem('aimath_rail_off')==='1')toggleRail(true);}catch(e){
         c.replaceWith(sp);
       }
     }
-    cl.querySelectorAll('.ak-split, .ak-b, .ak-bar, .ak-top, .ak-btn, details, .model, .acts, .fb, button, script, style, img, canvas, video, iframe, .links, .cvbar, .fq, .cap, .kicker .time').forEach(function (e) { e.remove(); });
+    ['gOne', 'gFree', 'g6', 'g8'].forEach(function (id) {      // 눌러서 칠한 격자는 표로 바꾸어 넣는다
+      var g = sc.querySelector('#' + id), h = cl.querySelector('#' + id); if (!g || !h) return;
+      var bs = g.querySelectorAll('b'), c = { gOne: 0, gFree: 0, g6: 6, g8: 8 }[id] || Math.round(Math.sqrt(bs.length)), t = '<table class="gr">';
+      var cols = getComputedStyle(g).gridTemplateColumns.split(' ').length; if (cols > 1) c = cols;
+      for (var i = 0; i < bs.length; i++) { if (i % c === 0) t += '<tr>'; t += '<td style="background:' + getComputedStyle(bs[i]).backgroundColor + ';-webkit-print-color-adjust:exact;print-color-adjust:exact">' + esc(bs[i].textContent) + '</td>'; if (i % c === c - 1) t += '</tr>'; }
+      var d = document.createElement('div'); d.innerHTML = t + '</table>'; h.replaceWith(d);
+    });
+    cl.querySelectorAll('.ak-gate, .ak-split, .ak-b, .ak-bar, .ak-top, .ak-btn, details, .model, .acts, .fb, button, script, style, img, canvas, video, iframe, .links, .cvbar, .fq, .cap, .kicker .time').forEach(function (e) { e.remove(); });
     cl.querySelectorAll('svg').forEach(function (e) { if (!e.closest('.katex')) e.remove(); });
     var kick = cl.querySelector('.kicker'); var h2 = cl.querySelector('h2');
     var head = '<div class="sh2"><b>' + esc(kick ? kick.textContent.trim() : '') + '</b> ' + esc(h2 ? h2.textContent.trim() : '') + '</div>';
@@ -581,7 +611,7 @@ try{if(localStorage.getItem('aimath_rail_off')==='1')toggleRail(true);}catch(e){
       + '.ref,.src{display:none}.ans{display:inline-block;min-width:34px;padding:0 5px;margin:0 2px;border-bottom:1.5px solid #3453d8;color:#1d3fbf;font-weight:700}.ans.empty{border-bottom-color:#b8bfcc}'
       + '.box{border:1px solid #c9d2e3;border-radius:6px;padding:6px 8px;margin:4px 0 8px;white-space:pre-wrap;min-height:24px;color:#1d3fbf}.box.empty{color:#99a}'
       + 'label.nopick{color:#9aa3b5}label.pick{font-weight:700;color:#1d3fbf}table{border-collapse:collapse;margin:4px 0}td,th{border:1px solid #cfd6e4;padding:2px 6px}'
-      + 'p{margin:3px 0}.line{margin:4px 0}.tag,.tb-lab,.part-n{font-weight:700;margin-right:4px}.part-h small{display:none}.foot{color:#667;font-size:11px;margin-top:8px}'
+      + '.gr{border-collapse:collapse}.gr td{width:16px;height:16px;padding:0;border:1px solid #99a;text-align:center;font-size:9px}p{margin:3px 0}.line{margin:4px 0}.tag,.tb-lab,.part-n{font-weight:700;margin-right:4px}.part-h small{display:none}.foot{color:#667;font-size:11px;margin-top:8px}'
       + '@media print{.bar{display:none}body{padding:0}@page{size:A4;margin:12mm}}';
     var html = '<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>' + esc(title) + ' 답안</title>'
       + '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"><style>' + css + '</style></head><body>'
@@ -606,21 +636,22 @@ try{if(localStorage.getItem('aimath_rail_off')==='1')toggleRail(true);}catch(e){
 </script>
 <!-- 자동 저장·답안 내려받기 끝 -->
 <!-- 칸별 채점·교사용 정답 시작 -->
-<script>window.AK={t:0,d:"eyJrIjp7IndmMSI6IjEuMiIsIndmMiI6IjIuNCIsIndmMyI6IjMuNiIsIndmNCI6IjQuOCIsIndlMSI6Ii0wLjIiLCJ3ZTIiOiIwLjYiLCJ3ZTMiOiItMC42Iiwid2U0IjoiMC4yIiwidWYxIjoiNjUiLCJ1ZjIiOiI0MCIsInVmMyI6IjEwIiwidWUxIjoiLTUiLCJ1ZTIiOiIxMCIsInVlMyI6IjAiLCJnMSI6IjExMjkiLCJnMiI6IjE2MCIsImUxIjoiMTQuNDMiLCJlMiI6IjEzLjQzIiwiZTMiOiItMC43MyIsIncwIjoiNC4yIiwicDEiOiIxODUyMS45NSIsInAyIjoiMjQzNjIiLCJwMyI6IjU3Ljc3IiwicDQiOiI1MC45NSIsImgxIjoiMCIsInI6cjIiOiJuIiwicjpmMSI6IjQiLCJyOmgyIjoibiIsInIxIjoi7LaU7IS47ISgIiwiZDEiOiLsmIjsuKHqsJIiLCJkMiI6IuyLpOygnCDsuKHsoJXqsJIiLCJkMyI6IuyYiOy4oeqwkiIsImQ0Ijoi7J6R7J2EIiwiczEiOiLquLDsmrjquLAiLCJzMiI6InnsoIjtjrgiLCJzMyI6IuydvOuwmO2ZlCIsInM0Ijoi7Jik7LCoIiwicHIiOiLri6zrnbzsp4Tri6QifSwibSI6eyJjaGsxIjpbInI6cjIiLCJyMSJdLCJjaGtBIjpbImUxIiwiZTIiLCJlMyIsImQxIiwiZDIiLCJkMyIsImQ0Il0sImNoa0IiOlsid2YxIiwid2YyIiwid2YzIiwid2Y0Iiwid2UxIiwid2UyIiwid2UzIiwid2U0IiwidWYxIiwidWYyIiwidWYzIiwidWUxIiwidWUyIiwidWUzIiwidzAiXSwiY2hrQyI6WyJzMSIsInMyIiwiczMiLCJzNCJdLCJjaGtEIjpbInAxIiwicDIiLCJwMyIsInA0IiwicHIiXSwiY2hrRiI6WyJnMSIsImcyIiwiaDEiLCJyOmYxIiwicjpoMiJdfSwicyI6e319"};</script>
+<script>window.AK={t:0,d:"eyJrIjp7IndmMSI6IjEuMiIsIndmMiI6IjIuNCIsIndmMyI6IjMuNiIsIndmNCI6IjQuOCIsIndlMSI6Ii0wLjIiLCJ3ZTIiOiIwLjYiLCJ3ZTMiOiItMC42Iiwid2U0IjoiMC4yIiwidWYxIjoiNjUiLCJ1ZjIiOiI0MCIsInVmMyI6IjEwIiwidWUxIjoiLTUiLCJ1ZTIiOiIxMCIsInVlMyI6IjAiLCJnMSI6IjExMjkiLCJnMiI6IjE2MCIsImUxIjoiMTQuNDMiLCJlMiI6IjEzLjQzIiwiZTMiOiItMC43MyIsIncwIjoiNC4yIiwicDEiOiIxODUyMS45NSIsInAyIjoiMjQzNjIiLCJwMyI6IjU3Ljc3IiwicDQiOiI1MC45NSIsImgxIjoiMCIsInI6cjIiOiJuIiwicjpmMSI6IjQiLCJyOmgyIjoibiIsInIxIjoi7LaU7IS47ISgIiwiZDEiOiLsmIjsuKHqsJIiLCJkMiI6IuyLpOygnCDsuKHsoJXqsJIiLCJkMyI6IuyYiOy4oeqwkiIsImQ0Ijoi7J6R7J2EIiwiczEiOiLquLDsmrjquLAiLCJzMiI6InnsoIjtjrgiLCJzMyI6IuydvOuwmO2ZlCIsInM0Ijoi7Jik7LCoIiwicHIiOiLri6zrnbzsp4Tri6QifSwibSI6eyJjaGsxIjpbInI6cjIiLCJyMSJdLCJjaGtBIjpbImUxIiwiZTIiLCJlMyIsImQxIiwiZDIiLCJkMyIsImQ0Il0sImNoa0IiOlsid2YxIiwid2YyIiwid2YzIiwid2Y0Iiwid2UxIiwid2UyIiwid2UzIiwid2U0IiwidWYxIiwidWYyIiwidWYzIiwidWUxIiwidWUyIiwidWUzIiwidzAiXSwiY2hrQyI6WyJzMSIsInMyIiwiczMiLCJzNCJdLCJjaGtEIjpbInAxIiwicDIiLCJwMyIsInA0IiwicHIiXSwiY2hrRiI6WyJnMSIsImcyIiwiaDEiLCJyOmYxIiwicjpoMiJdfSwicyI6e30sInIiOnsiZzEiOiIjMTEyOSwxMTI5LjE1LDExMjkuMiIsImcyIjoiIzE2MCwxNTkuNyIsInIxIjoi7LaU7IS47ISgfOy2lOyEuCIsImQxIjoi7JiI7Lih6rCSfOyYiOy4oSIsImQyIjoi7Iuk7KCc7Lih7KCV6rCSfOy4oeygleqwknzsi6TsoJzqsJJ87Iuk7KCv6rCSfOyLpOy4oeqwknzsi6TsoJzsuKHsoJXsuZh87Iuk7KCc7J2Y7Lih7KCV6rCSfOq0gOy4oeqwkiIsImQzIjoi7JiI7Lih6rCSfOyYiOy4oSIsImQ0Ijoi7J6R7J2EfOyekeycvOuptOyekeydhHzsnpHslYTsp4h87KCB7J2EfOuCruydhCIsInMxIjoi6riw7Jq46riwIiwiczIiOiJ57KCI7Y64fOygiO2OuHx57LaV7KCI7Y64fHkt7KCI7Y64IiwiczMiOiLsnbzrsJjtmZQiLCJzNCI6IuyYpOywqCIsInByIjoiKD867ISc66GcfOunjuydtHztgazqsowpPyg/OuuLrOudvOynhOuLpHzri6zrnbzsp5B864us65287KC47JqUfOuLrOudvOyniOyImOyeiOuLpHzri6TrpbTri6R864uk66aEfOuwlOuAkOuLpHzrsJTrgJx867CU64CU7IiY7J6I64ukfOuzgO2VnOuLpHzrs4Dtlah867OA7ZmU7ZWc64ukfOuzgO2VoOyImOyeiOuLpHzri6TrpbTqsozrgpjsmKjri6R87LCo7J206rCA64Kc64ukKSJ9fQ=="};</script>
 <script>
 /* 한 칸에 값 하나 + 칸별 채점(학생용) / 누르면 정답(교사용) — 2027-01-01 사용자 요청
    정답표는 _도구/answer_keys.json. add_credits.py가 각 차시 페이지 맨 끝(answer_export.js 뒤)에 넣는다.
+   D.r 칸마다 맞는 답의 범위(answer_rules.json): 글은 전체 일치, '=' 같은 식, '#' 값 목록, '~' 허용 차, 배열은 나눈 칸마다
    D.k 칸 정답(r: 라디오, c: 체크박스, g: 격자) · D.m 확인 함수별 칸 · D.s 나눌 칸 · D.u 순서가 바뀌어도 되는 칸 · D.x 확인 함수가 없는 칸의 정규식 */
 (function () {
   var A = window.AK; if (!A) return;
-  var D = JSON.parse(decodeURIComponent(escape(atob(A.d)))), K = D.k, M = D.m, SP = D.s, X = D.x || {}, T = !!A.t;
+  var D = JSON.parse(decodeURIComponent(escape(atob(A.d)))), K = D.k, M = D.m, SP = D.s, X = D.x || {}, R = D.r || {}, T = !!A.t;
   var $id = function (i) { return document.getElementById(i); };
   var all = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var fire = function (e) { e.dispatchEvent(new Event('input', { bubbles: true })); };
   var math = function (e) { if (typeof mathAll === 'function') mathAll(e); };
 
   /* ── 입력값 읽기: 분수·루트·천 단위 쉼표·특수 기호도 알아듣게 */
-  function clean(s) { return String(s == null ? '' : s).replace(/[−–—]/g, '-').replace(/[’‘`′]/g, "'").replace(/²/g, '^2').replace(/³/g, '^3').replace(/₀/g, '0').replace(/₁/g, '1').replace(/₂/g, '2').replace(/₃/g, '3').replace(/／/g, '/'); }
+  function clean(s) { return String(s == null ? '' : s).replace(/[！-～]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 65248); }).replace(/[①-⑨]/g, function (c) { return c.charCodeAt(0) - 9311; }).replace(/[−–—]/g, '-').replace(/[’‘`′]/g, "'").replace(/²/g, '^2').replace(/³/g, '^3').replace(/₀/g, '0').replace(/₁/g, '1').replace(/₂/g, '2').replace(/₃/g, '3').replace(/／/g, '/'); }
   window.norm = function (s) { return clean(s).replace(/\s/g, ''); };
   function toNum(s) {
     s = clean(s).replace(/\s/g, ''); if (s === '') return null;
@@ -632,6 +663,70 @@ try{if(localStorage.getItem('aimath_rail_off')==='1')toggleRail(true);}catch(e){
     try { var v = Function('return (' + e + ')')(); return typeof v === 'number' ? v : NaN; } catch (x) { return NaN; }
   }
   window.num = function (id) { return toNum($id(id).value); };
+
+  /* ── 식 비교: 문자에 수를 몇 가지 넣어 값이 같으면 같은 식으로 본다 */
+  function calc(src, env) {
+    var t = src.match(/\d+(?:\.\d+)?|\.\d+|[a-zλ]'?|[-+*\/^()√]/g) || [], i = 0, divVar = false;
+    if (t.join('') !== src) return null;
+    function atom() {
+      var x = t[i++], v, vr = false;
+      if (x === '(') { v = sum(); if (t[i++] !== ')') throw 0; }
+      else if (x === '√') { v = atom(); v = { v: v.v < 0 ? -1.7 * Math.sqrt(-v.v) : Math.sqrt(v.v), x: v.x }; }   /* 넣어 본 수에서 근호 안이 음수여도 견줄 수 있게 */
+      else if (/^[\d.]/.test(x || '')) v = { v: +x, x: false };
+      else if (/^[a-zλ]/.test(x || '')) { if (!(x in env)) env[x] = 0.7 + Math.random() * 2; v = { v: env[x], x: true }; }
+      else throw 0;
+      if (t[i] === '^') { i++; var g = 1; if (t[i] === '-') { g = -1; i++; } var e = atom(); v = { v: Math.pow(v.v, g * e.v), x: v.x || e.x }; }
+      return v;
+    }
+    function prod() {
+      var g = 1; while (t[i] === '-' || t[i] === '+') if (t[i++] === '-') g = -g;
+      var a = atom(); a = { v: g * a.v, x: a.x };
+      while (i < t.length && !/^[-+)]$/.test(t[i])) {
+        var o = /^[*\/]$/.test(t[i]) ? t[i++] : '*', s = 1; if (t[i] === '-') { s = -1; i++; }
+        var b = atom(); if (o === '/' && b.x) divVar = true;
+        a = { v: o === '*' ? a.v * b.v * s : a.v / b.v * s, x: a.x || b.x };
+      }
+      return a;
+    }
+    function sum() { var a = prod(); while (t[i] === '+' || t[i] === '-') { var o = t[i++], b = prod(); a = { v: o === '+' ? a.v + b.v : a.v - b.v, x: a.x || b.x }; } return a; }
+    try { var r = sum(); return i === t.length && isFinite(r.v) ? { v: r.v, d: divVar } : null; } catch (e) { return null; }
+  }
+  function expr(s) {
+    return clean(s).replace(/\s/g, '').toLowerCase().replace(/[{[]/g, '(').replace(/[}\]]/g, ')').replace(/[×·∙⋅]/g, '*').replace(/÷/g, '/').replace(/루트|sqrt/g, '√')
+      .replace(/^(?:[a-z]'?\([a-z]?\d*\)|y|[a-z]_?\d)=/, '').replace(/l'\(a\)/g, 'λ');
+  }
+  function sameExpr(a, b) {
+    a = expr(a); b = expr(b);
+    for (var n = 0; n < 4; n++) { var env = {}, y = calc(b, env), ks = Object.keys(env), x = calc(a, env); if (!x || !y || Object.keys(env).length > ks.length || (x.d && !y.d) || Math.abs(x.v - y.v) > 1e-7 * Math.max(1, Math.abs(y.v))) return false; }
+    return true;
+  }
+  /* 수로 답하는 칸: 천 단위 쉼표, 뒤에 붙인 단위(개·회·번·점 …), 분수·소수·%를 알아듣는다 */
+  function numOf(s) {
+    s = clean(s).replace(/\s/g, '').replace(/(\d),(?=\d{3}(?!\d))/g, '$1');
+    s = s.replace(/^(약|총|=|≈)/, '').replace(/(개|회|번|점|배|명|장|행|열|원|톤|차원|가지|도|°|시간|분|초|위|대|일|일\s?차|번째|℃|°\s?[Cc]|[Kk][Bb]|킬로바이트)$/, '');
+    var pc = /%$|퍼센트$/.test(s); s = s.replace(/%$|퍼센트$/, '');
+    if (!s || /[a-zλ]/i.test(s)) return null;
+    var v = calc(expr(s), {}); return v && { v: v.v, pc: pc, s: s };
+  }
+  function near0(a, b) { return Math.abs(a - b) <= 1e-9 * Math.max(1, Math.abs(b)); }
+  function sameNum(x, key) {
+    var a = numOf(x), b = numOf(key); if (!a || !b) return false;
+    if (a.pc && !b.pc && Math.abs(b.v) <= 1) a = { v: a.v / 100, s: a.s, pc: 1 };
+    if (near0(a.v, b.v)) return true;
+    var m = /^-?\d*\.?(\d*)$/.exec(a.s), d = (/\./.test(a.s) ? m && m[1].length : 0) + (a.pc ? 2 : 0);   /* 나누어떨어지지 않는 분수는 바르게 반올림한 소수(둘째 자리 이상)도 맞음 */
+    return !!m && /\//.test(b.s) && !near0(b.v * 1e6, Math.round(b.v * 1e6)) && d >= 2 && Math.abs(b.v) >= 0.095 && Math.abs(a.v - b.v) <= 0.5001 * Math.pow(10, -d);
+  }
+  function word(s) { return clean(s).replace(/[\s.。!?？“”"「」『』~]/g, '').toLowerCase(); }
+  var JOSA = '(?:이|가|을|를|은|는|의|와|과|로|으로|이다|입니다|이에요|예요|임)?';
+  function rule(ru, v, key) {
+    if (ru === '=') return sameExpr(v, key);
+    if (ru[0] === '#') return ru.slice(1).split(',').some(function (x) { var a = numOf(v), b = numOf(x); return a && b && near0(a.pc && Math.abs(b.v) <= 1 ? a.v / 100 : a.v, b.v) && (/\//.test(a.s) === /\//.test(x)); });
+    if (ru[0] === '~') { var a = numOf(v), b = numOf(key); return !!a && !!b && Math.abs(a.v - b.v) <= +ru.slice(1) + 1e-9; }
+    if (ru === '±') { var h = function (x, g) { return clean(x).replace(/\s/g, '').replace(/^x=/i, '').replace(/[\/÷]2a$/i, '/(2a)').replace(/±/g, g); }; return /±/.test(clean(v)) && sameExpr(h(v, '+'), h(key, '+')) && sameExpr(h(v, '-'), h(key, '-')); }
+    var w = word(v), re = new RegExp('^(?:' + ru + ')' + JOSA + '$');
+    return re.test(w) || re.test(w.replace(/\([a-z ]+\)/g, '')) || w === word(key);   /* 픽셀(pixel)처럼 덧붙인 영어는 봐준다 */
+  }
+  var NEG = /않|아니|아닌|없|못/;
 
   /* ── 칸 읽고 쓰기 */
   function raw(e, v) { Object.getOwnPropertyDescriptor(Object.getPrototypeOf(e), 'value').set.call(e, v); }
@@ -667,7 +762,7 @@ try{if(localStorage.getItem('aimath_rail_off')==='1')toggleRail(true);}catch(e){
     if (t === '') return v.split('').filter(function (c) { return !/[\s,]/.test(c); });
     if (t === '×') return v.split(/\s*[×xX*]\s*/).filter(Boolean);
     if (t === '=') return v.split(/\s*=\s*/).filter(Boolean);
-    return v.split(/[,，、·\s]+/).filter(Boolean);
+    return v.split(t === 'set' ? /[,，、·\s]+|(?:이거나|또는)\s*/ : /[,，、·\s]+/).filter(Boolean);
   }
   function splitOne(k) {
     var src = $id(k), sep = SP[k], isSet = sep === 'set', ans = toks(k, K[k]), box = document.createElement('span'), cells = [];
@@ -689,11 +784,11 @@ try{if(localStorage.getItem('aimath_rail_off')==='1')toggleRail(true);}catch(e){
       if (i && !isSet && /[×=,]/.test(sep)) { var s = document.createElement('span'); s.className = 'ak-sep'; s.textContent = sep.trim(); box.appendChild(s); }
       cells.push(c); box.appendChild(c);
       c.addEventListener('input', function () {
-        var t = toks(k, c.value), i = cells.indexOf(c), more = sep === '' ? c.value.length > 1 : /[,，、·\s×=]\s*\S/.test(c.value.trim());
+        if (sep === '' && /[,，、·]/.test(c.value)) c.value = c.value.replace(/[,，、·]/g, ''); var t = toks(k, c.value), i = cells.indexOf(c), more = sep === '' ? c.value.length > 1 : /[,，、·\s×=]\s*\S/.test(c.value.trim());
         if (more) {                                  /* 여러 값을 한꺼번에 쓰거나 붙여 넣으면 다음 칸으로 나눠 담는다 */
           t.forEach(function (x, j) { if (isSet && i + j >= cells.length) addCell(); if (cells[i + j]) cells[i + j].value = x; });
           var nx = cells[Math.min(cells.length - 1, i + t.length - 1)]; nx.focus();
-        } else if (sep !== '' && /[,，、\s]$/.test(c.value)) { c.value = c.value.replace(/[,，、\s]+$/, ''); if (c.value && cells[i + 1]) cells[i + 1].focus(); }
+        } else if (sep !== '' && /[,，、\s]$/.test(c.value)) { c.value = c.value.replace(/[,，、\s]+$/, ''); if (c.value && !cells[i + 1] && isSet) addCell(); if (c.value && cells[i + 1]) cells[i + 1].focus(); }
         else if (sep === '' && c.value && cells[i + 1]) { cells[i + 1].focus(); cells[i + 1].select(); }
         grow(); raw(src, pull());
       });
@@ -703,7 +798,7 @@ try{if(localStorage.getItem('aimath_rail_off')==='1')toggleRail(true);}catch(e){
       });
       return c;
     }
-    function grow() { if (isSet) while (cells.length < 3 || cells[cells.length - 1].value.trim()) addCell(); }
+    function grow() { if (isSet) while (cells.length < ans.length) addCell(); }   /* 칸 수 = 답의 수 */
     function push(v) {
       var t = toks(k, v); if (isSet) while (cells.length < t.length) addCell();
       cells.forEach(function (c, i) { c.value = t[i] && t[i] !== '_' ? t[i] : ''; }); grow();
@@ -713,12 +808,13 @@ try{if(localStorage.getItem('aimath_rail_off')==='1')toggleRail(true);}catch(e){
     src.style.display = 'none'; src.tabIndex = -1; src.parentNode.insertBefore(box, src.nextSibling);
     Object.defineProperty(src, 'value', { configurable: true, get: function () { return Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').get.call(src); }, set: function (v) { raw(src, v); push(v); } });
     src.focus = function () { cells[0].focus(); };
-    CELLS[k] = { cells: cells, ans: ans, set: isSet, join: joiner, box: box };
+    CELLS[k] = { cells: cells, ans: ans, set: isSet, any: isSet || sep === '=', join: joiner, box: box };   /* any: 쓰는 차례가 달라도 됨 */
   }
   KEYS.forEach(function (k) {
     var e = el(k);
     if (e.type === 'number') { var v = e.value; e.type = 'text'; e.inputMode = 'decimal'; e.value = v; e.autocomplete = 'off'; }
     if (k in SP) splitOne(k);
+    if (e.dataset && e.dataset.min && e.tagName !== 'TEXTAREA') e.dataset.min = '1';
     if (k.slice(0, 2) === 'g:') GRID0[k] = get(k);   /* 손대지 않은 격자는 빈칸으로 본다 */
   });
 
@@ -730,7 +826,26 @@ try{if(localStorage.getItem('aimath_rail_off')==='1')toggleRail(true);}catch(e){
     try { ORIG[f](); } catch (e) { r = null; }
     window.fb = real; return r;
   }
-  function pass(f, k) { if (k in X) return new RegExp(X[k]).test(norm(get(k))); var r = run(f); return !!(r && r.ok); }
+  /* 칸 하나 판정: 칸별 규칙 → 수 → 자체 채점식 → 그 차시의 확인 함수 */
+  function pass(f, k) {
+    var v = get(k);
+    if (typeof v === 'string' && k[1] !== ':' && el(k).tagName !== 'SELECT' && !(k in SP)) {
+      if (k in R) return rule(R[k], v, K[k]);
+      if (sameNum(v, K[k])) return true;
+      if (word(v) === word(K[k])) return true;
+      if (/[가-힣]/.test(K[k]) && NEG.test(v) && !NEG.test(K[k])) return false;
+      if (numOf(K[k]) && numOf(v)) { raw(el(k), String(numOf(v).s) + (numOf(v).pc && Math.abs(numOf(K[k]).v) <= 1 ? '%' : '')); }
+    }
+    if (k in X) return new RegExp(X[k]).test(norm(v));
+    var r = run(f); return !!(r && r.ok);
+  }
+  function passCell(f, k, j, x) {            /* 나눈 칸 k의 j번째 자리에 x를 쓴 것이 맞는가 */
+    var C = CELLS[k], a = C.ans[j];
+    if (R[k] instanceof Array) return rule(R[k][j], x, a);
+    if (numOf(a)) return sameNum(x, a);
+    if (word(x) === word(a)) return true;
+    var t = C.ans.slice(); t[j] = x; set(k, t.join(C.join)); var ok = pass(f, k); set(k, K[k]); return ok;
+  }
   function fnOf(k) { for (var f in M) if (M[f].indexOf(k) >= 0) return f; return null; }
   /* 나머지 칸은 모두 정답으로 두고 그 칸만 학생 값으로 바꾸어 확인 함수를 돌린다 → 칸마다 맞고 틀림 */
   function grade(f0, keys) {
@@ -744,15 +859,14 @@ try{if(localStorage.getItem('aimath_rail_off')==='1')toggleRail(true);}catch(e){
         var vals = C.cells.map(function (c) { return c.value.trim(); }), used = [], out;
         out = vals.map(function (x, i) {
           if (!x) return 'emp';
-          for (var j = C.set ? 0 : i; j < (C.set ? C.ans.length : i + 1); j++) {
-            if (used.indexOf(j) >= 0) continue;
-            var t = C.ans.slice(); t[j] = x; set(k, t.join(C.join));
-            if (pass(f, k)) { used.push(j); set(k, K[k]); return 'ok'; }
+          for (var j = C.any ? 0 : i; j < (C.any ? C.ans.length : i + 1); j++) {
+            if (used.indexOf(j) >= 0 || j >= C.ans.length) continue;
+            if (passCell(f, k, j, x)) { used.push(j); return 'ok'; }
           }
-          set(k, K[k]); return 'bad';
+          return 'bad';
         });
         var good = out.filter(function (x) { return x === 'ok'; }).length, bad = out.indexOf('bad') >= 0;
-        res[k] = { s: !v ? 'emp' : good === C.ans.length && !bad ? 'ok' : 'bad', cells: out, less: C.set && v && !bad && good < C.ans.length };
+        res[k] = { s: vals.every(function (x) { return !x; }) ? 'emp' : good === C.ans.length && !bad ? 'ok' : bad ? 'bad' : 'part', cells: out };
       } else if (grp) {
         var used2 = [];
         grp.forEach(function (a) {
@@ -778,7 +892,9 @@ try{if(localStorage.getItem('aimath_rail_off')==='1')toggleRail(true);}catch(e){
     unmark(e); if (s === 'more') return;
     e.classList.add('ak-' + s); if (s === 'emp') return;
     var b = document.createElement('span'); b.className = 'ak-b ' + s; b.setAttribute('aria-label', s === 'ok' ? '맞음' : '틀림'); b.innerHTML = '<i>' + (s === 'ok' ? '✓' : '✗') + '</i>';
-    e.parentNode.insertBefore(b, e.nextSibling);
+    var h = e.parentNode, gd = getComputedStyle(h);
+    if (/grid|flex/.test(gd.display)) { if (gd.position === 'static') h.style.position = 'relative'; b.style.cssText = 'position:absolute;left:' + (e.offsetLeft + e.offsetWidth) + 'px;top:' + (e.offsetTop + e.offsetHeight / 2) + 'px'; }   /* 행렬 칸 배치가 흐트러지지 않게 */
+    h.insertBefore(b, e.nextSibling);
   }
   function tgt(k) { var p = k.slice(0, 2), e = p === 'r:' ? document.querySelector('input[name="' + k.slice(2) + '"]:checked') || el(k) : el(k); return p === 'r:' || p === 'c:' ? e.closest('label') || e : e; }
   function wipe(k) {
@@ -792,7 +908,7 @@ try{if(localStorage.getItem('aimath_rail_off')==='1')toggleRail(true);}catch(e){
       if (r.s === 'emp' && k.slice(0, 2) === 'r:') return all('input[name="' + k.slice(2) + '"]').forEach(function (e) { mark(e.closest('label') || e, 'emp'); });
       if (!CELLS[k]) return mark(tgt(k), r.s);
       var need = CELLS[k].ans.length, set = CELLS[k].set;
-      CELLS[k].cells.forEach(function (c, i) { var s = r.cells ? r.cells[i] : c.value.trim() ? r.s : 'emp'; if (set && s === 'emp' && (i >= 1 || r.s === 'ok')) return; if (i < need || c.value.trim()) mark(c, s); });
+      CELLS[k].cells.forEach(function (c, i) { var s = r.cells ? r.cells[i] : c.value.trim() ? r.s : 'emp'; if (i < need || c.value.trim()) mark(c, s); });
     });
   }
   function owner(t) {
@@ -809,6 +925,7 @@ try{if(localStorage.getItem('aimath_rail_off')==='1')toggleRail(true);}catch(e){
   function esc(s) { return String(s).replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); }
   function tex(v) {
     if (/[가-힣㉠-㉻ㄱ-ㅎ]/.test(v) || !window.renderMathInElement) return esc(v);
+    if (/^(TF-IDF|TF|IDF|DF|AND|OR|AI|ML|DL)$/.test(v)) return esc(v);   /* 줄임말은 수식이 아니라 글자로 */
     var s = v.replace(/−/g, '-').replace(/²/g, '^2').replace(/₁/g, '_1').replace(/₂/g, '_2'), i;
     while ((i = s.indexOf('√(')) >= 0) { var d = 0, j = i + 1; for (; j < s.length; j++) { if (s[j] === '(') d++; if (s[j] === ')' && !--d) break; } s = s.slice(0, i) + '\\sqrt{' + s.slice(i + 2, j) + '}' + s.slice(j + 1); }
     s = s.replace(/√(\d+)/g, '\\sqrt{$1}');
@@ -828,13 +945,13 @@ try{if(localStorage.getItem('aimath_rail_off')==='1')toggleRail(true);}catch(e){
     }).join(' <span class="ak-sl">/</span> ');
   }
   function summary(res) {
-    var ks = Object.keys(res), n = 0, ok = 0, emp = 0, less = 0, more = 0;
+    var ks = Object.keys(res), n = 0, ok = 0, emp = 0, more = 0;
     ks.forEach(function (k) {
       var r = res[k], C = CELLS[k];
-      if (C && !C.set) { n += C.ans.length; (r.cells || []).slice(0, C.ans.length).forEach(function (s) { if (s === 'ok') ok++; if (s === 'emp') emp++; }); }
-      else { n++; if (r.s === 'ok') ok++; if (r.s === 'emp') emp++; if (r.less) less++; if (r.s === 'more') more++; }
+      if (C) { n += C.ans.length; (r.cells || []).slice(0, C.ans.length).forEach(function (s) { if (s === 'ok') ok++; if (s === 'emp') emp++; }); }
+      else { n++; if (r.s === 'ok') ok++; if (r.s === 'emp') emp++; if (r.s === 'more') more++; }
     });
-    return { n: n, ok: ok, bad: ks.some(function (k) { return res[k].s === 'bad' && !res[k].cells || (res[k].cells || []).indexOf('bad') >= 0; }), txt: '맞은 칸 ' + ok + ' / ' + n + (emp ? ' · 아직 빈칸 ' + emp + '개' : '') + (less ? ' · 아직 덜 쓴 원소가 있어요' : '') + (more ? ' · 더 고를 것이 있어요' : '') };
+    return { n: n, ok: ok, emp: emp, bad: ks.some(function (k) { return res[k].s === 'bad' && !res[k].cells || (res[k].cells || []).indexOf('bad') >= 0; }), txt: '맞은 칸 ' + ok + ' / ' + n + (emp ? ' · 아직 빈칸 ' + emp + '개' : '') + (more ? ' · 더 고를 것이 있어요' : '') };
   }
   function box(e, res, allOk, keys) {
     var s = summary(res);
@@ -846,10 +963,19 @@ try{if(localStorage.getItem('aimath_rail_off')==='1')toggleRail(true);}catch(e){
     if (typeof window[f] !== 'function') return;
     ORIG[f] = window[f];
     window[f] = function () {
-      var r = run(f), ok = !!(r && r.ok), keys = M[f], res = {};
-      if (ok) keys.forEach(function (k) { res[k] = { s: 'ok' }; }); else res = grade(f, keys);
-      show(res); ORIG[f]();
-      if (r && $id(r.id)) box($id(r.id), res, ok, keys);
+      var keys = M[f], res = grade(f, keys), s = summary(res), ok = s.ok === s.n && !s.bad, mine = {}, r0 = run(f), e0 = r0 && $id(r0.id);
+      show(res);
+      if (!ok && e0 && s.emp) {                      /* 빈칸이 남아 있으면 답이 들어 있는 도움말은 보여 주지 않는다 */
+        e0.className = 'fb bad';
+        e0.innerHTML = s.emp >= s.n ? '<b>먼저 빈칸을 채워 보세요.</b> 노란 칸이 답을 쓸 곳이에요.' : '<div class="ak-sum">' + s.txt + '</div>' + (s.bad ? '✗ 표시가 있는 칸을 고치고 ' : '') + '노란 칸을 모두 채우면 도움말이 나와요.';
+        return;
+      }
+      /* 도움말은 칸별 판정에 맞추어: 맞은 칸은 정답으로, 틀린 칸은 틀린 값으로 두고 그 차시의 확인 함수를 부른다 */
+      keys.forEach(function (k) { mine[k] = get(k); if (k[1] === ':' || el(k).tagName === 'SELECT') return; if (res[k].s === 'ok') set(k, K[k]); });
+      keys.forEach(function (k) { if (k[1] === ':' || el(k).tagName === 'SELECT' || res[k].s !== 'bad') return; var others = {}; keys.forEach(function (j) { others[j] = get(j); if (j !== k) set(j, K[j]); }); var t = run(f); keys.forEach(function (j) { set(j, others[j]); }); if (t && t.ok) set(k, '¤'); });
+      var r = run(f); ORIG[f]();
+      keys.forEach(function (k) { set(k, mine[k]); });
+      if (r && $id(r.id)) { if (!ok) $id(r.id).className = 'fb bad'; box($id(r.id), res, ok, keys); }
     };
   });
 
@@ -873,7 +999,7 @@ try{if(localStorage.getItem('aimath_rail_off')==='1')toggleRail(true);}catch(e){
 
   /* ── 수식 기호 버튼: 답이 수식인 칸을 누르면 바로 아래에 나온다 */
   var bar = document.createElement('div'), cur = null; bar.className = 'ak-bar';
-  bar.innerHTML = '<span>기호</span>' + ['/', '√', '(', ')', '^', '±', '×', '−', "'", '<', '>'].map(function (c) { return '<button type="button">' + esc(c) + '</button>'; }).join('') + '<small>분수 3/2 · 루트 √13 · 제곱 x^2 처럼 써요</small>';
+  bar.innerHTML = '<span>기호</span>' + ['/', '√', '(', ')', '^', '±', '×', '−', "'", '<', '>'].map(function (c) { return '<button type="button" tabindex="-1" aria-label="' + ({ '/': '나누기', '√': '루트', '(': '여는 괄호', ')': '닫는 괄호', '^': '거듭제곱', '±': '플러스마이너스', '×': '곱하기', '−': '빼기', "'": '프라임', '<': '작다', '>': '크다' })[c] + '">' + esc(c) + '</button>'; }).join('') + '<small>분수 5/7 · 루트 √23 · 제곱 x^2 처럼 써요</small>';
   bar.addEventListener('mousedown', function (e) {
     e.preventDefault(); if (e.target.tagName !== 'BUTTON' || !cur) return;
     var a = cur.selectionStart, z = cur.selectionEnd, v = cur.value, c = e.target.textContent; cur.value = v.slice(0, a) + c + v.slice(z); cur.setSelectionRange(a + c.length, a + c.length); fire(cur);
@@ -887,8 +1013,9 @@ try{if(localStorage.getItem('aimath_rail_off')==='1')toggleRail(true);}catch(e){
   /* ── 모두 지우기: 지운 뒤 자동 저장이 옛 답을 다시 써넣지 않게 한다 */
   window.clearAll = function () {
     if (!confirm('모든 답안을 지울까요?')) return;
-    FIELDS().forEach(function (e) { if (e.id) e.value = e.tagName === 'SELECT' ? (e.options[0] || {}).value : ''; });
-    all('.stage input[type=radio],.stage input[type=checkbox]').forEach(function (e) { e.checked = false; });
+    FIELDS().forEach(function (e) { if (!e.id) return; if (e.tagName === 'SELECT') { var o = Array.prototype.filter.call(e.options, function (o) { return o.defaultSelected; })[0] || e.options[0]; e.value = (o || {}).value; } else e.value = e.id in K ? '' : e.defaultValue; });
+    try { localStorage.removeItem(GKEY); } catch (e) {}
+    all('.stage input[type=radio],.stage input[type=checkbox]').forEach(function (e) { e.checked = e.type === 'checkbox' && !('c:' + e.id in K) && e.defaultChecked; });
     location.reload();
   };
 
@@ -922,10 +1049,81 @@ try{if(localStorage.getItem('aimath_rail_off')==='1')toggleRail(true);}catch(e){
     all('.part').forEach(function (p) { var b = toggler(p, false), h = p.querySelector('.part-h'); if (b && h) { b.classList.add('ak-pb'); h.appendChild(b); } });
     all('article.screen').forEach(function (s) {
       var b = toggler(s, true), sb = s.querySelector('.sb'); if (!b || !sb) return;
-      var w = document.createElement('div'); w.className = 'ak-top'; w.appendChild(b); w.insertAdjacentHTML('beforeend', '<small>빈칸을 누르면 정답이 나오고, 한 번 더 누르면 지워져요. 서술형 칸을 누르면 예시 답안이 열려요.</small>'); sb.insertBefore(w, sb.firstChild);
+      var w = document.createElement('div'); w.className = 'ak-top'; w.appendChild(b); w.insertAdjacentHTML('beforeend', '<small>빈칸을 누르면 정답이 나오고, 한 번 더 누르면 지워져요. ' + (s.querySelector('button[data-need][data-model]') ? '서술형 칸을 누르면 예시 답안이 열려요.' : '') + '</small>'); sb.insertBefore(w, sb.firstChild);
     });
     all('[onclick="saveAll()"]').forEach(function (b) { b.title = '지금 화면에 채운 내용을 답안지로 열어요. 교사용에서는 답이 자동 저장되지 않아요.'; });
   }
+
+  /* ── 눌러서 칠하는 격자: 자동 저장·되살리기, 키보드로 칠하기, 답안지에 그림으로 넣기 */
+  var GKEY = 'aimath_grid_' + location.pathname.replace(/.*\//, ''), GRIDS = all('.stage [id]').filter(function (g) { return /^(gOne|gFree|g6|g8)$/.test(g.id) && g.querySelector('b'); });
+  function gridSave() { if (T) return; var o = {}; GRIDS.forEach(function (g) { o[g.id] = all('b', g).map(function (b) { return b.className; }); }); try { localStorage.setItem(GKEY, JSON.stringify(o)); } catch (e) {} }
+  if (!T) try { var go0 = JSON.parse(localStorage.getItem(GKEY) || '{}'); GRIDS.forEach(function (g) { var bs = all('b', g), o = go0[g.id]; if (!o || o.length !== bs.length) return; bs.forEach(function (b, i) { if (b.className !== o[i]) b.click(); if (b.className !== o[i]) b.className = o[i]; }); }); } catch (e) {}
+  GRIDS.forEach(function (g) {
+    g.setAttribute('role', 'group'); g.setAttribute('aria-label', '눌러서 칠하는 격자');
+    all('b', g).forEach(function (b, i) { b.tabIndex = i ? -1 : 0; b.setAttribute('role', 'button'); b.setAttribute('aria-label', (i + 1) + '번째 칸'); });
+    g.addEventListener('click', function () { setTimeout(gridSave, 0); });
+    g.addEventListener('keydown', function (e) {
+      var bs = all('b', g), i = bs.indexOf(e.target), c = getComputedStyle(g).gridTemplateColumns.split(' ').length, d = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: c, ArrowUp: -c }[e.key]; if (i < 0) return;
+      if (d && bs[i + d]) { e.preventDefault(); e.stopPropagation(); bs[i + d].focus(); } else if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); e.target.click(); }
+    });
+  });
+
+  /* ── 답이 잘리지 않게 칸 너비를 답 길이에 맞춘다 */
+  var cv = document.createElement('canvas').getContext('2d');
+  KEYS.forEach(function (k) {
+    var e = el(k); if (k[1] === ':' || e.tagName !== 'INPUT' || k in SP || /grid/.test(getComputedStyle(e.parentNode).display)) return;
+    cv.font = '700 17px Pretendard,"Malgun Gothic",sans-serif'; e.style.minWidth = Math.min(240, Math.ceil(cv.measureText(String(K[k])).width) + (e.closest('td') ? 14 : 12)) + 'px';
+  });
+
+  /* ── 화면 낭독기용 이름: 표 칸은 줄·열 제목, 줄 속 칸은 바로 앞 글 */
+  function txt(n) { n = n.cloneNode(true); all('.katex-html,annotation,.ak-b,select,script', n).forEach(function (x) { x.remove(); }); return n.textContent.replace(/\s+/g, ' ').trim(); }
+  setTimeout(function () {
+    all('.stage input:not([type=radio]):not([type=checkbox]):not([type=range]),.stage select,.stage textarea').forEach(function (e) {
+      if (e.style.display === 'none' || e.title || e.placeholder && !e.classList.contains('ak-cell') || e.labels && e.labels.length) return;
+      var own = e.getAttribute('aria-label'); if (own && !e.classList.contains('ak-cell')) return;
+      var td = e.closest('td'), name = '', p;
+      if (td) { var tr = td.parentNode, h = tr.closest('table').rows[0].cells[td.cellIndex]; name = (tr.cells[0] !== td ? txt(tr.cells[0]) : '') + ' ' + (h && h !== td ? txt(h) : ''); }
+      if (!name.trim() && e.tagName === 'TEXTAREA') { for (p = e.previousElementSibling; p && !txt(p); p = p.previousElementSibling); name = p ? txt(p) : ''; }
+      if (!name.trim()) { var q = e.closest('.line,p,li,.opt,div'), rg = document.createRange(); rg.setStart(q, 0); rg.setEndBefore(e.closest('.ak-split') || e); var d = document.createElement('div'); d.appendChild(rg.cloneContents()); name = txt(d).slice(-26); }
+      e.setAttribute('aria-label', (name.trim().slice(0, 60) || '답 쓰는 칸') + (own ? ' ' + own : ''));
+    });
+  }, 900);
+  all('.fb').forEach(function (e) { e.setAttribute('role', 'status'); });
+
+  /* ── 예시 답안 단추가 잠긴 까닭을 보여 준다 */
+  if (!T) {
+    var gate0 = window.refreshGates;
+    window.refreshGates = function () {
+      gate0(); all('button[data-need][data-model]').forEach(function (b) {
+        var n = b.nextElementSibling; if (!n || !n.classList.contains('ak-gate')) { n = document.createElement('small'); n.className = 'ak-gate'; b.parentNode.insertBefore(n, b.nextSibling); }
+        var pre = b.dataset.need.split(',').some(function (id) { var e = $id(id); return e.tagName !== 'TEXTAREA' && e.value.trim().length < (+e.dataset.min || 8); });
+        var left = b.dataset.need.split(',').reduce(function (m, id) { var e = $id(id); return Math.max(m, (+e.dataset.min || 8) - e.value.trim().length); }, 0);
+        n.textContent = b.disabled ? (left > 0 ? pre ? '위의 빈칸을 먼저 쓰면 열려요' : '내 생각을 ' + left + '글자 더 쓰면 열려요' : '') : '';
+      });
+    }; refreshGates();
+  }
+
+  /* ── 단계 표시: 형성 평가는 답을 모두 쓴 뒤에만 완료. 휴대폰에서는 새 활동 제목으로 바로 간다 */
+  function full(s) { var ks = unitsIn(s); return ks.length > 0 && ks.every(function (k) { return k.slice(0, 2) === 'c:' ? true : k.slice(0, 2) === 'g:' ? get(k) !== GRID0[k] : k in SP ? CELLS[k].cells.every(function (c) { return c.value.trim(); }) : String(get(k)).trim(); }); }
+  if (typeof stats === 'function') {
+    var stats0 = window.stats, render0 = window.render, scr = all('article.screen');
+    window.stats = function () {
+      stats0();
+      all('#stepNav .st').forEach(function (d) {
+        var s = scr.filter(function (x) { return x.dataset.step === d.dataset.step; }), ok = s.every(function (x) { return x.dataset.need ? isDone(scr.indexOf(x)) : full(x); }), c = d.classList.contains('cur');
+        d.classList.toggle('done', ok); d.tabIndex = 0; d.setAttribute('role', 'button'); c ? d.setAttribute('aria-current', 'step') : d.removeAttribute('aria-current');
+        d.setAttribute('aria-label', d.dataset.step + '단계 ' + (s[0] ? s[0].dataset.stitle : '') + (ok ? ' 완료' : ''));
+      });
+    };
+    window.render = function () {
+      render0(); wide(); var n = document.querySelector('.steps'), c = document.querySelector('.st.cur'); if (n && c) n.scrollLeft = c.offsetLeft - n.offsetLeft - 12;
+      if (innerWidth <= 900) { var s = document.querySelector('.screen.cur'); setTimeout(function () { window.scrollTo({ top: s.getBoundingClientRect().top + scrollY - 8 }); }, 0); }
+    };
+    $id('stepNav').addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('st')) { e.preventDefault(); e.target.click(); } });
+  }
+  /* 옆으로 밀어야 하는 표에는 안내를 붙인다 */
+  function wide() { all('.screen.cur .tscroll').forEach(function (w) { w.classList.toggle('ak-wide', w.scrollWidth > w.clientWidth + 6); }); }
+  window.addEventListener('resize', wide); window.addEventListener('load', wide); setTimeout(function () { if (window.stats) { stats(); } wide(); }, 600);
 
   var st = document.createElement('style');
   st.textContent = '.ak-split{display:inline-flex;flex-wrap:wrap;gap:3px;align-items:center;vertical-align:middle;max-width:100%}'
@@ -935,6 +1133,7 @@ try{if(localStorage.getItem('aimath_rail_off')==='1')toggleRail(true);}catch(e){
     + '.ak-b{display:inline-block;width:0;height:0;position:relative;vertical-align:middle}.ak-b i{position:absolute;left:-10px;top:-22px;width:15px;height:15px;border-radius:50%;font:700 10px/15px sans-serif;text-align:center;color:#fff;pointer-events:none;z-index:2}.ak-b.ok i{background:#178a50}.ak-b.bad i{background:#d33}'
     + 'input.ak-ok,select.ak-ok{border-color:#178a50!important;background:#eaf8f0!important}input.ak-bad,select.ak-bad{border-color:#d33!important;background:#fdeeee!important}input.ak-emp,select.ak-emp{border-color:#e6a100!important;background:#fff8e1!important}'
     + 'label.ak-ok{outline:2px solid #178a50;border-radius:8px}label.ak-bad{outline:2px solid #d33;border-radius:8px}label.ak-emp,label.ak-more{outline:2px dashed #e6a100;border-radius:8px}div.ak-ok{outline:3px solid #178a50}div.ak-bad{outline:3px solid #d33}div.ak-emp{outline:3px dashed #e6a100}'
+    + '.ak-gate{color:#5b6275;font-size:12.5px}.ak-wide::before{content:"표를 옆으로 밀어 보세요 →";position:sticky;left:0;display:block;width:max-content;font-size:12.5px;font-weight:700;color:#3453d8;padding:2px 2px 4px}.st:focus-visible,[role=group] b:focus-visible{outline:3px solid #3453d8;outline-offset:1px}'
     + '.ak-sum{font-weight:700;margin-bottom:4px}.ak-sum small{font-weight:400}.ak-ans{margin-top:6px;padding-top:6px;border-top:1px dashed currentColor;line-height:2}.ak-sl{opacity:.45;margin:0 3px}'
     + '.ak-bar{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:6px 0;padding:6px 8px;border-radius:10px;background:#f3f6ff;border:1px solid #cfd9f7;font-size:13px}.ak-bar button{min-width:32px;height:32px;border:1px solid #c3cdea;border-radius:7px;background:#fff;font:700 15px sans-serif;cursor:pointer}.ak-bar small{color:#556}'
     + '.ak-top{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:0 0 14px;padding:8px 12px;border-radius:10px;background:#fff6ec;border:1px solid #ffd9ad}.ak-top small{color:#8a5a1c}.ak-pb{margin-left:auto;padding:5px 12px!important;flex:none}input.ak-t,select.ak-t,.ak-split .ak-cell.ak-t{color:#c02626!important;font-weight:700}';

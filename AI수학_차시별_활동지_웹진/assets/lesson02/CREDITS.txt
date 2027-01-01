@@ -9,3 +9,4 @@ fig_neuron.jpg, fig_deep.jpg : Higgsfield(GPT Image 2.5) 생성 삽화
 fig_activation.png, fig_perceptron_calc.png, fig_sets.png : matplotlib로 그린 도식 (교과서 17·19쪽 내용)
 qr_playground.png : https://playground.tensorflow.org 로 연결되는 QR 코드 (segno)
 ../thumbs/L02_02.jpg : YTN 사이언스 영상(xY1lwS381lM)의 유튜브 썸네일
+fig_perceptron_calc_web.png, fig_activation_web.png, fig_sets_web.png : 위 도식을 글자를 키워 matplotlib로 다시 그린 웹 전용 그림

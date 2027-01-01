@@ -1,8 +1,8 @@
 16차시 이미지 출처
 - photo_history.jpg: Jacques Hadamard — 퍼블릭 도메인
   https://commons.wikimedia.org/wiki/File:Hadamard2.jpg
-- fig_t.jpg, fig_q1.jpg, fig_s.jpg: 교과서 94쪽 바다거북 사진(base_palace.jpg)에 R+tJ, sR을 실제로 계산해 만든 그림(교과서 95쪽 확인하기 1 형식)
-- fig_boki.jpg, fig_q3.jpg: 교과서 97쪽 보기·확인하기 3 그림을 matplotlib로 다시 그림
+- fig_t.jpg, fig_q1.jpg, fig_s.jpg, web_org.jpg, web_t_*.jpg, web_q1_*.jpg, web_s_*.jpg: 교과서 94쪽 바다거북 사진(base_palace.jpg)에 R+tJ, sR을 실제로 계산해 만든 그림(교과서 95쪽 확인하기 1 형식)
+- fig_boki.jpg, fig_q3.jpg, web_q3_*.png: 교과서 97쪽 보기·확인하기 3 그림을 matplotlib로 다시 그림
 - qr_photopea.png: Photopea(온라인 사진 편집기) 주소 — 지도서 169쪽 지도 TIP(프로그램으로 밝기 변환·필터 적용)
 - base_palace.jpg: 씨마스 『인공지능 수학』(2022 개정) 교과서 94쪽 수록 이미지(교과서 PDF에서 추출), 원출처 셔터스톡(교과서 214쪽 사진 자료 출처)
 - base_small.jpg: base_palace.jpg(교과서 94쪽 사진)를 줄인 웹 밝기 실험실 바탕 사진

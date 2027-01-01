@@ -7,3 +7,4 @@
 - fig_expert.jpg, fig_dog.jpg: Higgsfield(gpt_image_2_5) 생성 삽화
 - fig_symbols.png, fig_flow_linear.png, fig_flow_quad.png: 교과서 28·29쪽 그림을 matplotlib로 다시 그림
 - qr_dog.png: https://interactive.hankookilbo.com/v/e4fe0c1ef9294bdbb8e34c3b326ec2ed/ (한국일보 「나에게 맞는 강아지 찾기」, 교과서 27쪽 QR과 같은 곳)
+- fig_symbols_web.png, fig_flow_linear_web.png, fig_flow_quad_web.png: 위 그림을 글자를 키워 다시 그린 웹 전용 그림 · fig_expert_web.png: 위 생성 삽화에 이름표와 화살표를 고쳐 넣은 그림
