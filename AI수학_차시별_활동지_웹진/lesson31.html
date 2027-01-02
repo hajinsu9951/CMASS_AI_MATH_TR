@@ -304,8 +304,8 @@
     <div class="part"><div class="part-h"><span class="part-n">1</span><div><b>미분계수의 부호와 크기로 갱신하기</b><small>교과서 167쪽</small></div></div>
       <div class="fig">
         <div><img src="assets/lesson31/fig_sign_web.jpg" alt="손실함수의 그래프에서 미분계수가 음수인 두 점과 양수인 두 점, 각 점에서 a를 갱신하는 화살표"></div>
-        <div><div class="line">\(L(a)\)가 \(a=\gamma\)(교과서에서는 \(g\))에서 최소이면 \(L'(\gamma)=\) <input class="blank-in" id="g0" style="width:30px" data-min="1"></div>
-          <div class="line">➊ \(L'(a_0)<0\Rightarrow a_0\) <input class="blank-in" id="s1" style="width:26px" data-min="1"> \(\gamma\Rightarrow a\)의 값이 <input class="blank-in" id="s2" style="width:40px" data-min="1">지도록 / \(L'(a_0)>0\Rightarrow a_0\) <input class="blank-in" id="s3" style="width:26px" data-min="1"> \(\gamma\Rightarrow\) <input class="blank-in" id="s4" style="width:40px" data-min="1">지도록</div>
+        <div><div class="line">\(L(a)\)가 \(a=g\)에서 최소이면 \(L'(g)=\) <input class="blank-in" id="g0" style="width:30px" data-min="1"></div>
+          <div class="line">➊ \(L'(a_0)<0\Rightarrow a_0\) <input class="blank-in" id="s1" style="width:26px" data-min="1"> \(g\Rightarrow a\)의 값이 <input class="blank-in" id="s2" style="width:40px" data-min="1">지도록 / \(L'(a_0)>0\Rightarrow a_0\) <input class="blank-in" id="s3" style="width:26px" data-min="1"> \(g\Rightarrow\) <input class="blank-in" id="s4" style="width:40px" data-min="1">지도록</div>
           <div class="line">➋ \(|L'(a_0)|\)가 클수록 <input class="blank-in" id="z1" style="width:30px" data-min="1"> 폭으로, 작을수록 <input class="blank-in" id="z2" style="width:30px" data-min="1"> 폭으로 갱신</div>
           <p style="margin:6px 0 0">→ \(a_1-a_0=-kL'(a_0)\) (\(k>0\)), 즉 \(a_1=a_0-kL'(a_0)\)</p>
           <div class="line">이 식을 경사하강법의 <input class="blank-in" id="e1" style="width:110px" data-min="4">이라 하고, 양의 상수 \(k\)를 <input class="blank-in" id="e2" style="width:60px" data-min="2">이라 한다.</div></div>
@@ -465,7 +465,7 @@ gdLoad();
 function chk1(){const ok=ex('r1',/^6a-6$/)&&near('r2',-6)&&near('r3',0);fb('fb1',ok,ok?'정답! \\(L\'(a)=2\\times3a-6=6a-6\\), \\(L\'(1)=0\\)이므로 \\(a=1\\)에서 최소':'\\(f(x)=ax^2+bx+c\\)이면 \\(f\'(t)=2at+b\\)예요.');}
 function chkA(){const ok1=near('g0',0)&&ex('s1',/^<$/)&&has('s2',/커|크/)&&ex('s3',/^>$/)&&has('s4',/작/)&&has('z1',/큰|크/)&&has('z2',/작/)&&has('e1',/학습을\s*위한\s*식/)&&has('e2',/학습률/),
   ok2=has('o1',/초깃값|초기값/)&&near('o2',0)&&ex('o3',/^a-kL'\(a\)$/)&&ex('h1',/^6a-2$/)&&near('h2',2.2)&&near('k1',1.5),ok3=near('t1',-2.4)&&near('t2',0.84)&&near('t3',-0.96)&&near('t4',0.936)&&near('t5',-0.384);
-  fb('fbA',ok1&&ok2&&ok3,(ok1?'✔ 부호로 방향, 크기로 폭, 학습을 위한 식·학습률 ':'그림에서 미분계수가 음수인 점이 \\(\\gamma\\)의 어느 쪽에 있는지, 화살표의 방향과 길이는 어떤지 봐요. 두 이름은 교과서 167쪽 아래에 있어요. ')+(ok2?'✔ 순서도·\\(2.2\\)·\\(k=\\frac{3}{2}\\) ':'순서도는 교과서 168쪽을 다시 봐요. 함께 하기 3은 \\(L\'(5)\\)를 먼저 구하고, 확인하기 4는 \\(12=-9-kL\'(-9)\\)로 놓아요. ')+(ok3?'✔ \\(0.84,\\ 0.936\\) — 1에 가까워져요':'표: \\(L\'(a)=6a-6\\)에 \\(0.6\\)을 넣고, \\(a_2=a_1-0.1\\times L\'(a_1)\\)을 계산해요.'));}
+  fb('fbA',ok1&&ok2&&ok3,(ok1?'✔ 부호로 방향, 크기로 폭, 학습을 위한 식·학습률 ':'그림에서 미분계수가 음수인 점이 \\(g\\)의 어느 쪽에 있는지, 화살표의 방향과 길이는 어떤지 봐요. 두 이름은 교과서 167쪽 아래에 있어요. ')+(ok2?'✔ 순서도·\\(2.2\\)·\\(k=\\frac{3}{2}\\) ':'순서도는 교과서 168쪽을 다시 봐요. 함께 하기 3은 \\(L\'(5)\\)를 먼저 구하고, 확인하기 4는 \\(12=-9-kL\'(-9)\\)로 놓아요. ')+(ok3?'✔ \\(0.84,\\ 0.936\\) — 1에 가까워져요':'표: \\(L\'(a)=6a-6\\)에 \\(0.6\\)을 넣고, \\(a_2=a_1-0.1\\times L\'(a_1)\\)을 계산해요.'));}
 function chkB(){const ok1=near('c1',1)&&near('c2',0)&&has('c3',/근사|근삿/),ok2=near('f1',0)&&near('f2',-0.1)&&near('f3',-0.11)&&ex('f4',/^-0\.11x$/);
   fb('fbB',ok1&&ok2,(ok1?'✔ \\(a\\to1\\), \\(L\'(a)\\to0\\), 근사적 ':'그림에서 점이 모이는 곳의 \\(a\\)의 값과 그 점에서의 접선을 살펴보고, 교과서 170쪽 지식 Plus를 다시 읽어요. ')+(ok2?'함께 하기 4 ✔ \\(|L\'(a_3)|=0.05<0.1\\) → \\(f(x)=-0.11x\\)':'함께 하기 4: \\(L\'(a)=45a+5\\), \\(a_1=1-0.02\\times L\'(1)\\)이에요.'));}
 function chkF(){const ok1=near('p1',1)&&near('p2',1.5),ok2=near('q1',0.9744),ok3=near('w1',2)&&radio('w2')==='o';
