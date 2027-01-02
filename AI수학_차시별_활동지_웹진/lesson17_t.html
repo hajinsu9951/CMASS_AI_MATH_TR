@@ -109,9 +109,9 @@
   .link:hover{border-color:var(--p);box-shadow:0 10px 24px -12px rgba(52,83,216,.4);transform:translateY(-2px)}
   .link .th{aspect-ratio:3/2;background:#eef0f5;overflow:hidden} .link .th img{width:100%;height:100%;object-fit:cover;display:block}
   .link .bd{padding:10px 12px 12px}
-  .link .k{font-size:10.5px;font-weight:700;color:#fff;background:var(--muted);border-radius:6px;padding:1px 7px;margin-right:5px}
+  .link .k{font-size:12px;font-weight:700;color:#fff;background:var(--muted);border-radius:6px;padding:1px 7px;margin-right:5px}
   .link .k.v{background:#d13c3c}.link .k.t{background:var(--ok)}.link .k.s{background:var(--p)}.link .k.g{background:#111}.link .k.n{background:var(--acc)}.link .k.d{background:#6b4f2a}
-  .link .src{font-size:10.5px;color:var(--muted)}
+  .link .src{font-size:12px;color:var(--muted)}
   .link b{display:block;font-size:14.5px;margin-top:4px;line-height:1.35}
   .link p{margin:4px 0 0;font-size:12.5px;color:var(--muted);line-height:1.5}
   .link .task{margin-top:7px;font-size:12.5px;color:var(--ink2);background:#f6f7fb;border-radius:8px;padding:6px 8px;line-height:1.5}
@@ -255,8 +255,8 @@
 <body>
 
 <div class="topbar"><div class="in">
-  <a class="home" href="index.html" title="메인으로" aria-label="메인으로"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg><span>메인</span></a>
-  <div class="brand"><a href="index.html">인공지능 수학 · 차시별 학습 활동지</a><strong>17차시 이미지 데이터 처리 (2)</strong></div>
+  <a class="home" href="teacher.html" title="메인으로" aria-label="메인으로"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg><span>메인</span></a>
+  <div class="brand"><a href="teacher.html">인공지능 수학 · 차시별 학습 활동지</a><strong>17차시 이미지 데이터 처리 (2)</strong></div>
 <!-- 위 차시 이동 시작 --><span class="topnav" style="display:flex;gap:6px"><a href="lesson16_t.html" title="16차시 이미지 데이터 처리 (1)" style="padding:4px 9px;border:1px solid var(--line,#dde3ee);border-radius:8px;text-decoration:none;color:inherit;font-size:13px;white-space:nowrap">◀ 16차시</a><a href="lesson18_t.html" title="18차시 전치행렬과 이미지 변환" style="padding:4px 9px;border:1px solid var(--line,#dde3ee);border-radius:8px;text-decoration:none;color:inherit;font-size:13px;white-space:nowrap">18차시 ▶</a></span><!-- 위 차시 이동 끝 -->
   <div class="prog"><div class="bar"><i id="barFill"></i></div><small id="progTxt">0 / 0</small></div>
   <div class="tools">
@@ -410,7 +410,7 @@
       <tr><td class="l">아다마르 곱으로 두 이미지에서 일부를 가져와 합성할 수 있다.</td><td><label><input type="radio" name="sc3" value="3">○</label><label><input type="radio" name="sc3" value="2">△</label><label><input type="radio" name="sc3" value="1">×</label></td></tr></table>
     <details class="teacher"><summary>🔑 교사용 — 정답과 지도 포인트 (지도서 근거)</summary><div class="ans">
       <b>정답</b> ① 곱하는, \(170,\ 147\) ② \(R_1=G_1=B_1\) / \(170,\ 147\) / 확인하기 4: \(\begin{pmatrix}108&48&48\\150&108&48\\150&150&108\end{pmatrix}\) / \(1,\ 0\) ③ 바꾼 / 함께 하기 2: 제3행 00111100, 제6행 11111111, 나머지 행은 모두 0 ⑤ \(X,\ Y\) / ㄷ, ㄴ, ㄱ / 확인하기 6: 제3행 00111111, 제6행 00111111<br>
-      <b>지도상의 유의점</b> 흑백 이미지 데이터를 나타낸 세 행렬은 같은 위치의 성분끼리 값이 같음을 알게 한다(지도서 170쪽). 두 이미지 행렬의 각 픽셀의 색 정보에 적당한 가중치를 일정하게 곱하여 더하면 두 이미지를 합성할 수 있음을 알게 한다(지도서 171쪽). 아다마르 곱과 행렬의 덧셈, 뺄셈으로 두 이미지에서 일부를 가져와 합성하는 원리를 이해하게 하고, 행렬 \(P\)의 역할을 알게 한다(지도서 172~173쪽). 확인하기 5의 그림은 교과서 99쪽 사진 \(X,\ Y\)에 \(\alpha X+(1-\alpha)Y\)를 실제로 계산해 만든 그림이다(답은 교과서와 기호는 같지만 가중치 순서를 바꾼 변형 문항).
+      <b>지도상의 유의점</b> 흑백 이미지 데이터를 나타낸 세 행렬은 같은 위치의 성분끼리 값이 같음을 알게 한다(지도서 170쪽). 두 이미지 행렬의 각 픽셀의 색 정보에 적당한 가중치를 일정하게 곱하여 더하면 두 이미지를 합성할 수 있음을 알게 한다(지도서 171쪽). 아다마르 곱과 행렬의 덧셈, 뺄셈으로 두 이미지에서 일부를 가져와 합성하는 원리를 이해하게 하고, 행렬 \(P\)의 역할을 알게 한다(지도서 172~173쪽). 확인하기 5의 그림은 교과서 99쪽 사진 \(X,\ Y\)에 \(\alpha X+(1-\alpha)Y\)를 실제로 계산해 만든 그림이다(교과서의 가중치 순서와 보기 순서를 모두 바꾼 변형 문항이라 답의 기호 ㄷ, ㄴ, ㄱ은 교과서와 같다).
     </div></details>
   </div>
 </article>
@@ -425,7 +425,7 @@
       <a class="link" href="https://imagecolorizer.com/" target="_blank" rel="noopener"><div class="th"><img src="assets/thumbs/L17_01.jpg" alt=""></div><div class="bd"><span class="k t">조작 활동 · QR</span><span class="src">Image Colorizer · 지도서 170쪽 보충 자료</span><b>흑백 사진을 컬러로 변환</b><p>인공지능이 흑백 사진에 색을 입힌다.</p><div class="task">과제: 같은 사진을 두 번 변환해 색이 같은지 비교하기</div></div></a>
       <a class="link" href="https://www.aitimes.com/news/articleView.html?idxno=131505" target="_blank" rel="noopener"><div class="th"><img src="assets/thumbs/L17_02.jpg" alt=""></div><div class="bd"><span class="k d">읽기 자료</span><span class="src">AI타임스 · 지도서 172쪽 읽기 자료</span><b>AI가 부리는 마법…100년 전 영화필름 복원</b><p>흑백 영상을 인공지능으로 4K 컬러로 복원한 이야기.</p><div class="task">과제: 복원 과정에서 인공지능이 ‘추측’해야 하는 정보가 무엇인지 쓰기</div></div></a>
       <a class="link" href="https://hajinsu9951.github.io/AI_MATH/assets/worksheets/image/%ED%99%9C%EB%8F%995_%EC%82%AC%EC%A7%84%ED%95%A9%EC%84%B1.pdf" target="_blank" rel="noopener"><div class="th"><img src="assets/thumbs/L17_03.jpg" alt=""></div><div class="bd"><span class="k g">활동지</span><span class="src">AI_MATH · 대전대신고 하진수</span><b>활동 5 「사진 합성」 (PDF)</b><p>가중치와 마스크 행렬로 두 사진을 합성하는 활동지.</p><div class="task">과제: 내가 만든 \(P\)로 합성한 결과를 그림으로 그리기</div></div></a>
-      <a class="link" href="https://tjdgus1121.github.io/%EC%9D%B4%EB%AF%B8%EC%A7%80/02_%ED%96%89%EB%A0%AC%EA%B3%BC_%EC%9D%B4%EB%AF%B8%EC%A7%80%EB%B3%80%ED%99%98/activity5_image_merge.html" target="_blank" rel="noopener"><div class="th"><img src="assets/thumbs/L17_11.jpg" alt=""></div><div class="bd"><span class="k t">조작 활동</span><span class="src">황성현 · 인공지능 수학 웹앱</span><b>픽셀 데이터와 이미지 합성 (블렌더)</b><p>두 사진을 올리고 합성 비율 α를 바꾸면 ‘이미지1×(1−α)+이미지2×α’로 섞인 결과가 바로 보입니다.</p><div class="task">과제: α를 0, 0.5, 1로 바꾸며 결과를 관찰하고, 교과서 99쪽의 합성식에서 가중치가 1에 가까울수록 어느 이미지가 더 뚜렷해지는지 설명해 보자.</div></div></a>
+      <a class="link" href="https://tjdgus1121.github.io/%EC%9D%B4%EB%AF%B8%EC%A7%80/02_%ED%96%89%EB%A0%AC%EA%B3%BC_%EC%9D%B4%EB%AF%B8%EC%A7%80%EB%B3%80%ED%99%98/activity5_image_merge.html" target="_blank" rel="noopener"><div class="th"><img src="assets/thumbs/L17_11.jpg" alt=""></div><div class="bd"><span class="k t">조작 활동</span><span class="src">황성현 · 인공지능 수학 웹앱</span><b>픽셀 데이터와 이미지 합성 (블렌더)</b><p>두 사진을 올리고 합성 비율 α를 바꾸면 ‘이미지1×(1−α)+이미지2×α’로 섞인 결과가 바로 보입니다. (교과서의 식과 \(\alpha\)의 자리가 반대입니다.)</p><div class="task">과제: α를 0, 0.5, 1로 바꾸며 결과를 관찰하고, 교과서 99쪽의 합성식에서 가중치가 1에 가까울수록 어느 이미지가 더 뚜렷해지는지 설명해 보자.</div></div></a>
       <a class="link" href="https://tjdgus1121.github.io/%EC%9D%B4%EB%AF%B8%EC%A7%80/01_%EC%9D%B4%EB%AF%B8%EC%A7%80%EC%99%80_RGB/activity4_rgb_channels.html" target="_blank" rel="noopener"><div class="th"><img src="assets/thumbs/L17_12.jpg" alt=""></div><div class="bd"><span class="k t">조작 활동</span><span class="src">황성현 · 인공지능 수학 웹앱 · AI_MATH 15차시 수록</span><b>RGB 채널 분리기 — 흑백 변환 비교</b><p>사진을 R·G·B 채널로 나누고, 밝기를 계산하는 여러 방식으로 흑백 이미지를 만들어 비교합니다.</p><div class="task">과제: 세 값의 평균 (R+G+B)/3으로 만든 흑백 이미지와 다른 방식의 흑백 이미지를 비교하고, 흑백 이미지를 다시 컬러로 되돌리기 어려운 까닭을 설명해 보자.</div></div></a>
       <a class="link" href="https://ecodings.github.io/alpha-blending/" target="_blank" rel="noopener"><div class="th"><img src="assets/thumbs/L17_31.jpg" alt=""></div><div class="bd"><span class="k t">조작 활동</span><span class="src">ecodings</span><b>알파 블렌딩으로 이미지 합성하기</b><p>가중치를 \(0\)부터 \(1\)까지 바꾸며 두 이미지를 합성하고, 누른 곳의 계산식을 확인합니다.</p><div class="task">과제: 가중치를 \(0.2\)와 \(0.8\)로 바꾸어 같은 픽셀의 값을 비교하고, 어느 이미지가 더 선명하게 보이는지 식으로 설명해 보자.</div></div></a>
       <a class="link" href="https://eggplan-choi.github.io/3_image/partial-image-merge.html" target="_blank" rel="noopener"><div class="th"><img src="assets/thumbs/L17_41.jpg" alt=""></div><div class="bd"><span class="k t">조작 활동</span><span class="src">인공지능수학 수업 자료 (깃허브 eggplan-choi)</span><b>두 이미지의 일부 합성 — 아다마르 곱</b><p>성분이 \(0\)과 \(1\)인 행렬로 두 이미지에서 가져올 부분을 정하고, 아다마르 곱으로 합성합니다.</p><div class="task">과제: ‘거실 TV 속 설산’에서 행렬 \(P\)의 성분을 하나 바꾸어 보고, 바뀐 픽셀이 어느 이미지에서 왔는지 식으로 설명해 보자.</div></div></a>

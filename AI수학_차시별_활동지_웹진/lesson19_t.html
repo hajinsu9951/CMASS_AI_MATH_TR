@@ -109,9 +109,9 @@
   .link:hover{border-color:var(--p);box-shadow:0 10px 24px -12px rgba(52,83,216,.4);transform:translateY(-2px)}
   .link .th{aspect-ratio:3/2;background:#eef0f5;overflow:hidden} .link .th img{width:100%;height:100%;object-fit:cover;display:block}
   .link .bd{padding:10px 12px 12px}
-  .link .k{font-size:10.5px;font-weight:700;color:#fff;background:var(--muted);border-radius:6px;padding:1px 7px;margin-right:5px}
+  .link .k{font-size:12px;font-weight:700;color:#fff;background:var(--muted);border-radius:6px;padding:1px 7px;margin-right:5px}
   .link .k.v{background:#d13c3c}.link .k.t{background:var(--ok)}.link .k.s{background:var(--p)}.link .k.g{background:#111}.link .k.n{background:var(--acc)}.link .k.d{background:#6b4f2a}
-  .link .src{font-size:10.5px;color:var(--muted)}
+  .link .src{font-size:12px;color:var(--muted)}
   .link b{display:block;font-size:14.5px;margin-top:4px;line-height:1.35}
   .link p{margin:4px 0 0;font-size:12.5px;color:var(--muted);line-height:1.5}
   .link .task{margin-top:7px;font-size:12.5px;color:var(--ink2);background:#f6f7fb;border-radius:8px;padding:6px 8px;line-height:1.5}
@@ -248,8 +248,8 @@
 <body>
 
 <div class="topbar"><div class="in">
-  <a class="home" href="index.html" title="메인으로" aria-label="메인으로"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg><span>메인</span></a>
-  <div class="brand"><a href="index.html">인공지능 수학 · 차시별 학습 활동지</a><strong>19차시 해밍 거리와 손글씨 인식</strong></div>
+  <a class="home" href="teacher.html" title="메인으로" aria-label="메인으로"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg><span>메인</span></a>
+  <div class="brand"><a href="teacher.html">인공지능 수학 · 차시별 학습 활동지</a><strong>19차시 해밍 거리와 손글씨 인식</strong></div>
 <!-- 위 차시 이동 시작 --><span class="topnav" style="display:flex;gap:6px"><a href="lesson18_t.html" title="18차시 전치행렬과 이미지 변환" style="padding:4px 9px;border:1px solid var(--line,#dde3ee);border-radius:8px;text-decoration:none;color:inherit;font-size:13px;white-space:nowrap">◀ 18차시</a><a href="lesson20_t.html" title="20차시 행렬의 곱셈과 다층 퍼셉트론" style="padding:4px 9px;border:1px solid var(--line,#dde3ee);border-radius:8px;text-decoration:none;color:inherit;font-size:13px;white-space:nowrap">20차시 ▶</a></span><!-- 위 차시 이동 끝 -->
   <div class="prog"><div class="bar"><i id="barFill"></i></div><small id="progTxt">0 / 0</small></div>
   <div class="tools">
@@ -393,7 +393,7 @@
       <tr><td class="l">해밍 거리로 가장 유사한 이미지를 찾을 수 있다.</td><td><label><input type="radio" name="sc2" value="3">○</label><label><input type="radio" name="sc2" value="2">△</label><label><input type="radio" name="sc2" value="1">×</label></td></tr>
       <tr><td class="l">해밍 거리로 손글씨 숫자를 분류하는 원리를 설명할 수 있다.</td><td><label><input type="radio" name="sc3" value="3">○</label><label><input type="radio" name="sc3" value="2">△</label><label><input type="radio" name="sc3" value="1">×</label></td></tr></table>
     <details class="teacher"><summary>🔑 교사용 — 정답과 지도 포인트 (지도서 근거)</summary><div class="ans">
-      <b>정답</b> ① \((j,\ i)\), \(AB=\begin{pmatrix}4&1\\1&0\end{pmatrix}\) ② 다른, 작을 / 확인하기 1: \(4\) / 확인하기 2: \(3,\ 2,\ 1\) → \(l_2,\ l_3\) / 함께 하기 1: \(3,\ 4,\ 7\) → A와 B / 확인하기 3: \(12,\ 7,\ 5\) → B, C / 서로 같은 ③ \(4,\ 5,\ 14\) → 1 ⑤ 유사하다, 구할 수 없다 / 확인하기 4: \(E\) = 100011, 101011, 111011, 111011, 111011, 111011, \(H(E,A)=6,\ H(E,B)=7,\ H(E,C)=10\) → 1 / 스스로 하기 예시: \(H(F,A)=7,\ H(F,B)=4,\ H(F,C)=15\) → 4 (학생 그림에 따라 다름)<br>
+      <b>정답</b> ① \((j,\ i)\), \(AB=\begin{pmatrix}4&1\\1&0\end{pmatrix}\) ② 다른, 작을 / 확인하기 1: \(4\) / 확인하기 2: \(3,\ 2,\ 1\) → \(l_2,\ l_3\) / 함께 하기 1: \(3,\ 4,\ 7\) → A와 B / 확인하기 3: \(12,\ 7,\ 5\) → B, C / 서로 같은 ③ \(4,\ 5,\ 14\) → 1 ⑤ 유사하다, 구할 수 없다 / 확인하기 4: \(E\) = 100011, 101011, 111011, 111011, 111011, 111011, \(H(E,A)=6,\ H(E,B)=7,\ H(E,C)=10\) → 1 / 스스로 하기 예시: \(H(F,A)=6,\ H(F,B)=3,\ H(F,C)=14\) → 4 (학생 그림에 따라 다름)<br>
       <b>지도상의 유의점</b> 해밍 거리를 문자열에서 행렬로 확장할 때, 행렬을 한 줄로 나열해 문자열로 만든 후 계산하거나 같은 위치의 성분끼리 비교할 수 있음을 설명한다(지도서 183쪽). 세 데이터 1, 4, 5만으로는 잘못 판단할 수 있으므로 데이터가 충분히 많아야 함을 인지하게 한다(지도서 184쪽). MNIST 6만 개의 행렬과 입력된 손글씨의 해밍 거리를 모두 구해 가장 작은 행렬들이 나타내는 숫자를 찾는 과정을 이해하게 한다(지도서 184쪽 지도 TIP).
     </div></details>
   </div>
@@ -596,7 +596,7 @@ try{if(localStorage.getItem('aimath_rail_off')==='1')toggleRail(true);}catch(e){
 </script>
 <!-- 자동 저장·답안 내려받기 끝 -->
 <!-- 칸별 채점·교사용 정답 시작 -->
-<script>window.AK={t:1,d:"eyJrIjp7Im0xIjoiNCIsIm0yIjoiMSIsIm0zIjoiMSIsIm00IjoiMCIsImsyYSI6IjMiLCJrMmIiOiIyIiwiazJjIjoiMSIsImgxIjoiMyIsImgyIjoiNCIsImgzIjoiNyIsImg0IjoiMTIiLCJoNSI6IjciLCJoNiI6IjUiLCJkMSI6IjQiLCJkMiI6IjUiLCJkMyI6IjE0IiwiaGUxIjoiNiIsImhlMiI6IjciLCJoZTMiOiIxMCIsImsxIjoiNCIsInI6aDciOiJCQyIsInI6ZGoiOiIxIiwicjpmMSI6IuycoCIsInI6ZjIiOiLsl4YiLCJyOmVqIjoiMSIsInIxIjoiaiwgaSIsInMxIjoi64uk66W4IiwiczIiOiLsnpHsnYQiLCJxMCI6IuqwmeydgCIsImUxIjoiMTAwMDExIiwiZTIiOiIxMDEwMTEiLCJlMyI6IjExMTAxMSIsImU0IjoiMTExMDExIiwiZTUiOiIxMTEwMTEiLCJlNiI6IjExMTAxMSIsImc6ZzYiOiIxMTExMTEsMTAxMDExLDEwMTAxMSwxMDAwMDEsMTExMDExLDExMTAxMSJ9LCJtIjp7ImNoazEiOlsibTEiLCJtMiIsIm0zIiwibTQiLCJyMSJdLCJjaGtIIjpbImsyYSIsImsyYiIsImsyYyIsImgxIiwiaDIiLCJoMyIsImg0IiwiaDUiLCJoNiIsImsxIiwicjpoNyIsInMxIiwiczIiLCJxMCJdLCJjaGtEIjpbImQxIiwiZDIiLCJkMyIsInI6ZGoiXSwiY2hrRiI6WyJoZTEiLCJoZTIiLCJoZTMiLCJyOmYxIiwicjpmMiIsInI6ZWoiLCJlMSIsImUyIiwiZTMiLCJlNCIsImU1IiwiZTYiLCJnOmc2Il19LCJzIjp7ImUxIjoiIiwiZTIiOiIiLCJlMyI6IiIsImU0IjoiIiwiZTUiOiIiLCJlNiI6IiIsInIxIjoiLCAifSwiciI6eyJzMSI6IuuLpOuluHzshJzroZzri6Trpbh87J287LmY7ZWY7KeA7JWK64qUfOqwmeyngOyViuydgHzsg4HsnbTtlZx864+Z7J287ZWY7KeA7JWK7J2AIiwiczIiOiLsnpHsnYR87J6R7Jy866m07J6R7J2EfOyekeyVhOyniHzsoIHsnYR864Ku7J2EIiwicTAiOiLqsJnsnYB87ISc66Gc6rCZ7J2AfOuYkeqwmeydgHzrj5nsnbztlZx87J287LmY7ZWY64qUfOyZhOyghO2eiOqwmeydgHzsmYTsoITtnojsnbzsuZjtlZjripR87ISc66Gc7J287LmY7ZWY64qUIn19"};</script>
+<script>window.AK={t:1,d:"eyJrIjp7Im0xIjoiNCIsIm0yIjoiMSIsIm0zIjoiMSIsIm00IjoiMCIsImsyYSI6IjMiLCJrMmIiOiIyIiwiazJjIjoiMSIsImgxIjoiMyIsImgyIjoiNCIsImgzIjoiNyIsImg0IjoiMTIiLCJoNSI6IjciLCJoNiI6IjUiLCJkMSI6IjQiLCJkMiI6IjUiLCJkMyI6IjE0IiwiaGUxIjoiNiIsImhlMiI6IjciLCJoZTMiOiIxMCIsImsxIjoiNCIsInI6aDciOiJCQyIsInI6ZGoiOiIxIiwicjpmMSI6IuycoCIsInI6ZjIiOiLsl4YiLCJyOmVqIjoiMSIsInIxIjoiaiwgaSIsInMxIjoi64uk66W4IiwiczIiOiLsnpHsnYQiLCJxMCI6IuqwmeydgCIsImUxIjoiMTAwMDExIiwiZTIiOiIxMDEwMTEiLCJlMyI6IjExMTAxMSIsImU0IjoiMTExMDExIiwiZTUiOiIxMTEwMTEiLCJlNiI6IjExMTAxMSIsImc6ZzYiOiIxMTEwMTEsMTEwMDExLDEwMTAxMSwxMDAwMDEsMTExMDExLDExMTAxMSJ9LCJtIjp7ImNoazEiOlsibTEiLCJtMiIsIm0zIiwibTQiLCJyMSJdLCJjaGtIIjpbImsyYSIsImsyYiIsImsyYyIsImgxIiwiaDIiLCJoMyIsImg0IiwiaDUiLCJoNiIsImsxIiwicjpoNyIsInMxIiwiczIiLCJxMCJdLCJjaGtEIjpbImQxIiwiZDIiLCJkMyIsInI6ZGoiXSwiY2hrRiI6WyJoZTEiLCJoZTIiLCJoZTMiLCJyOmYxIiwicjpmMiIsInI6ZWoiLCJlMSIsImUyIiwiZTMiLCJlNCIsImU1IiwiZTYiLCJnOmc2Il19LCJzIjp7ImUxIjoiIiwiZTIiOiIiLCJlMyI6IiIsImU0IjoiIiwiZTUiOiIiLCJlNiI6IiIsInIxIjoiLCAifSwiciI6eyJzMSI6IuuLpOuluHzshJzroZzri6Trpbh87J287LmY7ZWY7KeA7JWK64qUfOqwmeyngOyViuydgHzsg4HsnbTtlZx864+Z7J287ZWY7KeA7JWK7J2AIiwiczIiOiLsnpHsnYR87J6R7Jy866m07J6R7J2EfOyekeyVhOyniHzsoIHsnYR864Ku7J2EIiwicTAiOiLqsJnsnYB87ISc66Gc6rCZ7J2AfOuYkeqwmeydgHzrj5nsnbztlZx87J287LmY7ZWY64qUfOyZhOyghO2eiOqwmeydgHzsmYTsoITtnojsnbzsuZjtlZjripR87ISc66Gc7J287LmY7ZWY64qUIn19"};</script>
 <script>
 /* 한 칸에 값 하나 + 칸별 채점(학생용) / 누르면 정답(교사용) — 2027-01-01 사용자 요청
    정답표는 _도구/answer_keys.json. add_credits.py가 각 차시 페이지 맨 끝(answer_export.js 뒤)에 넣는다.

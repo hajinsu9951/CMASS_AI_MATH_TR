@@ -109,9 +109,9 @@
   .link:hover{border-color:var(--p);box-shadow:0 10px 24px -12px rgba(52,83,216,.4);transform:translateY(-2px)}
   .link .th{aspect-ratio:3/2;background:#eef0f5;overflow:hidden} .link .th img{width:100%;height:100%;object-fit:cover;display:block}
   .link .bd{padding:10px 12px 12px}
-  .link .k{font-size:10.5px;font-weight:700;color:#fff;background:var(--muted);border-radius:6px;padding:1px 7px;margin-right:5px}
+  .link .k{font-size:12px;font-weight:700;color:#fff;background:var(--muted);border-radius:6px;padding:1px 7px;margin-right:5px}
   .link .k.v{background:#d13c3c}.link .k.t{background:var(--ok)}.link .k.s{background:var(--p)}.link .k.g{background:#111}.link .k.n{background:var(--acc)}.link .k.d{background:#6b4f2a}
-  .link .src{font-size:10.5px;color:var(--muted)}
+  .link .src{font-size:12px;color:var(--muted)}
   .link b{display:block;font-size:14.5px;margin-top:4px;line-height:1.35}
   .link p{margin:4px 0 0;font-size:12.5px;color:var(--muted);line-height:1.5}
   .link .task{margin-top:7px;font-size:12.5px;color:var(--ink2);background:#f6f7fb;border-radius:8px;padding:6px 8px;line-height:1.5}
@@ -242,8 +242,8 @@
 <body>
 
 <div class="topbar"><div class="in">
-  <a class="home" href="index.html" title="메인으로" aria-label="메인으로"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg><span>메인</span></a>
-  <div class="brand"><a href="index.html">인공지능 수학 · 차시별 학습 활동지</a><strong>7차시 텍스트 데이터 표현 (1)</strong></div>
+  <a class="home" href="teacher.html" title="메인으로" aria-label="메인으로"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg><span>메인</span></a>
+  <div class="brand"><a href="teacher.html">인공지능 수학 · 차시별 학습 활동지</a><strong>7차시 텍스트 데이터 표현 (1)</strong></div>
 <!-- 위 차시 이동 시작 --><span class="topnav" style="display:flex;gap:6px"><a href="lesson06_t.html" title="6차시 인공지능의 편향" style="padding:4px 9px;border:1px solid var(--line,#dde3ee);border-radius:8px;text-decoration:none;color:inherit;font-size:13px;white-space:nowrap">◀ 6차시</a><a href="lesson08_t.html" title="8차시 텍스트 데이터 표현 (2)" style="padding:4px 9px;border:1px solid var(--line,#dde3ee);border-radius:8px;text-decoration:none;color:inherit;font-size:13px;white-space:nowrap">8차시 ▶</a></span><!-- 위 차시 이동 끝 -->
   <div class="prog"><div class="bar"><i id="barFill"></i></div><small id="progTxt">0 / 0</small></div>
   <div class="tools">
@@ -308,6 +308,7 @@
         <tr><th>기본 사전형 단어</th><td class="nb">불편하다</td><td><input class="blank-in" id="s1" style="width:70px" data-min="2"></td><td><input class="blank-in" id="s2" style="width:70px" data-min="2"></td><td><input class="blank-in" id="s3" style="width:70px" data-min="2"></td><td class="nb">감동하다</td></tr>
         <tr><th>불용어</th><td></td><td><input class="blank-in" id="s4" style="width:40px" data-min="1"></td><td></td><td><input class="blank-in" id="s5" style="width:40px" data-min="1"></td><td></td></tr></table>
       <div class="line">\(A=\{\)<input class="blank-in" id="sa" style="width:280px" data-min="5">\(\}\)<br>
+        <small style="color:var(--muted)">교과서 48쪽은 \(B,\ C\)에서 조사와 함께 ‘이런’, ‘있다’, ‘싶다’, ‘수’도 불용어로 보고 뺐어요.</small><br>
         한 줄 평 \(B\): 이런 불편한 편의점이 있다면 찾아가고 싶습니다. → \(B=\{\)<input class="blank-in" id="sb" style="width:200px" data-min="5">\(\}\)<br>
         한 줄 평 \(C\): 불편한 편의점에서 불편한 일상이 소중해질 수 있었습니다. → \(C=\{\)<input class="blank-in" id="sc" style="width:220px" data-min="5">\(\}\)</div>
       <div class="acts"><button class="btn p" onclick="chkS()">확인</button></div><div class="fb" id="fbS"></div>
@@ -450,7 +451,7 @@ const sameSet=(id,arr)=>{const s=setOf(id);return s.size===arr.length&&arr.every
 function chk1(){const ok1=has('r1',/편향/),ok2=sameSet('r2',['2','3','4','6','8','9','10']),ok3=sameSet('r3',['6']);fb('fb1',ok1&&ok2&&ok3,(ok1?'복습 ✔ ':'복습: 6차시 — 데이터 ○○성. ')+(ok2&&ok3?'집합 ✔ \\(A=\\{3,\\ 6,\\ 9\\}\\)이므로 \\(A\\cup B=\\{2,\\ 3,\\ 4,\\ 6,\\ 8,\\ 9,\\ 10\\}\\), \\(A\\cap B=\\{6\\}\\)':'먼저 \\(A\\)의 원소를 나열해 보세요. 원소는 한 칸에 하나씩 써요.'));}
 function chkS(){const r=[num('g1')===1&&num('g2')===2&&num('g3')===2&&num('g4')===1,has('g5',/수|숫자/),has('s1',/^편의점$/),has('s2',/^따뜻하다$/),has('s3',/^이야기$/),has('s4',/^의$/),has('s5',/^에$/),
   sameSet('sa',['불편하다','편의점','따뜻하다','이야기','감동하다']),sameSet('sb',['불편하다','편의점','찾아가다']),sameSet('sc',['불편하다','편의점','일상','소중하다'])];
-  fb('fbS',r.every(Boolean),r.every(Boolean)?'정답! ‘불편하다’가 두 번 나와도 집합 \\(C\\)에는 한 번만 들어가요.':'다시 볼 칸 '+r.filter(x=>!x).length+'개. 기본형은 ‘-다’ 꼴, 불용어는 조사(의, 에, 이, 가 …)예요. 원소는 한 칸에 하나씩 써요.');}
+  fb('fbS',r.every(Boolean),r.every(Boolean)?'정답! ‘불편하다’가 두 번 나와도 집합 \\(C\\)에는 한 번만 들어가요.':'다시 볼 칸 '+r.filter(x=>!x).length+'개. 기본형은 ‘-다’ 꼴, 불용어는 조사(의, 에, 이, 가 …)와 ‘이런’, ‘있다’, ‘싶다’, ‘수’처럼 내용을 구별하는 데 도움이 적은 말이에요. 원소는 한 칸에 하나씩 써요.');}
 function chkU(){const ok=has('dw',/불용어/)&&has('du',/중복/)&&num('n1')===8&&sameSet('v1',['불편하다','편의점']);$('#venn').src='assets/lesson07/fig_venn_'+(ok?'full':'blank')+'_web.png';fb('fbU',ok,ok?'정답! \\(U\\)의 원소는 \\(8\\)개, 세 평에 모두 있는 단어는 ‘불편하다, 편의점’이에요.':'2번에서 구한 \\(A,\\ B,\\ C\\)의 단어를 겹치지 않게 모아 \\(U\\)의 원소를 세어 보세요. 세 집합에 모두 있는 단어도 찾아보세요.');}
 function chkL(){const ok=radio('l0')==='같다'&&has('l1',/순서/)&&num('l2')===1;fb('fbL',ok,ok?'정답! 두 문장 모두 {개, 사람, 물다} — 뜻은 정반대인데 집합은 같아요.':'두 문장의 단어를 기본형으로 바꿔 집합을 만들어 비교해 보세요.');}
 function chkE(){const ok1=$('#e1a').checked&&!$('#e1b').checked&&$('#e1c').checked&&sameSet('e2',['1','2','3','6'])&&sameSet('e3',['정사면체','정육면체','정팔면체','정십이면체','정이십면체']),

@@ -109,9 +109,9 @@
   .link:hover{border-color:var(--p);box-shadow:0 10px 24px -12px rgba(52,83,216,.4);transform:translateY(-2px)}
   .link .th{aspect-ratio:3/2;background:#eef0f5;overflow:hidden} .link .th img{width:100%;height:100%;object-fit:cover;display:block}
   .link .bd{padding:10px 12px 12px}
-  .link .k{font-size:10.5px;font-weight:700;color:#fff;background:var(--muted);border-radius:6px;padding:1px 7px;margin-right:5px}
+  .link .k{font-size:12px;font-weight:700;color:#fff;background:var(--muted);border-radius:6px;padding:1px 7px;margin-right:5px}
   .link .k.v{background:#d13c3c}.link .k.t{background:var(--ok)}.link .k.s{background:var(--p)}.link .k.g{background:#111}.link .k.n{background:var(--acc)}.link .k.d{background:#6b4f2a}
-  .link .src{font-size:10.5px;color:var(--muted)}
+  .link .src{font-size:12px;color:var(--muted)}
   .link b{display:block;font-size:14.5px;margin-top:4px;line-height:1.35}
   .link p{margin:4px 0 0;font-size:12.5px;color:var(--muted);line-height:1.5}
   .link .task{margin-top:7px;font-size:12.5px;color:var(--ink2);background:#f6f7fb;border-radius:8px;padding:6px 8px;line-height:1.5}
@@ -451,14 +451,14 @@ function lrStart(){LR.p=+$('#lrP').value;LR.q=+$('#lrQ').value;LR.r=+$('#lrR').v
 function lrNext(){if(LR.h.length>LR.n)return;const a=LR.h[LR.h.length-1];LR.h.push(a-LR.k*Ld(a));lrDraw();}
 function lrAll(){while(LR.h.length<=LR.n)lrNext();}
 function lrQuick(k){$('#lrP').value=3;$('#lrQ').value=-6;$('#lrR').value=3.6667;$('#lrA').value=0;$('#lrK').value=k;$('#lrN').value=5;lrStart();lrAll();}
-function lrDraw(){const c=$('#lrC');if(!c)return;const g=c.getContext('2d');if(LR.p<=0){$('#lrOut').textContent='\\(a^2\\)의 계수는 양수여야 아래로 볼록한 손실함수가 돼요.';return;}
+function lrDraw(){const c=$('#lrC');if(!c)return;const g=c.getContext('2d');if(LR.p<=0){$('#lrOut').textContent='\\(a^2\\)의 계수는 양수여야 아래로 볼록한 손실함수가 돼요.';mathAll($('#lrOut'));return;}
   const am=-LR.q/(2*LR.p),span=Math.min(60,Math.max(1.5,...LR.h.map(v=>Math.abs(v-am)))*1.15),x0=am-span,x1=am+span,ymin=Lf(am),ymax=Math.max(Lf(x0),Lf(x1)),A=axes(c,x0,x1,ymin-(ymax-ymin)*0.05,ymax,14,16);
   g.clearRect(0,0,A.W,A.H);g.strokeStyle='#1c2b5a';g.lineWidth=1.8;g.beginPath();for(let i=0;i<=200;i++){const x=x0+(x1-x0)*i/200;i?g.lineTo(A.X(x),A.Y(Lf(x))):g.moveTo(A.X(x),A.Y(Lf(x)));}g.stroke();g.lineWidth=1;
   const vis=LR.h.filter(v=>v>=x0-1e-9&&v<=x1+1e-9);g.strokeStyle='rgba(214,39,40,0.55)';g.beginPath();LR.h.forEach((v,i)=>{const X=A.X(Math.max(x0,Math.min(x1,v))),Y=A.Y(Lf(Math.max(x0,Math.min(x1,v))));i?g.lineTo(X,Y):g.moveTo(X,Y);});g.stroke();
   LR.h.forEach((v,i)=>{if(v<x0||v>x1)return;g.fillStyle=i===LR.h.length-1?'#d62728':'rgba(214,39,40,0.5)';g.beginPath();g.arc(A.X(v),A.Y(Lf(v)),i===LR.h.length-1?5:3,0,7);g.fill();});
   const r=x=>Math.round(x*1e6)/1e6,r4=x=>Math.round(x*1e4)/1e4;$('#lrT').innerHTML='<tr><th>회차 \\(n\\)</th><th>\\(a_n\\)</th><th>\\(L\'(a_{n-1})\\)</th><th>\\(L(a_n)\\)</th></tr>'+LR.h.map((v,i)=>'<tr><td>'+i+'</td><td>'+r(v)+'</td><td>'+(i?r(Ld(LR.h[i-1])):'–')+'</td><td>'+r4(Lf(v))+'</td></tr>').join('');mathAll($('#lrT'));
   const n=LR.h.length-1,Lnow=Lf(LR.h[n]),L0=Lf(LR.h[0]);let msg='학습률 \\(k='+LR.k+'\\), '+n+'회 갱신: \\(a_{'+n+'}='+r(LR.h[n])+'\\), 손실 \\(L='+r4(Lnow)+'\\). ';
-  if(n>0){const grow=n>=2&&Lnow>Lf(LR.h[n-1]);msg+=grow?'<b style="color:#d62728">손실이 오히려 커지고 있어요 — 학습률이 너무 커요.</b>':(Math.abs(LR.h[n]-am)<0.05*Math.max(1,Math.abs(am))?'<b style="color:#2a9d5c">최솟값(\\(a='+r(am)+'\\)) 가까이 왔어요!</b>':(Math.abs(LR.h[n]-LR.h[0])<0.4*Math.abs(am-LR.h[0])?'아직 최솟값과 멀어요 — 학습률이 작으면 느려요.':'최솟값에 다가가는 중이에요.'));}
+  if(n>0){const Lp=Lf(LR.h[n-1]),grow=Lnow>Lp+1e-4,stay=Math.abs(Lnow-Lp)<=1e-4&&Math.abs(LR.h[n]-LR.h[n-1])>0.01&&Math.abs(LR.h[n]-am)>0.05;msg+=stay?'손실이 줄지 않고 최솟값의 양쪽을 오가고 있어요 — 학습률이 커요.':grow?'<b style="color:#d62728">손실이 오히려 커지고 있어요 — 학습률이 너무 커요.</b>':(Math.abs(LR.h[n]-am)<0.05*Math.max(1,Math.abs(am))?'<b style="color:#2a9d5c">최솟값(\\(a='+r(am)+'\\)) 가까이 왔어요!</b>':(2*LR.p*LR.k<1&&Math.abs(LR.h[n]-LR.h[0])<0.4*Math.abs(am-LR.h[0])?'아직 최솟값과 멀어요 — 학습률이 작으면 느려요.':'최솟값에 다가가는 중이에요.'));}
   $('#lrOut').innerHTML=msg;mathAll($('#lrOut'));}
 lrStart();
 function chk1(){const ok=near('r1',0.2);fb('fb1',ok,ok?'정답! \\(L\'(a)=2a-2\\), \\(a_1=0-0.1\\times(-2)=0.2\\)':'\\(a_1=a_0-kL\'(a_0)\\)예요.');}

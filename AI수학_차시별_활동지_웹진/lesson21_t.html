@@ -109,9 +109,9 @@
   .link:hover{border-color:var(--p);box-shadow:0 10px 24px -12px rgba(52,83,216,.4);transform:translateY(-2px)}
   .link .th{aspect-ratio:3/2;background:#eef0f5;overflow:hidden} .link .th img{width:100%;height:100%;object-fit:cover;display:block}
   .link .bd{padding:10px 12px 12px}
-  .link .k{font-size:10.5px;font-weight:700;color:#fff;background:var(--muted);border-radius:6px;padding:1px 7px;margin-right:5px}
+  .link .k{font-size:12px;font-weight:700;color:#fff;background:var(--muted);border-radius:6px;padding:1px 7px;margin-right:5px}
   .link .k.v{background:#d13c3c}.link .k.t{background:var(--ok)}.link .k.s{background:var(--p)}.link .k.g{background:#111}.link .k.n{background:var(--acc)}.link .k.d{background:#6b4f2a}
-  .link .src{font-size:10.5px;color:var(--muted)}
+  .link .src{font-size:12px;color:var(--muted)}
   .link b{display:block;font-size:14.5px;margin-top:4px;line-height:1.35}
   .link p{margin:4px 0 0;font-size:12.5px;color:var(--muted);line-height:1.5}
   .link .task{margin-top:7px;font-size:12.5px;color:var(--ink2);background:#f6f7fb;border-radius:8px;padding:6px 8px;line-height:1.5}
@@ -258,8 +258,8 @@
 <body>
 
 <div class="topbar"><div class="in">
-  <a class="home" href="index.html" title="메인으로" aria-label="메인으로"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg><span>메인</span></a>
-  <div class="brand"><a href="index.html">인공지능 수학 · 차시별 학습 활동지</a><strong>21차시 합성곱과 필터</strong></div>
+  <a class="home" href="teacher.html" title="메인으로" aria-label="메인으로"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg><span>메인</span></a>
+  <div class="brand"><a href="teacher.html">인공지능 수학 · 차시별 학습 활동지</a><strong>21차시 합성곱과 필터</strong></div>
 <!-- 위 차시 이동 시작 --><span class="topnav" style="display:flex;gap:6px"><a href="lesson20_t.html" title="20차시 행렬의 곱셈과 다층 퍼셉트론" style="padding:4px 9px;border:1px solid var(--line,#dde3ee);border-radius:8px;text-decoration:none;color:inherit;font-size:13px;white-space:nowrap">◀ 20차시</a><a href="lesson22_t.html" title="22차시 확률을 이용한 예측" style="padding:4px 9px;border:1px solid var(--line,#dde3ee);border-radius:8px;text-decoration:none;color:inherit;font-size:13px;white-space:nowrap">22차시 ▶</a></span><!-- 위 차시 이동 끝 -->
   <div class="prog"><div class="bar"><i id="barFill"></i></div><small id="progTxt">0 / 0</small></div>
   <div class="tools">
@@ -416,7 +416,7 @@
       <tr><td class="l">필터의 종류에 따라 이미지가 어떻게 바뀌는지 설명할 수 있다.</td><td><label><input type="radio" name="sc3" value="3">○</label><label><input type="radio" name="sc3" value="2">△</label><label><input type="radio" name="sc3" value="1">×</label></td></tr></table>
     <details class="teacher"><summary>🔑 교사용 — 정답과 지도 포인트 (지도서 근거)</summary><div class="ans">
       <b>정답</b> ① \(XW=(5\ \ 2)\) ② 117쪽: \(A\circledast B=\begin{pmatrix}5&2\\4&6\end{pmatrix}\), \((m-m'+1)\times(n-n'+1)\) / 118쪽: \(\begin{pmatrix}40&32\\26&25\end{pmatrix}\) / 함께 하기 2: (1) \(\begin{pmatrix}1&1&4\\2&1&3\\3&1&2\end{pmatrix}\) (2) \(\begin{pmatrix}1&4\\3&2\end{pmatrix}\) / 확인하기 9: (1) \(\begin{pmatrix}5&8&6\\3&3&4\\6&2&1\end{pmatrix}\) (2) \(\begin{pmatrix}5&6\\6&1\end{pmatrix}\) / 강조되는 ③ 부드럽게 ㉠, 선명하게 ㉡, 모서리 ㉤, 수직 경계면 ㉢, 수평 경계면 ㉣ / 평균, 차이 ⑤ \(8,\ 4\) / \(\begin{pmatrix}4&-3\\3&-4\end{pmatrix}\) / \(\begin{pmatrix}0&36\\0&36\end{pmatrix}\), 세로 경계<br>
-      <b>지도상의 유의점</b> 함께 하기 (1)은 오른쪽으로 1칸씩 총 3번 이동하여 3개의 열, 아래로 3개의 행이 만들어져 \(3\times3\) 행렬이 되고, (2)는 2칸씩 이동하여 \(2\times2\) 행렬이 된다. 합성곱으로 행렬의 차원을 줄이면 강조되는 부분을 나타내는 성분을 파악할 수 있다(지도서 191쪽). 필터(커널)는 이미지를 스캔하며 특징 맵을 만들고, 가장자리·모서리 같은 특정 패턴을 감지한다(지도서 193쪽). 다양한 필터를 적용해 이미지가 어떻게 변환되는지 관찰하게 하고, 커널이 크면 넓은 영역을 평균 내어 세밀한 부분이 흐려짐을 알게 한다(지도서 194~195쪽). 06 (2)에서 \(10\times10\) 행렬에 \(3\times3\) 행렬을 2칸씩 옮기면 4번 이동할 수 있고 제10열·제10행은 연산에 반영되지 않는다(지도서 197쪽).
+      <b>지도상의 유의점</b> 함께 하기 (1)은 오른쪽으로 1칸씩 옮기며 모두 3곳에서 계산하여 3개의 열, 아래로 3개의 행이 만들어져 \(3\times3\) 행렬이 되고, (2)는 2칸씩 이동하여 \(2\times2\) 행렬이 된다. 합성곱으로 행렬의 차원을 줄이면 강조되는 부분을 나타내는 성분을 파악할 수 있다(지도서 191쪽). 필터(커널)는 이미지를 스캔하며 특징 맵을 만들고, 가장자리·모서리 같은 특정 패턴을 감지한다(지도서 193쪽). 다양한 필터를 적용해 이미지가 어떻게 변환되는지 관찰하게 하고, 커널이 크면 넓은 영역을 평균 내어 세밀한 부분이 흐려짐을 알게 한다(지도서 194~195쪽). 06 (2)에서 \(10\times10\) 행렬에 \(3\times3\) 행렬을 2칸씩 옮기면 오른쪽과 아래쪽으로 각각 4곳에서 계산하고 제10열·제10행은 연산에 반영되지 않는다(지도서 197쪽).
     </div></details>
   </div>
 </article>

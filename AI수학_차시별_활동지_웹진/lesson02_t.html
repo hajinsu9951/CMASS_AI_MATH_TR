@@ -109,9 +109,9 @@
   .link:hover{border-color:var(--p);box-shadow:0 10px 24px -12px rgba(52,83,216,.4);transform:translateY(-2px)}
   .link .th{aspect-ratio:3/2;background:#eef0f5;overflow:hidden} .link .th img{width:100%;height:100%;object-fit:cover;display:block}
   .link .bd{padding:10px 12px 12px}
-  .link .k{font-size:10.5px;font-weight:700;color:#fff;background:var(--muted);border-radius:6px;padding:1px 7px;margin-right:5px}
+  .link .k{font-size:12px;font-weight:700;color:#fff;background:var(--muted);border-radius:6px;padding:1px 7px;margin-right:5px}
   .link .k.v{background:#d13c3c}.link .k.t{background:var(--ok)}.link .k.s{background:var(--p)}.link .k.g{background:#111}.link .k.n{background:var(--acc)}.link .k.d{background:#6b4f2a}
-  .link .src{font-size:10.5px;color:var(--muted)}
+  .link .src{font-size:12px;color:var(--muted)}
   .link b{display:block;font-size:14.5px;margin-top:4px;line-height:1.35}
   .link p{margin:4px 0 0;font-size:12.5px;color:var(--muted);line-height:1.5}
   .link .task{margin-top:7px;font-size:12.5px;color:var(--ink2);background:#f6f7fb;border-radius:8px;padding:6px 8px;line-height:1.5}
@@ -220,8 +220,8 @@
 <body>
 
 <div class="topbar"><div class="in">
-  <a class="home" href="index.html" title="메인으로" aria-label="메인으로"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg><span>메인</span></a>
-  <div class="brand"><a href="index.html">인공지능 수학 · 차시별 학습 활동지</a><strong>2차시 인공신경망과 퍼셉트론</strong></div>
+  <a class="home" href="teacher.html" title="메인으로" aria-label="메인으로"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1z" fill="currentColor"/></svg><span>메인</span></a>
+  <div class="brand"><a href="teacher.html">인공지능 수학 · 차시별 학습 활동지</a><strong>2차시 인공신경망과 퍼셉트론</strong></div>
 <!-- 위 차시 이동 시작 --><span class="topnav" style="display:flex;gap:6px"><a href="lesson01_t.html" title="1차시 인공지능의 개념과 역사" style="padding:4px 9px;border:1px solid var(--line,#dde3ee);border-radius:8px;text-decoration:none;color:inherit;font-size:13px;white-space:nowrap">◀ 1차시</a><a href="lesson03_t.html" title="3차시 퍼셉트론과 논리 연산" style="padding:4px 9px;border:1px solid var(--line,#dde3ee);border-radius:8px;text-decoration:none;color:inherit;font-size:13px;white-space:nowrap">3차시 ▶</a></span><!-- 위 차시 이동 끝 -->
   <div class="prog"><div class="bar"><i id="barFill"></i></div><small id="progTxt">0 / 0</small></div>
   <div class="tools">
@@ -353,7 +353,7 @@
 <!-- ④ -->
 <article class="screen" data-step="4" data-stitle="핵심 질문" data-time="10분" data-title="가중치와 임곗값의 역할" data-need="core">
   <div class="sh"><div class="kicker">④ 핵심 질문 <span class="time">10분</span></div>
-    <h2>퍼셉트론에서 가중치와 임곗값은 각각 어떤 역할을 할까?</h2><div class="ref">교과서 16쪽 지식 Plus · ① 튜링 테스트에서 쓴 내 생각과도 연결해 보자</div></div>
+    <h2>퍼셉트론에서 가중치와 임곗값은 각각 어떤 역할을 할까?</h2><div class="ref">교과서 16쪽 지식 Plus</div></div>
   <div class="sb">
     <div class="ba"><div class="bab"><h4>수업 전 내 생각 (①)</h4><div id="beforeCopy" style="font-size:14px;min-height:60px;white-space:pre-wrap"></div></div>
       <div class="bab"><h4>가중치와 임곗값의 역할</h4><textarea id="core" style="min-height:100px"></textarea></div></div>
@@ -396,7 +396,7 @@
     <div class="links">
       <a class="link" href="textbook.html?p=16" target="_blank" rel="noopener"><div class="th"><img src="assets/thumbs/L02_tb16.jpg" alt="교과서 16쪽"></div><div class="bd"><span class="k s">교과서</span><span class="src">씨마스 교과서 16쪽</span><b>인공지능은 어떻게 인간처럼 사고하는가?</b><p>교과서 파일의 16쪽(인공신경망의 구조)이 바로 열립니다.</p><div class="task">과제: 교과서 16쪽 그림에서 입력 변수·가중치·활성화함수·출력 변수를 찾아 표시하기</div></div></a>
       <a class="link" href="https://playground.tensorflow.org" target="_blank" rel="noopener"><div class="th"><img src="assets/thumbs/L02_00.jpg" alt=""></div><div class="bd"><span class="k t">조작 활동 · QR</span><span class="src">TensorFlow</span><b>텐서플로 플레이그라운드</b><p>은닉층과 뉴런 수를 바꿔 가며 신경망이 데이터를 나누는 모습을 본다.</p><div class="task">과제: 나선형 데이터(Spiral)는 은닉층이 몇 개일 때부터 잘 나뉘는지 찾아보기</div></div></a>
-      <a class="link" href="https://hajinsu9951.github.io/AI_MATH/" target="_blank" rel="noopener"><div class="th"><img src="assets/thumbs/L02_01.jpg" alt=""></div><div class="bd"><span class="k g">웹 교재</span><span class="src">AI_MATH · 대전대신고 하진수</span><b>4차시 「퍼셉트론과 XOR의 벽 넘기」 조작실</b><p>가중치·편향 슬라이더를 움직여 퍼셉트론 출력을 바꿔 본다. (차시 목록 → 4차시)</p><div class="task">과제: 확인하기 2의 가중치를 넣고 출력이 교과서 답과 같은지 확인하기</div></div></a>
+      <a class="link" href="https://hajinsu9951.github.io/AI_MATH/" target="_blank" rel="noopener"><div class="th"><img src="assets/thumbs/L02_01.jpg" alt=""></div><div class="bd"><span class="k g">웹 교재</span><span class="src">AI_MATH · 대전대신고 하진수</span><b>4차시 「퍼셉트론과 XOR의 벽 넘기」 조작실</b><p>가중치(숫자 칸)와 편향·임곗값(슬라이더)을 바꾸어 퍼셉트론의 출력이 어떻게 달라지는지 본다. (차시 목록 → 4차시)</p><div class="task">과제: 함께 하기 1의 입력 \(1,\ 0,\ 1\)과 가중치 \(3,\ 2,\ 3\)을 넣고 편향 \(0\), 임곗값 \(3\)으로 맞추어 출력이 교과서 답과 같은지 확인하기</div></div></a>
       <a class="link" href="https://www.youtube.com/watch?v=xY1lwS381lM" target="_blank" rel="noopener"><div class="th"><img src="assets/thumbs/L02_02.jpg" alt=""></div><div class="bd"><span class="k v">영상</span><span class="src">YTN 사이언스 · AI_MATH 추천</span><b>인공지능의 시작, 퍼셉트론</b><p>1957년 로젠블랫이 제안한 퍼셉트론 이야기.</p><div class="task">과제: 최초의 퍼셉트론은 무엇을 입력받아 무엇을 구별했을까?</div></div></a>
       <a class="link" href="https://wikidocs.net/120076" target="_blank" rel="noopener"><div class="th"><img src="assets/thumbs/L02_03.jpg" alt=""></div><div class="bd"><span class="k d">읽기 자료</span><span class="src">지도서 AI 스토리 출처</span><b>위키독스 · 활성화함수</b><p>계단·시그모이드·렐루 함수의 특징을 더 자세히 읽는다.</p><div class="task">과제: 신경망에서 직선 모양이 아닌 활성화함수를 쓰는 까닭을 한 문장으로</div></div></a>
       <a class="link" href="https://trmoo.github.io/ai-math/#u5/neuron" target="_blank" rel="noopener"><div class="th"><img src="assets/thumbs/L02_41.jpg" alt=""></div><div class="bd"><span class="k t">조작 활동</span><span class="src">AI 수학 놀이터 (깃허브 trmoo)</span><b>뉴런 하나 — 대뇌 피질에서 인공 뉴런으로</b><p>입력과 가중치를 슬라이더로 바꾸며 가중합과 출력을 보고, 활성화 함수에 따라 출력이 어떻게 달라지는지 확인합니다.</p><div class="task">과제: ‘실험실 1’에서 활성화 함수를 ‘계단’으로 두고 두 입력 중 하나라도 \(1\)이면 \(1\)을, 모두 \(0\)이면 \(0\)을 출력하도록 가중치와 편향을 바꾸고 그 값을 적어 보자.</div></div></a>

@@ -109,9 +109,9 @@
   .link:hover{border-color:var(--p);box-shadow:0 10px 24px -12px rgba(52,83,216,.4);transform:translateY(-2px)}
   .link .th{aspect-ratio:3/2;background:#eef0f5;overflow:hidden} .link .th img{width:100%;height:100%;object-fit:cover;display:block}
   .link .bd{padding:10px 12px 12px}
-  .link .k{font-size:10.5px;font-weight:700;color:#fff;background:var(--muted);border-radius:6px;padding:1px 7px;margin-right:5px}
+  .link .k{font-size:12px;font-weight:700;color:#fff;background:var(--muted);border-radius:6px;padding:1px 7px;margin-right:5px}
   .link .k.v{background:#d13c3c}.link .k.t{background:var(--ok)}.link .k.s{background:var(--p)}.link .k.g{background:#111}.link .k.n{background:var(--acc)}.link .k.d{background:#6b4f2a}
-  .link .src{font-size:10.5px;color:var(--muted)}
+  .link .src{font-size:12px;color:var(--muted)}
   .link b{display:block;font-size:14.5px;margin-top:4px;line-height:1.35}
   .link p{margin:4px 0 0;font-size:12.5px;color:var(--muted);line-height:1.5}
   .link .task{margin-top:7px;font-size:12.5px;color:var(--ink2);background:#f6f7fb;border-radius:8px;padding:6px 8px;line-height:1.5}
@@ -304,7 +304,7 @@
     <div class="part"><div class="part-h"><span class="part-n">1</span><div><b>미분계수의 부호와 크기로 갱신하기</b><small>교과서 167쪽</small></div></div>
       <div class="fig">
         <div><img src="assets/lesson31/fig_sign_web.jpg" alt="손실함수의 그래프에서 미분계수가 음수인 두 점과 양수인 두 점, 각 점에서 a를 갱신하는 화살표"></div>
-        <div><div class="line">\(L(a)\)가 \(a=\gamma\)에서 최소이면 \(L'(\gamma)=\) <input class="blank-in" id="g0" style="width:30px" data-min="1"></div>
+        <div><div class="line">\(L(a)\)가 \(a=\gamma\)(교과서에서는 \(g\))에서 최소이면 \(L'(\gamma)=\) <input class="blank-in" id="g0" style="width:30px" data-min="1"></div>
           <div class="line">➊ \(L'(a_0)<0\Rightarrow a_0\) <input class="blank-in" id="s1" style="width:26px" data-min="1"> \(\gamma\Rightarrow a\)의 값이 <input class="blank-in" id="s2" style="width:40px" data-min="1">지도록 / \(L'(a_0)>0\Rightarrow a_0\) <input class="blank-in" id="s3" style="width:26px" data-min="1"> \(\gamma\Rightarrow\) <input class="blank-in" id="s4" style="width:40px" data-min="1">지도록</div>
           <div class="line">➋ \(|L'(a_0)|\)가 클수록 <input class="blank-in" id="z1" style="width:30px" data-min="1"> 폭으로, 작을수록 <input class="blank-in" id="z2" style="width:30px" data-min="1"> 폭으로 갱신</div>
           <p style="margin:6px 0 0">→ \(a_1-a_0=-kL'(a_0)\) (\(k>0\)), 즉 \(a_1=a_0-kL'(a_0)\)</p>

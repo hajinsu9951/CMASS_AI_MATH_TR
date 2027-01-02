@@ -3,5 +3,6 @@
   https://commons.wikimedia.org/wiki/File:NBSFirstScanImage.jpg
 - fig_res.jpg, web_res_org.png, web_res_40.png, web_res_20.png, fig_heart.jpg, fig_h.jpg, fig_clock.jpg: 교과서 88~89쪽 그림을 matplotlib로 다시 그림
 - qr_imgop.png: AI_MATH 14차시 「이미지는 행렬이다」(대전대신고 하진수) 주소
+- qr_pattern.png: 「패턴을 행렬로 표현하기」(황성현 · 인공지능 수학 웹앱) 주소
 
 - card.jpg(메인 화면 차시 카드 그림): Higgsfield(gpt_image_2_5) 생성 삽화(1~9차시와 같은 평면 삽화 양식)

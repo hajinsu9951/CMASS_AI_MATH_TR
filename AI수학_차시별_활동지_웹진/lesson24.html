@@ -109,9 +109,9 @@
   .link:hover{border-color:var(--p);box-shadow:0 10px 24px -12px rgba(52,83,216,.4);transform:translateY(-2px)}
   .link .th{aspect-ratio:3/2;background:#eef0f5;overflow:hidden} .link .th img{width:100%;height:100%;object-fit:cover;display:block}
   .link .bd{padding:10px 12px 12px}
-  .link .k{font-size:10.5px;font-weight:700;color:#fff;background:var(--muted);border-radius:6px;padding:1px 7px;margin-right:5px}
+  .link .k{font-size:12px;font-weight:700;color:#fff;background:var(--muted);border-radius:6px;padding:1px 7px;margin-right:5px}
   .link .k.v{background:#d13c3c}.link .k.t{background:var(--ok)}.link .k.s{background:var(--p)}.link .k.g{background:#111}.link .k.n{background:var(--acc)}.link .k.d{background:#6b4f2a}
-  .link .src{font-size:10.5px;color:var(--muted)}
+  .link .src{font-size:12px;color:var(--muted)}
   .link b{display:block;font-size:14.5px;margin-top:4px;line-height:1.35}
   .link p{margin:4px 0 0;font-size:12.5px;color:var(--muted);line-height:1.5}
   .link .task{margin-top:7px;font-size:12.5px;color:var(--ink2);background:#f6f7fb;border-radius:8px;padding:6px 8px;line-height:1.5}
@@ -340,10 +340,10 @@
       <div class="fig">
         <div><img src="assets/lesson24/fig_bear.jpg" alt="교과서 139쪽: 북극곰 사진"></div>
         <div><p style="margin:0 0 6px">교과서 138쪽 주소에서 개·고양이·테스트 폴더를 내려받고, 티처블 머신에서 ‘개’, ‘고양이’ 두 클래스를 학습시킨 뒤 북극곰 사진으로 테스트해요. 다른 동물로도 테스트해 보세요.</p>
-          <p class="prompt">북극곰과 다른 동물의 결과(개 %, 고양이 %)를 쓰고, 결과가 100%가 아닌 까닭을 쓰시오.</p>
-          <textarea class="s" id="bear" placeholder="북극곰: 개 ○○%, 고양이 ○○% → ○○에 더 가깝다. 까닭: …"></textarea>
+          <p class="prompt">북극곰과 다른 동물의 결과(개 %, 고양이 %)를 쓰고, 이 확률이 무엇을 뜻하는지 쓰시오.</p>
+          <textarea class="s" id="bear" placeholder="북극곰: 개 ○○%, 고양이 ○○% → ○○에 더 가깝다. 확률의 뜻: …"></textarea>
           <div class="acts"><button class="btn g" data-need="bear" data-model="mBear" onclick="reveal(this)">예시 답안과 비교</button></div>
-          <div class="model" id="mBear">모델은 ‘개’와 ‘고양이’ 두 클래스만 학습했으므로 처음 보는 북극곰도 두 클래스 가운데 어느 쪽에 가까운지를 확률로 나타낸다. 두 확률의 합은 \(100\%\)이고, 확률이 더 큰 클래스에 더 가깝다고 예측한다. 북극곰은 학습 데이터에 없는 동물이라 두 동물의 특징을 조금씩 닮았으므로 한쪽이 \(100\%\)가 되지 않는다(결과는 학습 데이터에 따라 달라질 수 있다).<span class="src">교과서 138쪽 학습 목표 · 지도서 212쪽 활동 목표를 바탕으로 교사 보충</span></div></div>
+          <div class="model" id="mBear">모델은 ‘개’와 ‘고양이’ 두 클래스만 학습했으므로 처음 보는 북극곰도 두 클래스 가운데 어느 쪽에 가까운지를 확률로 나타낸다. 두 확률의 합은 \(100\%\)이고, 확률이 더 큰 클래스에 더 가깝다고 예측한다. 그러므로 한쪽이 \(100\%\)에 가깝게 나와도 북극곰이 그 동물이라는 뜻은 아니다(결과는 학습 데이터에 따라 달라질 수 있다).<span class="src">교과서 138쪽 학습 목표 · 지도서 212쪽 활동 목표를 바탕으로 교사 보충</span></div></div>
       </div>
     </div>
     <div class="part"><div class="part-h"><span class="part-n">3</span><div><b>▶ 직접 해 보기 — 강수확률로 내일 우산을 챙길지 결정하기</b><small>기상청 날씨누리</small></div></div>
@@ -380,17 +380,17 @@
     <p class="prompt"><span class="tag lv1">기초</span>[136쪽] 진단 검사 결과가 양성일 때 기침이 있을 확률을 구하시오.</p>
     <p style="margin:0 0 6px;font-size:14px">양성인 학생 8명 중 발열 6명, 기침 5명, 미각 손실 3명이에요.</p>
     <div class="line"><input class="blank-in" id="f1" style="width:70px" data-min="1"> <small style="color:var(--muted)">(분수는 2/5처럼, 소수나 %로 써도 돼요)</small></div>
-    <p class="prompt"><span class="tag lv2">기본</span>[136쪽 데이터] 만두를 구매하는 학생에게 추천할 품목과 그 확률을 구하시오.</p>
+    <p class="prompt"><span class="tag lv2">기본</span>[136쪽 데이터] 만두를 구매한 학생이 함께 구매한 품목의 개수로 상대도수를 구하여, 추천할 품목과 그 확률을 구하시오.</p>
     <p style="margin:0 0 6px;font-size:14px">매점에서 학생 10명이 구매한 품목이에요(단위: 개). 기본과 발전 문제에 함께 써요.</p>
     <div style="overflow-x:auto"><table class="tt" id="shopT2"></table></div>
     <div class="line">품목 <input class="blank-in" id="g1" style="width:80px" data-min="1">, 확률 <input class="blank-in" id="g2" style="width:70px" data-min="1"> <small style="color:var(--muted)">(분수로, 2/5처럼)</small></div>
-    <p class="prompt"><span class="tag lv3">발전</span>[136쪽 데이터] 우유를 구매한 학생이 함께 구매할 확률이 가장 높은 품목과 그 확률을 구하시오.</p>
+    <p class="prompt"><span class="tag lv3">발전</span>[136쪽 데이터] 우유를 구매한 학생이 함께 구매한 품목의 개수로 상대도수를 구하여, 확률이 가장 높은 품목과 그 확률을 구하시오.</p>
     <div class="line">품목 <input class="blank-in" id="h1" style="width:80px" data-min="1">, 확률 <input class="blank-in" id="h2" style="width:70px" data-min="1"> <small style="color:var(--muted)">(분수로, 2/5처럼)</small></div>
     <div class="acts"><button class="btn p" onclick="chkF()">확인</button></div><div class="fb" id="fbF"></div>
     <p class="prompt" style="margin-top:12px"><span class="tag lv3">발전</span>이 결과를 매점 진열에 어떻게 활용할까?</p>
     <textarea class="s" id="h3"></textarea>
     <div class="acts"><button class="btn g" data-need="h1,h2,h3" data-model="mH3" onclick="reveal(this)">예시 답안과 비교</button></div>
-    <div class="model" id="mH3">우유를 구매한 학생이 빵을 함께 구매할 확률이 \(\frac{7}{15}\)로 가장 높으므로 우유 옆에 빵을 진열한다.<span class="src">지도서 211쪽 지도 TIP(함께 구매할 가능성이 높은 상품끼리 가까이 놓이도록 진열한다)</span></div>
+    <div class="model" id="mH3">우유를 구매한 학생이 함께 구매한 품목 \(15\)개 가운데 빵이 \(7\)개로 확률이 \(\frac{7}{15}\)로 가장 높으므로 우유 옆에 빵을 진열한다.<span class="src">지도서 211쪽 지도 TIP(함께 구매할 가능성이 높은 상품끼리 가까이 놓이도록 진열한다)</span></div>
     <table class="selfchk" style="margin-top:14px"><tr><th class="l">자기 점검</th><th style="width:170px">○ / △ / ×</th></tr>
       <tr><td class="l">조건에 맞는 데이터만 모아 상대도수를 구할 수 있다.</td><td><label><input type="radio" name="sc1" value="3">○</label><label><input type="radio" name="sc1" value="2">△</label><label><input type="radio" name="sc1" value="1">×</label></td></tr>
       <tr><td class="l">확률을 비교하여 추천할 품목이나 정보를 정할 수 있다.</td><td><label><input type="radio" name="sc2" value="3">○</label><label><input type="radio" name="sc2" value="2">△</label><label><input type="radio" name="sc2" value="1">×</label></td></tr>
@@ -411,7 +411,7 @@
       <a class="link" href="https://dito.fashion/Ditorian/?idx=17247297&amp;bmode=view" target="_blank" rel="noopener"><div class="th"><img src="assets/thumbs/L24_04.jpg" alt=""></div><div class="bd"><span class="k d">읽기 자료</span><span class="src">디토앤디토 · 지도서 210쪽 읽기 자료</span><b>패션 공급망 ‘채찍 효과’ AI가 감지</b><p>인공지능이 판매 데이터를 분석해 수요를 예측하는 사례.</p><div class="task">과제: 기사에서 인공지능이 예측하는 대상과 쓰는 데이터를 하나씩 찾기</div></div></a>
       <a class="link" href="https://teachablemachine.withgoogle.com/train/image" target="_blank" rel="noopener"><div class="th"><img src="assets/thumbs/L24_11.jpg" alt=""></div><div class="bd"><span class="k t">도구</span><span class="src">Google · 교과서 138쪽 탐구 활동</span><b>티처블 머신 — 이미지 프로젝트 바로 시작</b><p>표준 이미지 모델 화면이 바로 열려 개·고양이 클래스를 만들고 학습시킨 뒤 테스트 이미지의 확률을 확인할 수 있습니다.</p><div class="task">과제: 개·고양이로 학습시킨 모델에 북극곰 사진을 넣었을 때 나온 두 확률을 적고, 확률이 더 큰 쪽으로 예측하는 것의 의미와 한계를 설명해 보자.</div></div></a>
       <a class="link" href="https://www.youtube.com/watch?v=1gSOrChJ9xY" target="_blank" rel="noopener"><div class="th"><img src="assets/thumbs/L24_12.jpg" alt=""></div><div class="bd"><span class="k v">영상</span><span class="src">유튜브 · LG디스플레이 디플 · AI_MATH 수록</span><b>유튜브 알고리즘의 원리 (Feat. 머신 러닝)</b><p>시청 기록 같은 데이터로 다음에 볼 영상을 추천하는 원리를 쉽게 설명하는 영상입니다.</p><div class="task">과제: 추천 알고리즘이 ‘이 영상을 볼 확률’을 높게 예측하려면 어떤 데이터가 필요한지 두 가지 쓰고, 교과서 136~137쪽의 확률을 이용한 예측과 연결해 설명해 보자.</div></div></a>
-      <a class="link" href="https://tjdgus1121.github.io/%EC%98%88%EC%B8%A1%EA%B3%BC%20%EC%B5%9C%EC%A0%81%ED%99%94/%EB%82%98%EC%9D%B4%EB%B8%8C%EB%B2%A0%EC%9D%B4%EC%A6%88/index.html" target="_blank" rel="noopener"><div class="th"><img src="assets/thumbs/L24_31.jpg" alt=""></div><div class="bd"><span class="k t">조작 활동</span><span class="src">황성현 · 인공지능 수학 웹앱</span><b>조건부확률에서 스팸 문자 판별까지</b><p>문자 메시지 예로 조건부확률 공식이 만들어지는 과정을 단계마다 눌러 가며 확인합니다.</p><div class="task">과제: ‘조건이 붙으면 전체가 바뀐다’ 단계까지 해 보고, 조건이 붙을 때 확률의 분모가 무엇으로 바뀌는지 써 보자.</div></div></a>
+      <a class="link" href="https://tjdgus1121.github.io/%EC%98%88%EC%B8%A1%EA%B3%BC%20%EC%B5%9C%EC%A0%81%ED%99%94/%EB%82%98%EC%9D%B4%EB%B8%8C%EB%B2%A0%EC%9D%B4%EC%A6%88/index.html" target="_blank" rel="noopener"><div class="th"><img src="assets/thumbs/L24_31.jpg" alt=""></div><div class="bd"><span class="k t">조작 활동</span><span class="src">황성현 · 인공지능 수학 웹앱</span><b>조건부확률에서 스팸 문자 판별까지</b><p>문자 메시지 예로 조건부확률 공식이 만들어지는 과정을 단계마다 눌러 가며 확인합니다. (심화 자료)</p><div class="task">과제: ‘조건이 붙으면 전체가 바뀐다’ 단계까지 해 보고, 조건이 붙을 때 확률의 분모가 무엇으로 바뀌는지 써 보자.</div></div></a>
       <a class="link" href="https://trmoo.github.io/ai-math/#u9/language-model" target="_blank" rel="noopener"><div class="th"><img src="assets/thumbs/L24_41.jpg" alt=""></div><div class="bd"><span class="k t">조작 활동</span><span class="src">AI 수학 놀이터 (깃허브 trmoo)</span><b>확률적 언어 모델 — 다음 글자 추천하기</b><p>훈련 글에서 다음에 온 글자의 횟수를 세어 확률을 구하고, 그 확률로 글을 이어 씁니다.</p><div class="task">과제: ‘다음 글자의 확률’에 나온 횟수를 전체 횟수로 나누어 확률이 맞는지 확인하고, 훈련 글을 바꾸면 추천이 달라지는 까닭을 써 보자. (온도는 \(1\)로 둔다.)</div></div></a>
     </div>
   </div>
